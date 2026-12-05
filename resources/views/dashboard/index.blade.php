@@ -39,38 +39,38 @@ $hasCustomRange = request()->has('from') && request()->has('to');
 <div class="space-y-6" id="dashboard-app">
 
     {{-- ============ Period Filter Bar (AJAX) ============ --}}
-    <div x-data="{ df: '{{ $fromDate->format('Y-m-d') }}', dt: '{{ $toDate->format('Y-m-d') }}' }" id="dashFilterBar" class="anm-wrap bg-white border border-gray-200 rounded-xl shadow-sm px-3 sm:px-4 py-3 sm:py-3 flex flex-col gap-3 sm:flex-row sm:items-center sm:flex-nowrap sm:gap-0.5 lg:gap-2 border-l-4 border-yellow-500/30">
-        <span class="text-[11px] text-gray-500 font-medium flex items-center gap-1 sm:gap-1.5">
+    <div x-data="{ df: '{{ $fromDate->format('Y-m-d') }}', dt: '{{ $toDate->format('Y-m-d') }}' }" id="dashFilterBar" class="anm-wrap bg-white clay-accent px-3 sm:px-4 py-3 sm:py-3 flex flex-col gap-3 sm:flex-row sm:items-center sm:flex-nowrap sm:gap-0.5 lg:gap-2">
+        <span class="text-2xs text-gray-500 font-medium flex items-center gap-1 sm:gap-1.5">
             <i class="fas fa-filter text-yellow-500"></i>
             <span>Filter waktu:</span>
         </span>
         <div class="grid grid-cols-2 sm:flex sm:flex-wrap gap-2 sm:gap-0">
         @foreach(['daily', 'weekly', 'monthly', 'yearly'] as $p)
         <button data-period="{{ $p }}"
-            class="period-btn w-full sm:w-auto px-2 lg:px-3.5 py-1.5 lg:py-2 text-xs lg:text-sm font-medium rounded-lg transition-colors {{ $period === $p && !$hasCustomRange ? 'bg-gradient-to-r from-yellow-500 to-amber-500 text-white shadow-sm' : 'bg-white border border-gray-200 text-gray-600 hover:bg-gray-50 shadow-sm' }}">
+            class="period-btn w-full sm:w-auto px-2 lg:px-3.5 py-1.5 lg:py-2 text-xs lg:text-sm font-medium transition-colors {{ $period === $p && !$hasCustomRange ? 'clay-btn' : 'bg-white clay-sm text-gray-600 hover:text-amber-700' }}">
             <i class="fas {{ $periodIcons[$p] }} hidden lg:inline mr-1 sm:mr-1.5"></i>{{ $periodLabels[$p] }}
         </button>
         @endforeach
         </div>
 
-        <span class="hidden lg:inline text-gray-400">|</span>
+        <span class="hidden lg:inline text-gray-500">|</span>
 
         <div class="flex items-center gap-2 flex-nowrap">
-            <span class="text-[11px] text-gray-500 font-medium whitespace-nowrap">Dari</span>
+            <span class="text-2xs text-gray-500 font-medium whitespace-nowrap">Dari</span>
             <input type="date" id="filterFrom" x-model="df"
                 class="px-2 sm:px-3 py-1.5 sm:py-2 text-xs sm:text-sm bg-white border border-gray-200 rounded-lg focus:ring-2 focus:ring-yellow-500/30 focus:border-yellow-500 text-gray-900 outline-none w-28 lg:w-auto flex-shrink-0">
-            <span class="text-[11px] text-gray-500 font-medium whitespace-nowrap">Sampai</span>
+            <span class="text-2xs text-gray-500 font-medium whitespace-nowrap">Sampai</span>
             <input type="date" id="filterTo" x-model="dt"
                 class="px-2 sm:px-3 py-1.5 sm:py-2 text-xs sm:text-sm bg-white border border-gray-200 rounded-lg focus:ring-2 focus:ring-yellow-500/30 focus:border-yellow-500 text-gray-900 outline-none w-28 lg:w-auto flex-shrink-0">
             <button id="applyDateBtn"
-                class="flex-shrink-0 px-3 sm:px-2 lg:px-4 py-1.5 sm:py-1.5 lg:py-2 text-xs sm:text-xs lg:text-sm font-medium bg-gradient-to-r from-yellow-500 to-amber-500 hover:from-yellow-400 hover:to-amber-400 text-white rounded-lg shadow-sm flex items-center justify-center gap-1 sm:gap-2">
+                class="flex-shrink-0 px-3 sm:px-2 lg:px-4 py-1.5 sm:py-1.5 lg:py-2 text-xs sm:text-xs lg:text-sm clay-btn flex items-center justify-center gap-1 sm:gap-2">
                 <i class="fas fa-filter"></i> <span class="hidden sm:inline">Filter</span>
             </button>
         </div>
     </div>
 
     {{-- ============ Period Info Bar ============ --}}
-    <div class="anm-wrap bg-white border border-gray-200 rounded-xl shadow-sm px-3 sm:px-5 py-3 sm:py-4 flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3 border-l-4 border-yellow-500/30">
+    <div class="anm-wrap bg-white clay-accent px-3 sm:px-5 py-3 sm:py-4 flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3">
         <div class="flex items-center gap-2 sm:gap-3 text-sm text-gray-700">
             <span class="flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-yellow-50 text-yellow-500 flex-shrink-0">
                 <i class="fas fa-calendar-alt text-sm sm:text-base"></i>
@@ -79,9 +79,9 @@ $hasCustomRange = request()->has('from') && request()->has('to');
                 <span class="text-xs sm:text-sm font-semibold" id="infoFromDate">{{ $fromDate->format('d M Y') }}</span>
                 <span class="text-gray-600 font-semibold mx-1 sm:mx-2">-</span>
                 <span class="text-xs sm:text-sm font-semibold" id="infoToDate">{{ $toDate->format('d M Y') }}</span>
-                <div class="text-[10px] sm:text-[11px] text-gray-400 mt-0.5" id="infoPeriodLabel">{{ $hasCustomRange ? 'Rentang Kustom' : ($periodLabels[$period] ?? 'Rentang Kustom') }}</div>
+                <div class="text-2xs text-gray-500 mt-0.5" id="infoPeriodLabel">{{ $hasCustomRange ? 'Rentang Kustom' : ($periodLabels[$period] ?? 'Rentang Kustom') }}</div>
             </div>
-            <span class="hidden lg:inline text-[10px] text-gray-400 italic ml-1 max-w-[200px] leading-tight">Gunakan filter di atas untuk mengubah rentang waktu tampilan data</span>
+            <span class="hidden lg:inline text-2xs text-gray-500 ml-1 max-w-[200px] leading-tight">Gunakan filter di atas untuk mengubah rentang waktu tampilan data</span>
         </div>
         <div class="flex flex-wrap items-center gap-2">
             <span id="infoBadge"
@@ -90,7 +90,7 @@ $hasCustomRange = request()->has('from') && request()->has('to');
                 {{ $isPeriodComplete ? 'Selesai' : 'Belum Selesai' }}
             </span>
         </div>
-        <div id="infoEndDate" class="sm:ml-auto text-xs text-gray-400 flex items-center gap-1.5" @if($isPeriodComplete)style="display:none"@endif>
+        <div id="infoEndDate" class="sm:ml-auto text-xs text-gray-500 flex items-center gap-1.5" @if($isPeriodComplete)style="display:none"@endif>
             <i class="fas fa-flag-checkered text-gray-300"></i>
             Berakhir <span id="infoEndDateText">{{ $toDate->format('d M Y') }}</span>
         </div>
@@ -133,7 +133,7 @@ $hasCustomRange = request()->has('from') && request()->has('to');
         <div class="flex items-center gap-2">
             <span class="h-5 w-1.5 rounded-full bg-gradient-to-b from-yellow-500 to-amber-500"></span>
             <h2 class="text-sm font-bold text-gray-800 uppercase tracking-wide">Ringkasan Keuangan</h2>
-            <span class="text-[10px] sm:text-[11px] text-gray-400 italic hidden sm:inline">- Pengeluaran, Omzet, Kebutuhan Pribadi &amp; Profit</span>
+            <span class="text-2xs text-gray-500 hidden sm:inline">- Pengeluaran, Omzet, Kebutuhan Pribadi &amp; Profit</span>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 items-stretch" id="rowKpi">
             @include('dashboard._partials.kpi-cards', [
@@ -158,13 +158,13 @@ $hasCustomRange = request()->has('from') && request()->has('to');
             <h2 class="text-sm font-bold text-gray-800 uppercase tracking-wide">Grafik &amp; Status</h2>
         </div>
         <div class="flex flex-col gap-6 lg:grid lg:grid-cols-3 lg:gap-6">
-            <div class="lg:col-span-2 bg-white border border-gray-200 rounded-xl shadow-sm overflow-hidden flex flex-col">
+            <div class="lg:col-span-2 bg-white clay overflow-hidden flex flex-col">
                 <div class="p-5 pb-1 flex-1 flex flex-col">
                     <h3 class="text-sm font-semibold text-gray-700 mb-1 flex items-center gap-2">
                         <i class="fas fa-chart-bar text-yellow-500"></i>
                         Grafik <span id="chartPeriodLabel">{{ $periodLabels[$period] ?? 'Rentang Kustom' }}</span>
                     </h3>
-                    <p class="text-[10px] text-gray-400 italic mb-3">Perbandingan Omzet, Pengeluaran &amp; Profit per periode</p>
+                    <p class="text-2xs text-gray-500 mb-3">Perbandingan Omzet, Pengeluaran &amp; Profit per periode</p>
                     <div class="relative flex-1 min-h-[180px] sm:min-h-[260px]">
                         <canvas id="revenueChart" class="absolute inset-0 w-full h-full"></canvas>
                     </div>
@@ -174,47 +174,47 @@ $hasCustomRange = request()->has('from') && request()->has('to');
                         <span class="flex items-center gap-1.5 whitespace-nowrap"><span class="inline-block w-3 h-3 rounded-sm" style="background:rgba(99,102,241,0.6)"></span> Profit</span>
                     </div>
                 </div>
-                <div class="h-1 rounded-b-xl bg-yellow-500"></div>
+                <div class="h-1 rounded-b-[1.5rem] bg-yellow-500"></div>
             </div>
-            <div class="bg-white border border-gray-200 rounded-xl shadow-sm overflow-hidden flex flex-col">
+            <div class="bg-white clay overflow-hidden flex flex-col">
                 <div class="p-5 flex-1 flex flex-col">
                     <h3 class="text-sm font-semibold text-gray-700 mb-1 flex items-center gap-2">
                         <i class="fas fa-chart-donut text-yellow-500"></i>
                         Status Service
                     </h3>
-                    <p class="text-[10px] text-gray-400 italic mb-3">Persentase status service pada periode terpilih</p>
+                    <p class="text-2xs text-gray-500 mb-3">Persentase status service pada periode terpilih</p>
                     <div class="relative flex-1 min-h-[180px] sm:min-h-[260px] flex items-center justify-center">
                         <canvas id="statusChart" style="max-height:100%;max-width:100%;"></canvas>
                     </div>
                     <div id="statusLegend" class="grid grid-cols-2 gap-x-4 gap-y-2 pt-3 border-t border-gray-100 mt-3 text-xs text-gray-500"></div>
                     <div class="pt-3 mt-3 border-t border-gray-100">
                         <div class="flex items-center justify-between gap-2 mb-2">
-                            <p id="pickupSummaryPeriodLabel" class="text-[10px] text-gray-400 italic">Ringkasan Profit {{ $summaryPeriodLabel }}</p>
-                            <button type="button" id="openStatusDetailBtn" class="text-[10px] font-semibold text-yellow-600 hover:text-yellow-700 whitespace-nowrap">Lihat rincian</button>
+                            <p id="pickupSummaryPeriodLabel" class="text-2xs text-gray-500">Ringkasan Profit {{ $summaryPeriodLabel }}</p>
+                            <button type="button" id="openStatusDetailBtn" class="text-2xs font-semibold text-yellow-600 hover:text-yellow-700 whitespace-nowrap">Lihat rincian</button>
                         </div>
                         <div class="grid grid-cols-2 gap-2">
                             <div class="rounded-lg border border-emerald-100 bg-emerald-50/60 px-3 py-2">
-                                <div class="flex items-center gap-1.5 text-[11px] font-semibold text-emerald-700">
+                                <div class="flex items-center gap-1.5 text-2xs font-semibold text-emerald-700">
                                     <i class="fas fa-check-circle text-emerald-500"></i>
                                     <span>Sudah Diambil</span>
                                 </div>
-                                <p class="text-[11px] text-gray-500 mt-1"><span id="pickupTakenCount">{{ $pickupSummary->taken_count }}</span> service</p>
-                                <p class="text-[10px] text-gray-400">Profit</p>
+                                <p class="text-2xs text-gray-500 mt-1"><span id="pickupTakenCount">{{ $pickupSummary->taken_count }}</span> service</p>
+                                <p class="text-2xs text-gray-500">Profit</p>
                                 <p id="pickupTakenProfit" class="text-sm font-semibold tabular-nums {{ $pickupSummary->taken_profit >= 0 ? 'text-emerald-600' : 'text-red-600' }}">Rp {{ number_format($pickupSummary->taken_profit, 0, ',', '.') }}</p>
                             </div>
                             <div class="rounded-lg border border-amber-100 bg-amber-50/60 px-3 py-2">
-                                <div class="flex items-center gap-1.5 text-[11px] font-semibold text-amber-700">
+                                <div class="flex items-center gap-1.5 text-2xs font-semibold text-amber-700">
                                     <i class="fas fa-clock text-amber-500"></i>
                                     <span>Belum Diambil</span>
                                 </div>
-                                <p class="text-[11px] text-gray-500 mt-1"><span id="pickupPendingCount">{{ $pickupSummary->pending_count }}</span> service</p>
-                                <p class="text-[10px] text-gray-400">Profit</p>
+                                <p class="text-2xs text-gray-500 mt-1"><span id="pickupPendingCount">{{ $pickupSummary->pending_count }}</span> service</p>
+                                <p class="text-2xs text-gray-500">Profit</p>
                                 <p id="pickupPendingProfit" class="text-sm font-semibold tabular-nums {{ $pickupSummary->pending_profit >= 0 ? 'text-emerald-600' : 'text-red-600' }}">Rp {{ number_format($pickupSummary->pending_profit, 0, ',', '.') }}</p>
                             </div>
                         </div>
                     </div>
                 </div>
-                <div class="h-1 rounded-b-xl bg-yellow-500"></div>
+                <div class="h-1 rounded-b-[1.5rem] bg-yellow-500"></div>
             </div>
         </div>
     </section>
@@ -226,16 +226,16 @@ $hasCustomRange = request()->has('from') && request()->has('to');
                 <span class="h-5 w-1.5 rounded-full bg-gradient-to-b from-yellow-500 to-amber-500"></span>
                 <h2 class="text-sm font-bold text-gray-800 uppercase tracking-wide">Service Terbaru</h2>
             </div>
-            <a href="{{ route('services.index') }}" class="text-[11px] sm:text-xs text-yellow-600 hover:text-yellow-700 font-medium whitespace-nowrap">Lihat Semua &rarr;</a>
+            <a href="{{ route('services.index') }}" class="text-2xs sm:text-xs text-yellow-600 hover:text-yellow-700 font-medium whitespace-nowrap">Lihat Semua &rarr;</a>
         </div>
-        <div class="bg-white border border-gray-200 rounded-xl shadow-sm overflow-hidden">
-            <p class="px-4 sm:px-5 pt-3 text-[10px] text-gray-400 italic">10 service terakhir yang dicatat</p>
+        <div class="bg-white clay overflow-hidden">
+            <p class="px-4 sm:px-5 pt-3 text-2xs text-gray-500">10 service terakhir yang dicatat</p>
             <div class="divide-y divide-gray-100" id="recentServicesList">
                 @forelse($recentServices as $service)
                 <div class="anm-row px-3 sm:px-5 py-2.5 sm:py-3 flex items-center justify-between hover:bg-gray-50/50">
                     <div class="flex items-center gap-2 sm:gap-3 min-w-0">
                         <div class="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-gradient-to-br from-yellow-50 to-amber-100 items-center justify-center flex-shrink-0 hidden sm:flex">
-                            <i class="fas fa-mobile-alt text-yellow-600 text-[10px] sm:text-xs"></i>
+                            <i class="fas fa-mobile-alt text-yellow-600 text-2xs sm:text-xs"></i>
                         </div>
                         <div class="min-w-0">
                             <p class="text-sm font-medium text-gray-900 truncate">{{ $service->customer?->nama ?? '-' }}</p>
@@ -252,11 +252,11 @@ $hasCustomRange = request()->has('from') && request()->has('to');
                         $label = match($service->status) { 'menunggu' => 'Menunggu', 'dikerjakan' => 'Dikerjakan', 'selesai' => 'Selesai', 'diambil' => 'Diambil', 'batal' => 'Batal', default => $service->status };
                         @endphp
                         <span class="inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-1 rounded-full text-xs font-medium leading-none {{ $cls }}"><span class="w-1.5 h-1.5 rounded-full inline-block flex-shrink-0 opacity-75" style="background:currentColor"></span>{{ $label }}</span>
-                        <span class="text-xs text-gray-400 w-10 sm:w-12 text-right tabular-nums">{{ $service->tanggal->format('d/m') }}</span>
+                        <span class="text-xs text-gray-500 w-10 sm:w-12 text-right tabular-nums">{{ $service->tanggal->format('d/m') }}</span>
                     </div>
                 </div>
                 @empty
-                <div class="px-5 py-10 text-center text-gray-400">
+                <div class="px-5 py-10 text-center text-gray-500">
                     <i class="fas fa-inbox text-3xl mb-2 block"></i>
                     <p class="text-sm">Belum ada service</p>
                 </div>
@@ -270,34 +270,34 @@ $hasCustomRange = request()->has('from') && request()->has('to');
 <div id="statusDetailModal" class="fixed inset-0 z-50 hidden" role="dialog" aria-modal="true" aria-labelledby="statusDetailModalTitle">
     <div class="absolute inset-0 bg-gray-900/50" data-modal-close></div>
     <div class="relative z-10 flex min-h-full items-center justify-center p-4">
-        <div class="w-full max-w-lg overflow-hidden rounded-2xl bg-white shadow-xl">
+        <div class="w-full max-w-lg overflow-hidden bg-white clay">
             <div class="flex items-start justify-between gap-3 border-b border-gray-100 px-5 py-4">
                 <div>
                     <h3 id="statusDetailModalTitle" class="text-sm font-bold text-gray-800">Rincian Status Service</h3>
-                    <p id="statusModalPeriod" class="mt-0.5 text-[11px] text-gray-400"></p>
+                    <p id="statusModalPeriod" class="mt-0.5 text-2xs text-gray-500"></p>
                 </div>
-                <button type="button" class="flex h-8 w-8 items-center justify-center rounded-lg text-gray-400 hover:bg-gray-100 hover:text-gray-600" data-modal-close aria-label="Tutup">
+                <button type="button" class="flex h-8 w-8 items-center justify-center rounded-lg text-gray-500 hover:bg-gray-100 hover:text-gray-600" data-modal-close aria-label="Tutup">
                     <i class="fas fa-times"></i>
                 </button>
             </div>
             <div class="max-h-[70vh] overflow-y-auto px-5 py-4">
                 <div class="grid grid-cols-2 gap-2">
                     <div class="rounded-lg border border-emerald-100 bg-emerald-50/60 px-3 py-2">
-                        <div class="flex items-center gap-1.5 text-[11px] font-semibold text-emerald-700">
+                        <div class="flex items-center gap-1.5 text-2xs font-semibold text-emerald-700">
                             <i class="fas fa-check-circle text-emerald-500"></i>
                             <span>Sudah Diambil</span>
                         </div>
-                        <p class="mt-1 text-[11px] text-gray-500"><span id="statusModalTakenCount">0</span> service</p>
-                        <p class="text-[10px] text-gray-400">Profit</p>
+                        <p class="mt-1 text-2xs text-gray-500"><span id="statusModalTakenCount">0</span> service</p>
+                        <p class="text-2xs text-gray-500">Profit</p>
                         <p id="statusModalTakenProfit" class="text-sm font-semibold tabular-nums text-emerald-600">Rp 0</p>
                     </div>
                     <div class="rounded-lg border border-amber-100 bg-amber-50/60 px-3 py-2">
-                        <div class="flex items-center gap-1.5 text-[11px] font-semibold text-amber-700">
+                        <div class="flex items-center gap-1.5 text-2xs font-semibold text-amber-700">
                             <i class="fas fa-clock text-amber-500"></i>
                             <span>Belum Diambil</span>
                         </div>
-                        <p class="mt-1 text-[11px] text-gray-500"><span id="statusModalPendingCount">0</span> service</p>
-                        <p class="text-[10px] text-gray-400">Profit</p>
+                        <p class="mt-1 text-2xs text-gray-500"><span id="statusModalPendingCount">0</span> service</p>
+                        <p class="text-2xs text-gray-500">Profit</p>
                         <p id="statusModalPendingProfit" class="text-sm font-semibold tabular-nums text-emerald-600">Rp 0</p>
                     </div>
                 </div>
@@ -305,7 +305,7 @@ $hasCustomRange = request()->has('from') && request()->has('to');
                 <div class="mt-4 overflow-x-auto">
                     <table class="w-full text-xs">
                         <thead>
-                            <tr class="border-b border-gray-100 text-left text-[10px] uppercase tracking-wide text-gray-400">
+                            <tr class="border-b border-gray-100 text-left text-2xs uppercase tracking-wide text-gray-500">
                                 <th class="py-2 pr-3 font-semibold">Status</th>
                                 <th class="py-2 px-3 text-right font-semibold">Jumlah</th>
                                 <th class="py-2 pl-3 text-right font-semibold">Profit</th>
@@ -376,9 +376,9 @@ function updateTabActive(period, hasCustom) {
     document.querySelectorAll('.period-btn').forEach(function(btn) {
         var p = btn.dataset.period;
         if (p === period && !hasCustom) {
-            btn.className = 'period-btn w-full sm:w-auto px-2 lg:px-3.5 py-1.5 lg:py-2 text-xs lg:text-sm font-medium rounded-lg transition-colors bg-gradient-to-r from-yellow-500 to-amber-500 text-white shadow-sm';
+            btn.className = 'period-btn w-full sm:w-auto px-2 lg:px-3.5 py-1.5 lg:py-2 text-xs lg:text-sm font-medium transition-colors clay-btn';
         } else {
-            btn.className = 'period-btn w-full sm:w-auto px-2 lg:px-3.5 py-1.5 lg:py-2 text-xs lg:text-sm font-medium rounded-lg transition-colors bg-white border border-gray-200 text-gray-600 hover:bg-gray-50 shadow-sm';
+            btn.className = 'period-btn w-full sm:w-auto px-2 lg:px-3.5 py-1.5 lg:py-2 text-xs lg:text-sm font-medium transition-colors bg-white clay-sm text-gray-600 hover:text-amber-700';
         }
     });
 }
@@ -558,7 +558,7 @@ function renderStatusModal() {
 function updateRecentServices(services) {
     var wrap = document.getElementById('recentServicesList');
     if (!wrap || !services || services.length === 0) {
-        if (wrap) wrap.innerHTML = '<div class="px-5 py-10 text-center text-gray-400"><i class="fas fa-inbox text-3xl mb-2 block"></i><p class="text-sm">Belum ada service</p></div>';
+        if (wrap) wrap.innerHTML = '<div class="px-5 py-10 text-center text-gray-500"><i class="fas fa-inbox text-3xl mb-2 block"></i><p class="text-sm">Belum ada service</p></div>';
         return;
     }
     var statusMap = {
@@ -581,7 +581,7 @@ function updateRecentServices(services) {
         }
                     html += '<div class="anm-row px-3 sm:px-5 py-2.5 sm:py-3 flex items-center justify-between hover:bg-gray-50/50">'
             + '<div class="flex items-center gap-2 sm:gap-3 min-w-0">'
-            +   '<div class="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-gradient-to-br from-yellow-50 to-amber-100 items-center justify-center flex-shrink-0 hidden sm:flex"><i class="fas fa-mobile-alt text-yellow-600 text-[10px] sm:text-xs"></i></div>'
+            +   '<div class="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-gradient-to-br from-yellow-50 to-amber-100 items-center justify-center flex-shrink-0 hidden sm:flex"><i class="fas fa-mobile-alt text-yellow-600 text-2xs sm:text-xs"></i></div>'
             +   '<div class="min-w-0">'
             +     '<p class="text-sm font-medium text-gray-900 truncate">' + s.customer_name + '</p>'
             +     '<p class="text-xs text-gray-500 truncate">' + s.type_hp + ' - ' + kerusakan + '</p>'
@@ -589,7 +589,7 @@ function updateRecentServices(services) {
             + '</div>'
             + '<div class="flex items-center gap-2 flex-shrink-0 ml-2">'
             +   '<span class="inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-1 rounded-full text-xs font-medium leading-none ' + st.cls + '"><span class="w-1.5 h-1.5 rounded-full inline-block flex-shrink-0 opacity-75" style="background:currentColor"></span>' + st.label + '</span>'
-            +   '<span class="text-xs text-gray-400 w-10 sm:w-12 text-right tabular-nums">' + s.tanggal + '</span>'
+            +   '<span class="text-xs text-gray-500 w-10 sm:w-12 text-right tabular-nums">' + s.tanggal + '</span>'
             + '</div></div>';
     });
     wrap.innerHTML = html;
@@ -612,22 +612,22 @@ function kpiCardHTML(cfg) {
         changeHtml = '<div class="flex items-center gap-1 mt-1">'
             + '<i class="fas fa-' + (up ? 'arrow-up' : 'arrow-down') + ' text-' + color + '-500 text-xs"></i>'
             + '<span class="text-xs font-medium text-' + color + '-600">' + fmtPct(cfg.change) + '</span>'
-            + '<span class="text-xs text-gray-400">vs periode lalu</span>'
+            + '<span class="text-xs text-gray-500">vs periode lalu</span>'
             + '</div>';
     } else {
-        changeHtml = '<div class="flex items-center gap-1 mt-1"><span class="text-xs font-medium text-gray-400">Belum ada data pembanding</span></div>';
+        changeHtml = '<div class="flex items-center gap-1 mt-1"><span class="text-xs font-medium text-gray-500">Belum ada data pembanding</span></div>';
     }
 
-    var foot  = cfg.foot  ? '<p class="text-xs text-gray-400 mt-3">' + cfg.foot + '</p>' : '';
+    var foot  = cfg.foot  ? '<p class="text-xs text-gray-500 mt-3">' + cfg.foot + '</p>' : '';
     var extra = cfg.extra || '';
 
     return ''
-    + '<div class="anm-card card-glow bg-white border border-gray-200 rounded-xl shadow-sm overflow-hidden group flex flex-col h-full transition-all duration-200 ease-in-out hover:-translate-y-1 hover:shadow-lg">'
+    + '<div class="anm-card card-glow bg-white clay overflow-hidden group flex flex-col h-full transition-all duration-200 ease-in-out hover:-translate-y-1 hover:shadow-lg">'
     +   '<div class="p-4 sm:p-5 flex-1 flex flex-col">'
     +     '<div class="flex items-start justify-between">'
     +       '<div class="flex-1 min-w-0">'
 + '<p class="text-xs text-gray-500 uppercase tracking-wider font-medium truncate">' + cfg.title + '</p>'
-+ '<p class="text-[10px] text-gray-400 italic mt-1 hidden sm:block truncate">' + cfg.desc + '</p>'
++ '<p class="text-2xs text-gray-500 mt-1 hidden sm:block truncate">' + cfg.desc + '</p>'
     +                             '<p class="text-base sm:text-xl lg:text-2xl font-bold mt-1 kpi-value ' + cfg.valueCls + '" data-value="' + cfg.value + '">' + fmtRp(cfg.value) + '</p>'
     +         extra
     +         changeHtml
@@ -706,12 +706,12 @@ function buildKpiCardsHTML(d, periodLabel) {
                     });
                 }
                 function renderFeeMobile(f, icon, color) {
-                    return '<span class="text-gray-400 truncate"><i class="fas ' + icon + ' text-[10px] ' + color + ' mr-1"></i>' + escHtml(f.label) + '</span><span class="font-medium text-gray-900 tabular-nums text-right">' + fmtRp(f.total) + '</span>'
-                        + (f.keterangan ? '<span class="text-[10px] text-gray-400 col-span-2 -mt-1 mb-1 pl-4 italic truncate">' + escHtml(f.keterangan) + '</span>' : '');
+                    return '<span class="text-gray-500 truncate"><i class="fas ' + icon + ' text-2xs ' + color + ' mr-1"></i>' + escHtml(f.label) + '</span><span class="font-medium text-gray-900 tabular-nums text-right">' + fmtRp(f.total) + '</span>'
+                        + (f.keterangan ? '<span class="text-2xs text-gray-500 col-span-2 -mt-1 mb-1 pl-4 truncate">' + escHtml(f.keterangan) + '</span>' : '');
                 }
                 function renderFeeDesktop(f, icon, color) {
-                    return '<div class="flex items-center justify-between gap-2"><span class="text-gray-400 truncate"><i class="fas ' + icon + ' text-[10px] ' + color + ' mr-1"></i>' + escHtml(f.label) + '</span><span class="font-medium text-gray-900 tabular-nums">' + fmtRp(f.total) + '</span></div>'
-                        + (f.keterangan ? '<div class="text-[10px] text-gray-400 italic truncate pl-4 -mt-0.5">' + escHtml(f.keterangan) + '</div>' : '');
+                    return '<div class="flex items-center justify-between gap-2"><span class="text-gray-500 truncate"><i class="fas ' + icon + ' text-2xs ' + color + ' mr-1"></i>' + escHtml(f.label) + '</span><span class="font-medium text-gray-900 tabular-nums">' + fmtRp(f.total) + '</span></div>'
+                        + (f.keterangan ? '<div class="text-2xs text-gray-500 truncate pl-4 -mt-0.5">' + escHtml(f.keterangan) + '</div>' : '');
                 }
                 var feeMobile = '', feeDesktop = '';
                 regularFees.forEach(function(f) {
@@ -719,24 +719,24 @@ function buildKpiCardsHTML(d, periodLabel) {
                     feeDesktop += renderFeeDesktop(f, 'fa-user', 'text-purple-500');
                 });
                 if (Number(d.lainnya) > 0) {
-                    feeMobile += '<span class="text-gray-400 truncate"><i class="fas fa-box text-[10px] text-amber-500 mr-1"></i>Lainnya</span><span class="font-medium text-gray-900 tabular-nums text-right">' + fmtRp(d.lainnya) + '</span>';
-                    feeDesktop += '<div class="flex items-center justify-between gap-2"><span class="text-gray-400 truncate"><i class="fas fa-box text-[10px] text-amber-500 mr-1"></i>Lainnya</span><span class="font-medium text-gray-900 tabular-nums">' + fmtRp(d.lainnya) + '</span></div>';
+                    feeMobile += '<span class="text-gray-500 truncate"><i class="fas fa-box text-2xs text-amber-500 mr-1"></i>Lainnya</span><span class="font-medium text-gray-900 tabular-nums text-right">' + fmtRp(d.lainnya) + '</span>';
+                    feeDesktop += '<div class="flex items-center justify-between gap-2"><span class="text-gray-500 truncate"><i class="fas fa-box text-2xs text-amber-500 mr-1"></i>Lainnya</span><span class="font-medium text-gray-900 tabular-nums">' + fmtRp(d.lainnya) + '</span></div>';
                 }
                 tambahanFees.forEach(function(f) {
                     feeMobile += renderFeeMobile(f, 'fa-plus-circle', 'text-amber-500');
                     feeDesktop += renderFeeDesktop(f, 'fa-plus-circle', 'text-amber-500');
                 });
                 var bankJagoMobile = Number(d.bank_jago) > 0
-                    ? '<span class="text-gray-400 truncate"><i class="fas fa-university text-[10px] text-blue-500 mr-1"></i>Bank Jago</span><span class="font-medium text-gray-900 tabular-nums text-right">' + fmtRp(d.bank_jago) + '</span>'
+                    ? '<span class="text-gray-500 truncate"><i class="fas fa-university text-2xs text-blue-500 mr-1"></i>Bank Jago</span><span class="font-medium text-gray-900 tabular-nums text-right">' + fmtRp(d.bank_jago) + '</span>'
                     : '';
                 var bankJagoDesktop = Number(d.bank_jago) > 0
-                    ? '<div class="flex items-center justify-between gap-2"><span class="text-gray-400 truncate"><i class="fas fa-university text-[10px] text-blue-500 mr-1"></i>Bank Jago</span><span class="font-medium text-gray-900 tabular-nums">' + fmtRp(d.bank_jago) + '</span></div>'
+                    ? '<div class="flex items-center justify-between gap-2"><span class="text-gray-500 truncate"><i class="fas fa-university text-2xs text-blue-500 mr-1"></i>Bank Jago</span><span class="font-medium text-gray-900 tabular-nums">' + fmtRp(d.bank_jago) + '</span></div>'
                     : '';
                 var emptyNote = (feeMobile === '' && bankJagoMobile === '')
-                    ? '<span class="text-gray-400 italic col-span-2">Belum ada komponen biaya pada periode ini</span>'
+                    ? '<span class="text-gray-500 col-span-2">Belum ada komponen biaya pada periode ini</span>'
                     : '';
                 var emptyNoteDesktop = (feeDesktop === '' && bankJagoDesktop === '')
-                    ? '<div class="text-gray-400 italic">Belum ada komponen biaya pada periode ini</div>'
+                    ? '<div class="text-gray-500">Belum ada komponen biaya pada periode ini</div>'
                     : '';
                 return '<div class="grid grid-cols-2 gap-x-3 gap-y-0.5 mt-3 text-xs sm:hidden">'
                     + bankJagoMobile
@@ -859,7 +859,7 @@ function updateKpiOnly(d, periodLabel) {
         ew.innerHTML = '<div class="bg-amber-50 border border-amber-200 text-amber-700 px-4 py-3 rounded-xl flex items-center gap-3 shadow-sm">'
             + '<i class="fas fa-info-circle text-amber-500 text-lg"></i>'
             + '<div class="flex-1">Belum ada data service pada periode ini.'
-            + '<span class="text-[11px] text-amber-600 block mt-0.5">Gunakan filter waktu atau pilih periode lain untuk melihat laporan.</span></div>'
+            + '<span class="text-2xs text-amber-600 block mt-0.5">Gunakan filter waktu atau pilih periode lain untuk melihat laporan.</span></div>'
             + '</div>';
     } else {
         ew.innerHTML = '';
