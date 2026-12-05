@@ -189,17 +189,17 @@ nav::-webkit-scrollbar { width: 6px; height: 6px; }
         inset -1px -1px 4px rgba(255, 255, 255, 0.9);
 }
 
-/* Tombol primer — gradient amber digeser satu tingkat untuk kontras */
+/* Tombol primer — amber-700 → amber-800, kontras AA (≥4.5:1) */
 @utility clay-btn {
     border-width: 0;
     border-radius: 0.875rem;
-    background-image: linear-gradient(160deg, #d97706, #b45309);
+    background-image: linear-gradient(160deg, #b45309, #92400e);
     color: #ffffff;
     font-weight: 600;
     letter-spacing: 0.01em;
     text-shadow: 0 1px 1px rgba(69, 26, 3, 0.45);
     box-shadow:
-        0 5px 12px -5px rgba(180, 83, 9, 0.5),
+        0 5px 12px -5px rgba(146, 64, 14, 0.5),
         0 2px 0 rgba(120, 53, 15, 0.55),
         inset 0 2px 1px rgba(255, 255, 255, 0.35),
         inset 0 -2px 4px rgba(120, 53, 15, 0.25);
@@ -208,7 +208,7 @@ nav::-webkit-scrollbar { width: 6px; height: 6px; }
     &:hover {
         transform: translateY(-1px);
         box-shadow:
-            0 8px 16px -6px rgba(180, 83, 9, 0.55),
+            0 8px 16px -6px rgba(146, 64, 14, 0.55),
             0 2px 0 rgba(120, 53, 15, 0.55),
             inset 0 2px 1px rgba(255, 255, 255, 0.4),
             inset 0 -2px 4px rgba(120, 53, 15, 0.25);
@@ -217,7 +217,7 @@ nav::-webkit-scrollbar { width: 6px; height: 6px; }
     &:active {
         transform: translateY(1px);
         box-shadow:
-            0 3px 8px -6px rgba(180, 83, 9, 0.45),
+            0 3px 8px -6px rgba(146, 64, 14, 0.45),
             inset 0 3px 6px rgba(120, 53, 15, 0.35),
             inset 0 -1px 1px rgba(255, 255, 255, 0.2);
     }
