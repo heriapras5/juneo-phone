@@ -16,12 +16,25 @@
 .kpi-value { transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1); }
 .kpi-bounce { transform: scale(1.06); }
 .card-glow { transition: all 0.25s ease-in-out; }
-.card-glow:hover { transform: translateY(-3px); box-shadow: 0 12px 24px -8px rgba(245,158,11,0.15), 0 4px 8px -4px rgba(0,0,0,0.08); }
+.card-glow:hover {
+    transform: translateY(-3px);
+    box-shadow:
+        0 14px 28px -10px rgba(245, 158, 11, 0.22),
+        8px 10px 22px -6px rgba(17, 24, 39, 0.10),
+        -4px -4px 12px rgba(255, 255, 255, 0.85),
+        inset 1px 1px 2px rgba(255, 255, 255, 0.95),
+        inset -2px -2px 5px rgba(17, 24, 39, 0.05);
+}
 .card-bar { position: relative; overflow: hidden; }
 .card-bar::after { content: ''; position: absolute; inset: 0; width: 35%; background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.5) 50%, transparent 100%); animation: barShimmer 2.4s ease-in-out infinite; }
 @keyframes barShimmer { 0% { transform: translateX(-100%); } 100% { transform: translateX(350%); } }
 .spark-line { stroke-dasharray: 600; stroke-dashoffset: 600; animation: drawLine 3.5s ease-in-out infinite alternate; }
 @keyframes drawLine { 0% { stroke-dashoffset: 600; } 100% { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) {
+    .anm-wrap, .anm-card, .anm-row, .kpi-value, .card-glow { transition: none; }
+    .card-bar::after, .anm-pulse { animation: none; }
+    .spark-line { animation: none; stroke-dashoffset: 0; }
+}
 </style>
 @endpush
 
@@ -622,7 +635,7 @@ function kpiCardHTML(cfg) {
     var extra = cfg.extra || '';
 
     return ''
-    + '<div class="anm-card card-glow bg-white clay overflow-hidden group flex flex-col h-full transition-all duration-200 ease-in-out hover:-translate-y-1 hover:shadow-lg">'
+    + '<div class="anm-card card-glow bg-white clay overflow-hidden group flex flex-col h-full">'
     +   '<div class="p-4 sm:p-5 flex-1 flex flex-col">'
     +     '<div class="flex items-start justify-between">'
     +       '<div class="flex-1 min-w-0">'
