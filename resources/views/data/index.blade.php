@@ -7,7 +7,7 @@
 <div class="lg:grid lg:grid-cols-2 lg:gap-6 space-y-6 lg:space-y-0">
 
     {{-- Backup Section --}}
-    <div class="bg-white border border-gray-200 rounded-xl shadow-sm p-5">
+    <div class="bg-white clay p-5">
         <div class="flex items-center gap-2 mb-4">
             <div class="w-1 h-6 bg-blue-500 rounded-full"></div>
             <span class="text-sm font-semibold text-gray-700">Backup Data</span>
@@ -18,17 +18,17 @@
             <div class="bg-blue-50/50 rounded-lg p-3 text-center">
                 <i class="fas fa-wrench text-blue-400 text-lg mb-1"></i>
                 <p class="text-lg font-bold text-gray-800">{{ number_format($serviceCount, 0, ',', '.') }}</p>
-                <p class="text-[10px] text-gray-500">Service</p>
+                <p class="text-2xs text-gray-500">Service</p>
             </div>
             <div class="bg-green-50/50 rounded-lg p-3 text-center">
                 <i class="fas fa-users text-green-400 text-lg mb-1"></i>
                 <p class="text-lg font-bold text-gray-800">{{ number_format($customerCount, 0, ',', '.') }}</p>
-                <p class="text-[10px] text-gray-500">Pelanggan</p>
+                <p class="text-2xs text-gray-500">Pelanggan</p>
             </div>
             <div class="bg-purple-50/50 rounded-lg p-3 text-center">
                 <i class="fas fa-shopping-bag text-purple-400 text-lg mb-1"></i>
                 <p class="text-lg font-bold text-gray-800">{{ number_format($biayaCount, 0, ',', '.') }}</p>
-                <p class="text-[10px] text-gray-500">Kebutuhan Pribadi</p>
+                <p class="text-2xs text-gray-500">Kebutuhan Pribadi</p>
             </div>
         </div>
 
@@ -44,7 +44,7 @@
     </div>
 
     {{-- Restore Section --}}
-    <div class="bg-white border border-gray-200 rounded-xl shadow-sm p-5">
+    <div class="bg-white clay p-5">
         <div class="flex items-center gap-2 mb-4">
             <div class="w-1 h-6 bg-emerald-500 rounded-full"></div>
             <span class="text-sm font-semibold text-gray-700">Restore Data</span>
@@ -61,7 +61,7 @@
                 <div class="flex flex-col items-center gap-2">
                     <i class="fas fa-cloud-upload-alt text-3xl text-emerald-500/50"></i>
                     <p class="text-sm text-gray-500">Klik untuk pilih file backup</p>
-                    <p class="text-xs text-gray-400">Format: .xlsx (maks 5MB)</p>
+                    <p class="text-xs text-gray-500">Format: .xlsx (maks 5MB)</p>
                 </div>
                 <input type="file" name="file" x-ref="fileInput" accept=".xlsx"
                     class="hidden" @change="fileName = $event.target.files[0]?.name || ''">

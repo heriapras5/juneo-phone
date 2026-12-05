@@ -11,7 +11,7 @@
 
 @section('content')
 <div class="space-y-4" x-data="{ loading: false }">
-    <div class="bg-white border border-gray-200 rounded-xl p-5 shadow-sm">
+    <div class="bg-white clay p-5">
         <form method="GET">
             <div class="flex flex-wrap items-end gap-3">
                 <div>
@@ -45,11 +45,11 @@
                         @endforeach
                     </select>
                 </div>
-                <button type="submit" class="px-4 py-2 bg-gradient-to-r from-yellow-500 to-amber-500 text-white rounded-lg text-sm font-medium hover:from-yellow-400 hover:to-amber-400 shadow-sm">
+                <button type="submit" class="px-4 py-2 clay-btn text-sm">
                     <i class="fas fa-search"></i> Filter
                 </button>
                 @if(request()->filled('customer_id') || $from || $to)
-                <a href="{{ route('reports.index') }}" class="px-4 py-2 bg-gray-100 text-gray-600 rounded-lg text-sm hover:bg-gray-200 flex items-center gap-1 shadow-sm">
+                <a href="{{ route('reports.index') }}" class="px-4 py-2 clay-btn-ghost text-sm flex items-center gap-1">
                     <i class="fas fa-times"></i> Reset
                 </a>
                 @endif
@@ -69,7 +69,7 @@
         </form>
     </div>
 
-    <div class="bg-white border border-gray-200 rounded-xl shadow-sm">
+    <div class="bg-white clay">
         <div class="rounded-xl" x-data="scrollSync">
             <div class="overflow-x-auto" x-ref="table" @scroll="syncFromTable">
             <table class="w-full">
@@ -142,11 +142,11 @@
                         <td class="px-4 py-3 text-sm text-gray-600 max-w-[220px]">
                             @forelse($rMerger as $rKr)
                                 <div class="truncate leading-relaxed">
-                                    <span class="text-gray-400">-</span>
+                                    <span class="text-gray-500">-</span>
                                     <span>{{ $rKr['nama'] }}</span>
                                 </div>
                             @empty
-                                <span class="text-gray-400">-</span>
+                                <span class="text-gray-500">-</span>
                             @endforelse
                         </td>
                         <td class="px-4 py-3 text-sm text-center whitespace-nowrap">
@@ -158,11 +158,11 @@
                                     @if($rKr['teknisi'])
                                         <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs font-medium border {{ $rKrHelper?->warna ?? 'bg-gray-100 text-gray-600 border-gray-200' }}">{{ $rKrHelper?->nama ?? ucfirst($rKr['teknisi']) }}</span>
                                     @else
-                                        <span class="text-gray-400">-</span>
+                                        <span class="text-gray-500">-</span>
                                     @endif
                                 </div>
                             @empty
-                                <span class="text-gray-400">-</span>
+                                <span class="text-gray-500">-</span>
                             @endforelse
                         </td>
                         <td class="px-4 py-3 text-sm text-gray-900 whitespace-nowrap tabular-nums text-right">Rp {{ number_format($service->pengeluaran, 0, ',', '.') }}</td>
@@ -199,67 +199,67 @@
 
     @php $profit = $totalOmzet - $totalPengeluaran - $kebutuhanPribadi; @endphp
     @if($services->total() > 0)
-    <div class="bg-white border border-gray-200 rounded-xl shadow-sm">
+    <div class="bg-white clay">
         <div class="px-5 py-4">
             <div class="flex items-center gap-2 mb-4">
                 <span class="h-4 w-1 rounded-full bg-gradient-to-b from-yellow-500 to-amber-500"></span>
                 <h3 class="text-sm font-bold text-gray-800 uppercase tracking-wide">Ringkasan Periode</h3>
             </div>
             <div class="grid grid-cols-2 lg:grid-cols-4 gap-2 sm:gap-4 items-stretch">
-                <div class="bg-white border border-gray-200 rounded-xl shadow-sm overflow-hidden flex flex-col h-full">
+                <div class="bg-white clay overflow-hidden flex flex-col h-full">
                     <div class="p-3 sm:p-5 flex-1 flex flex-col gap-1">
                         <div class="flex items-center gap-1 sm:gap-2">
                             <div class="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-red-50 to-rose-100 flex items-center justify-center shadow-md flex-shrink-0">
                                 <i class="fas fa-cart-shopping text-red-600 text-sm sm:text-lg"></i>
                             </div>
                             <div class="min-w-0">
-                                <p class="text-[11px] text-gray-500 font-medium uppercase tracking-wider">Pengeluaran</p>
-                                <p class="text-[10px] text-gray-400 truncate">Modal sparepart</p>
+                                <p class="text-2xs text-gray-500 font-medium uppercase tracking-wider">Pengeluaran</p>
+                                <p class="text-2xs text-gray-500 truncate">Modal sparepart</p>
                             </div>
                         </div>
                         <p class="text-sm sm:text-lg font-bold text-red-600 mt-1">Rp {{ number_format($totalPengeluaran, 0, ',', '.') }}</p>
                     </div>
                     <div class="h-1 bg-red-500"></div>
                 </div>
-                <div class="bg-white border border-gray-200 rounded-xl shadow-sm overflow-hidden flex flex-col h-full">
+                <div class="bg-white clay overflow-hidden flex flex-col h-full">
                     <div class="p-3 sm:p-5 flex-1 flex flex-col gap-1">
                         <div class="flex items-center gap-1 sm:gap-2">
                             <div class="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-emerald-50 to-green-100 flex items-center justify-center shadow-md flex-shrink-0">
                                 <i class="fas fa-money-bill-wave text-emerald-600 text-sm sm:text-lg"></i>
                             </div>
                             <div class="min-w-0">
-                                <p class="text-[11px] text-gray-500 font-medium uppercase tracking-wider">Omzet</p>
-                                <p class="text-[10px] text-gray-400 truncate">Total tagihan jasa</p>
+                                <p class="text-2xs text-gray-500 font-medium uppercase tracking-wider">Omzet</p>
+                                <p class="text-2xs text-gray-500 truncate">Total tagihan jasa</p>
                             </div>
                         </div>
                         <p class="text-sm sm:text-lg font-bold text-gray-900 mt-1">Rp {{ number_format($totalOmzet, 0, ',', '.') }}</p>
                     </div>
                     <div class="h-1 bg-emerald-500"></div>
                 </div>
-                <div class="bg-white border border-gray-200 rounded-xl shadow-sm overflow-hidden flex flex-col h-full">
+                <div class="bg-white clay overflow-hidden flex flex-col h-full">
                     <div class="p-3 sm:p-5 flex-1 flex flex-col gap-1">
                         <div class="flex items-center gap-1 sm:gap-2">
                             <div class="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-orange-50 to-amber-100 flex items-center justify-center shadow-md flex-shrink-0">
                                 <i class="fas fa-wallet text-orange-600 text-sm sm:text-lg"></i>
                             </div>
                             <div class="min-w-0">
-                                <p class="text-[11px] text-gray-500 font-medium uppercase tracking-wider">Kebutuhan Pribadi</p>
-                                <p class="text-[10px] text-gray-400 truncate">Bank Jago + Fee + Lainnya</p>
+                                <p class="text-2xs text-gray-500 font-medium uppercase tracking-wider">Kebutuhan Pribadi</p>
+                                <p class="text-2xs text-gray-500 truncate">Bank Jago + Fee + Lainnya</p>
                             </div>
                         </div>
                         <p class="text-sm sm:text-lg font-bold text-orange-600 mt-1">Rp {{ number_format($kebutuhanPribadi, 0, ',', '.') }}</p>
                     </div>
                     <div class="h-1 bg-orange-500"></div>
                 </div>
-                <div class="bg-white border border-gray-200 rounded-xl shadow-sm overflow-hidden flex flex-col h-full">
+                <div class="bg-white clay overflow-hidden flex flex-col h-full">
                     <div class="p-3 sm:p-5 flex-1 flex flex-col gap-1">
                         <div class="flex items-center gap-1 sm:gap-2">
                             <div class="w-9 h-9 sm:w-11 sm:h-11 rounded-xl {{ $profit >= 0 ? 'bg-gradient-to-br from-emerald-50 to-green-100' : 'bg-gradient-to-br from-red-50 to-rose-100' }} flex items-center justify-center shadow-md flex-shrink-0">
                                 <i class="fas fa-coins {{ $profit >= 0 ? 'text-emerald-600' : 'text-red-600' }} text-sm sm:text-lg"></i>
                             </div>
                             <div class="min-w-0">
-                                <p class="text-[11px] text-gray-500 font-medium uppercase tracking-wider">Profit</p>
-                                <p class="text-[10px] text-gray-400 truncate">Omzet - Pengeluaran - Kebutuhan Pribadi</p>
+                                <p class="text-2xs text-gray-500 font-medium uppercase tracking-wider">Profit</p>
+                                <p class="text-2xs text-gray-500 truncate">Omzet - Pengeluaran - Kebutuhan Pribadi</p>
                             </div>
                         </div>
                         <p class="text-sm sm:text-lg font-bold {{ $profit >= 0 ? 'text-emerald-600' : 'text-red-600' }} mt-1">Rp {{ number_format($profit, 0, ',', '.') }}</p>
@@ -280,10 +280,10 @@
         x-transition:leave-start="opacity-100"
         x-transition:leave-end="opacity-0"
         class="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm">
-        <div class="bg-white rounded-2xl shadow-2xl px-10 py-8 text-center" @click.stop>
+        <div class="bg-white px-10 py-8 text-center clay" @click.stop>
             <i class="fas fa-spinner fa-spin text-4xl text-yellow-500 mb-4 block"></i>
             <p class="text-sm font-medium text-gray-700">Menyiapkan laporan...</p>
-            <p class="text-xs text-gray-400 mt-1">Mohon tunggu sebentar</p>
+            <p class="text-xs text-gray-500 mt-1">Mohon tunggu sebentar</p>
         </div>
     </div>
 </div>

@@ -9,7 +9,7 @@
 @endif
 <div x-data="sparepartPage" x-init="if (window._pageData?.editSparepart) { $nextTick(() => openEditModal(window._pageData.editSparepart)); }">
     <div class="space-y-4">
-        <div class="bg-white border border-gray-200 rounded-xl p-5 shadow-sm">
+        <div class="bg-white clay p-5">
             <div class="flex flex-wrap items-end gap-3">
                 <form method="GET" class="flex flex-wrap items-end gap-3">
                     <div>
@@ -49,12 +49,12 @@
                         </select>
                     </div>
                     <button type="submit"
-                        class="px-4 py-2 bg-gradient-to-r from-yellow-500 to-amber-500 text-white rounded-lg text-sm font-medium hover:from-yellow-400 hover:to-amber-400 shadow-sm">
+                        class="px-4 py-2 clay-btn text-sm">
                         <i class="fas fa-search"></i> Filter
                     </button>
                     @if(request()->anyFilled(['search', 'kategori', 'brand', 'toko']))
                     <a href="{{ route('spareparts.index') }}"
-                        class="px-4 py-2 bg-gray-100 text-gray-600 rounded-lg text-sm hover:bg-gray-200">
+                        class="px-4 py-2 clay-btn-ghost text-sm">
                         <i class="fas fa-times"></i> Reset
                     </a>
                     @endif
@@ -67,7 +67,7 @@
                             <i class="fas fa-chevron-down text-xs" :class="{ 'rotate-180': open }"></i>
                         </button>
                         <div x-show="open" x-cloak
-                            class="absolute right-0 mt-1 w-36 bg-white border border-gray-200 rounded-lg shadow-lg z-20 overflow-hidden">
+                            class="absolute right-0 mt-1 w-36 bg-white clay-sm z-20 overflow-hidden">
                             <a href="{{ route('spareparts.export-excel', request()->only(['kategori', 'brand', 'toko', 'search'])) }}"
                                 target="_blank"
                                 class="flex items-center gap-2 px-3 py-2 text-sm text-gray-700 hover:bg-gray-50">
@@ -85,14 +85,14 @@
                         <i class="fas fa-store"></i> Toko
                     </button>
                     <button type="button" @click="openCreateModal()"
-                        class="px-4 py-2 bg-gradient-to-r from-yellow-500 to-amber-500 hover:from-yellow-400 hover:to-amber-400 text-white font-medium rounded-lg text-sm flex items-center gap-2 shadow-sm flex-shrink-0">
+                        class="px-4 py-2 clay-btn text-sm flex items-center gap-2 flex-shrink-0">
                         <i class="fas fa-plus"></i> Tambah
                     </button>
                 </div>
             </div>
         </div>
 
-        <div class="bg-white border border-gray-200 rounded-xl shadow-sm">
+        <div class="bg-white clay">
             <div class="rounded-xl" x-data="scrollSync">
                 <div class="overflow-x-auto" x-ref="table" @scroll="syncFromTable">
                 <table class="w-full min-w-[1300px]">
@@ -133,7 +133,7 @@
                             <td class="px-5 py-3 text-sm text-center whitespace-nowrap">
                                 <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold
                                     {{ $sparepart->stok > 10 ? 'bg-emerald-500 text-white' : ($sparepart->stok > 0 ? 'bg-yellow-500 text-white' : 'bg-red-500 text-white') }}">
-                                    <i class="fas {{ $sparepart->stok > 0 ? 'fa-check-circle' : 'fa-exclamation-circle' }} text-[10px]"></i>
+                                    <i class="fas {{ $sparepart->stok > 0 ? 'fa-check-circle' : 'fa-exclamation-circle' }} text-2xs"></i>
                                     {{ $sparepart->stok }}
                                 </span>
                             </td>
@@ -168,7 +168,7 @@
                         </tr>
                         @empty
                         <tr>
-                            <td colspan="10" class="px-5 py-12 text-center text-gray-400">
+                            <td colspan="10" class="px-5 py-12 text-center text-gray-500">
                     @if(request()->anyFilled(['search', 'kategori', 'brand', 'toko']))
                                 <i class="fas fa-search text-3xl mb-2 block"></i>
                                 Data tidak ditemukan
@@ -203,11 +203,11 @@
         x-transition:leave-start="opacity-100"
         x-transition:leave-end="opacity-0"
         class="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm">
-        <div @click.stop class="bg-white rounded-2xl shadow-2xl p-6 w-full max-w-lg mx-4 border border-gray-200 relative max-h-[90vh] overflow-y-auto overflow-x-hidden">
+        <div @click.stop class="bg-white p-6 w-full max-w-lg mx-4 relative max-h-[90vh] overflow-y-auto overflow-x-hidden clay">
             <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-yellow-400 via-amber-500 to-yellow-400"></div>
             <div class="flex items-center justify-between mb-6 mt-2">
                 <h3 class="text-lg font-semibold text-gray-900" x-text="editingId ? 'Edit Sparepart' : 'Tambah Sparepart'"></h3>
-                <button @click="closeModal()" title="Tutup" class="text-gray-400 hover:text-gray-600"><i class="fas fa-times"></i></button>
+                <button @click="closeModal()" title="Tutup" class="text-gray-500 hover:text-gray-600"><i class="fas fa-times"></i></button>
             </div>
             <form :action="editingId ? '{{ url('spareparts') }}/' + editingId : '{{ route('spareparts.store') }}'" method="POST"
                 @submit="if (loading) { $event.preventDefault(); return; } loading = true">
@@ -224,11 +224,11 @@
                                     :class="{ 'border-yellow-500 ring-2 ring-yellow-500/30': brandDropdownOpen }">
                                     <span class="truncate" x-text="formData.brand || '-- Pilih Brand --'"></span>
                                     <span class="flex items-center gap-1.5">
-                                        <i class="fas fa-chevron-down text-gray-400 text-xs flex-shrink-0" :class="{ 'rotate-180': brandDropdownOpen }"></i>
+                                        <i class="fas fa-chevron-down text-gray-500 text-xs flex-shrink-0" :class="{ 'rotate-180': brandDropdownOpen }"></i>
                                     </span>
                                 </button>
                                 <div x-show="brandDropdownOpen" x-cloak
-                                    class="absolute z-20 w-full mt-1 bg-white border border-gray-200 rounded-lg shadow-lg overflow-hidden">
+                                    class="absolute z-20 w-full mt-1 bg-white clay-sm overflow-hidden">
                                     <div class="p-2 border-b border-gray-100">
                                         <input type="text" x-ref="brandSearchInput" x-model="brandSearch"
                                             placeholder="Cari brand..."
@@ -265,11 +265,11 @@
                                     :class="{ 'border-yellow-500 ring-2 ring-yellow-500/30': kategoriDropdownOpen }">
                                     <span class="truncate" x-text="formData.kategori || '-- Pilih Kategori --'"></span>
                                     <span class="flex items-center gap-1.5">
-                                        <i class="fas fa-chevron-down text-gray-400 text-xs flex-shrink-0" :class="{ 'rotate-180': kategoriDropdownOpen }"></i>
+                                        <i class="fas fa-chevron-down text-gray-500 text-xs flex-shrink-0" :class="{ 'rotate-180': kategoriDropdownOpen }"></i>
                                     </span>
                                 </button>
                                 <div x-show="kategoriDropdownOpen" x-cloak
-                                    class="absolute z-20 w-full mt-1 bg-white border border-gray-200 rounded-lg shadow-lg overflow-hidden">
+                                    class="absolute z-20 w-full mt-1 bg-white clay-sm overflow-hidden">
                                     <div class="p-2 border-b border-gray-100">
                                         <input type="text" x-ref="kategoriSearchInput" x-model="kategoriSearch"
                                             placeholder="Cari kategori..."
@@ -330,13 +330,13 @@
                             <div class="relative" @click.outside="tokoDropdownOpen = false">
                                 <button type="button" @click="tokoDropdownOpen = !tokoDropdownOpen"
                                     class="w-full px-3 py-2 bg-white border border-gray-200 rounded-lg text-sm focus:ring-2 focus:ring-yellow-500/30 focus:border-yellow-500 text-gray-900 outline-none flex items-center justify-between gap-2 text-left">
-                                    <span x-text="formData.toko || '-- Pilih Toko --'" :class="{'text-gray-400': !formData.toko}"></span>
+                                    <span x-text="formData.toko || '-- Pilih Toko --'" :class="{'text-gray-500': !formData.toko}"></span>
                                     <span class="flex items-center gap-1.5">
-                                        <i class="fas fa-chevron-down text-xs text-gray-400" :class="{'rotate-180': tokoDropdownOpen}"></i>
+                                        <i class="fas fa-chevron-down text-xs text-gray-500" :class="{'rotate-180': tokoDropdownOpen}"></i>
                                     </span>
                                 </button>
                                 <div x-show="tokoDropdownOpen" x-cloak
-                                    class="absolute z-20 mt-1 w-full bg-white border border-gray-200 rounded-lg shadow-lg max-h-48 overflow-hidden">
+                                    class="absolute z-20 mt-1 w-full bg-white clay-sm max-h-48 overflow-hidden">
                                     <div class="p-1.5 border-b border-gray-100">
                                         <input type="text" x-model="tokoSearch" x-ref="tokoSearchInput"
                                             placeholder="Cari toko..." @keydown.escape="tokoDropdownOpen = false"
@@ -351,7 +351,7 @@
                                                 <i x-show="formData.toko === o.nama" class="fas fa-check text-yellow-500 text-xs"></i>
                                             </button>
                                         </template>
-                                        <div x-show="filteredToko.length === 0 && !tokoSearch" class="px-3 py-2 text-sm text-gray-400">Tidak ada toko</div>
+                                        <div x-show="filteredToko.length === 0 && !tokoSearch" class="px-3 py-2 text-sm text-gray-500">Tidak ada toko</div>
                                         <div x-show="tokoSearch.trim() !== '' && filteredToko.length === 0" class="px-3 py-2 border-t border-gray-100">
                                             <button type="button" @click="quickAddToko()"
                                                 class="w-full text-left text-sm text-indigo-600 hover:text-indigo-700 flex items-center gap-1">
@@ -375,13 +375,13 @@
                 </div>
                 <div class="flex items-center gap-3 mt-6 pt-4 border-t border-gray-100">
                     <button type="submit" :disabled="loading"
-                        class="px-6 py-2.5 bg-gradient-to-r from-yellow-500 to-amber-500 hover:from-yellow-400 hover:to-amber-400 text-white font-medium rounded-lg flex items-center gap-2 shadow-sm disabled:opacity-50 disabled:cursor-not-allowed">
+                        class="px-6 py-2.5 clay-btn flex items-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed">
                         <i x-show="!loading" class="fas fa-save"></i>
                         <i x-show="loading" class="fas fa-spinner fa-spin"></i>
                         <span x-text="editingId ? 'Update' : 'Save'"></span>
                     </button>
                     <button type="button" @click="closeModal()"
-                        class="px-6 py-2.5 bg-gray-100 text-gray-700 font-medium rounded-lg hover:bg-gray-200">Batal</button>
+                        class="px-6 py-2.5 clay-btn-ghost">Batal</button>
                 </div>
             </form>
         </div>
@@ -396,11 +396,11 @@
         x-transition:leave-start="opacity-100"
         x-transition:leave-end="opacity-0"
         class="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm">
-        <div @click.stop class="bg-white rounded-2xl shadow-2xl p-6 w-full max-w-md mx-4 border border-gray-200 relative overflow-hidden">
+        <div @click.stop class="bg-white p-6 w-full max-w-md mx-4 relative overflow-hidden clay">
             <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-yellow-400 via-amber-500 to-yellow-400"></div>
             <div class="flex items-center justify-between mb-4 mt-2">
                 <h3 class="text-lg font-semibold text-gray-900">Kelola Toko</h3>
-                <button @click="closeTokoModal()" title="Tutup" class="text-gray-400 hover:text-gray-600"><i class="fas fa-times"></i></button>
+                <button @click="closeTokoModal()" title="Tutup" class="text-gray-500 hover:text-gray-600"><i class="fas fa-times"></i></button>
             </div>
 
             <form x-ref="tokoForm" :action="tokoEditingId ? '{{ url('tokos') }}/' + tokoEditingId : '{{ route('tokos.store') }}'" method="POST" class="mb-5">
@@ -444,7 +444,7 @@
                     @endforeach
                 </div>
                 @else
-                <p class="text-sm text-gray-400 text-center py-4">Belum ada toko. Tambah toko baru di atas.</p>
+                <p class="text-sm text-gray-500 text-center py-4">Belum ada toko. Tambah toko baru di atas.</p>
                 @endif
             </div>
         </div>

@@ -5,7 +5,7 @@
 
 @section('content')
 <div class="max-w-lg mx-auto">
-    <div class="bg-white border border-gray-200 rounded-xl shadow-sm p-6">
+    <div class="bg-white clay p-6">
         <div class="mb-4">
             <h3 class="text-lg font-semibold text-gray-900">Mutasi Stok</h3>
             <p class="text-sm text-gray-500 mt-1">
@@ -47,9 +47,9 @@
             </div>
             <div class="flex items-center justify-end gap-3 mt-6 pt-4 border-t border-gray-100">
                 <a href="{{ route('spareparts.show', $sparepart) }}"
-                    class="px-4 py-2 bg-gray-100 text-gray-600 rounded-lg text-sm hover:bg-gray-200">Batal</a>
+                    class="px-4 py-2 clay-btn-ghost text-sm">Batal</a>
                 <button type="submit"
-                    class="px-4 py-2 bg-gradient-to-r from-yellow-500 to-amber-500 hover:from-yellow-400 hover:to-amber-400 text-white font-medium rounded-lg text-sm flex items-center gap-2 shadow-sm">
+                    class="px-4 py-2 clay-btn text-sm flex items-center gap-2">
                     <i class="fas fa-save"></i> Simpan Mutasi
                 </button>
             </div>

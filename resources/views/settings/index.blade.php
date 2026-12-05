@@ -11,7 +11,7 @@
         : (!empty($settings['logo']) ? asset('storage/' . $settings['logo']) : null);
 @endphp
 <div class="max-w-2xl mx-auto">
-    <div class="bg-white border border-gray-200 rounded-xl shadow-sm p-6">
+    <div class="bg-white clay p-6">
         <form method="POST" action="{{ route('settings.update') }}" enctype="multipart/form-data" x-data="{
             loading: false,
             previewLogo: null,
@@ -132,7 +132,7 @@
 
             <div class="mt-6 pt-4 border-t border-gray-100">
                 <button type="submit" :disabled="loading"
-                    class="px-4 py-2 bg-gradient-to-r from-yellow-500 to-amber-500 hover:from-yellow-400 hover:to-amber-400 text-white font-medium rounded-lg flex items-center gap-2 shadow-sm shadow-yellow-500/25 disabled:opacity-50 disabled:cursor-not-allowed">
+                    class="px-4 py-2 clay-btn flex items-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed">
                     <i x-show="!loading" class="fas fa-save"></i>
                     <i x-show="loading" class="fas fa-spinner fa-spin"></i>
                     <span x-text="loading ? 'Menyimpan...' : 'Simpan'"></span>
@@ -156,14 +156,14 @@
                     <span>{{ $cat->name }}</span>
                     <button type="button"
                         @click="confirmDelete = { url: '{{ route('settings.damage-categories.destroy', $cat) }}', message: 'Hapus jenis kerusakan ini?' }"
-                        class="text-gray-400 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity"
+                        class="text-gray-500 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity"
                         title="Hapus">
-                        <i class="fas fa-times text-[10px]"></i>
+                        <i class="fas fa-times text-2xs"></i>
                     </button>
                 </div>
                 @endforeach
             </div>
-            <p id="damage-empty-msg" class="text-sm text-gray-400 italic mb-4 @if($damageList->isNotEmpty()) hidden @endif">Belum ada jenis kerusakan. Tambahkan melalui form di bawah.</p>
+            <p id="damage-empty-msg" class="text-sm text-gray-500 mb-4 @if($damageList->isNotEmpty()) hidden @endif">Belum ada jenis kerusakan. Tambahkan melalui form di bawah.</p>
 
             <form method="POST" action="{{ route('settings.damage-categories.store') }}" class="flex items-center gap-2">
                 @csrf
@@ -171,7 +171,7 @@
                     class="flex-1 px-3 py-2 text-sm bg-white border border-gray-200 rounded-lg focus:ring-2 focus:ring-yellow-500/30 focus:border-yellow-500 text-gray-900 outline-none"
                     maxlength="255">
                 <button type="submit"
-                    class="px-3 py-2 bg-gradient-to-r from-yellow-500 to-amber-500 hover:from-yellow-400 hover:to-amber-400 text-white font-medium rounded-lg text-sm shadow-sm">
+                    class="px-3 py-2 clay-btn text-sm">
                     <i class="fas fa-plus"></i>
                 </button>
             </form>

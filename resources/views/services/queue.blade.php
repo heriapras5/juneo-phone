@@ -78,14 +78,14 @@
             <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs font-medium bg-gray-100 text-gray-600"><span class="w-1.5 h-1.5 rounded-full bg-gray-400"></span> Rendah</span>
         </div>
         <div class="flex items-center gap-2">
-            <span class="text-xs text-gray-400">*Prioritas menyesuaikan lama tunggu</span>
-            <a href="{{ route('services.index') }}" class="px-4 py-2 bg-gray-100 text-gray-600 rounded-lg text-sm hover:bg-gray-200 flex items-center gap-2">
+            <span class="text-xs text-gray-500">*Prioritas menyesuaikan lama tunggu</span>
+            <a href="{{ route('services.index') }}" class="px-4 py-2 clay-btn-ghost text-sm flex items-center gap-2">
                 <i class="fas fa-arrow-left"></i> Semua Service
             </a>
         </div>
     </div>
 
-    <div class="bg-white border border-gray-200 rounded-xl shadow-sm">
+    <div class="bg-white clay">
         <div x-data="scrollSync">
             <div class="overflow-x-auto" x-ref="table" @scroll="syncFromTable">
             <table class="w-full min-w-[1000px]">
@@ -137,10 +137,10 @@
                             @php $qTypes = $service->serviceItems->pluck('type_hp')->unique()->values(); @endphp
                             @if($qTypes->isNotEmpty())
                                 @foreach($qTypes as $qTipe)
-                                    <div class="leading-relaxed whitespace-nowrap"><span class="text-gray-400">-</span> {{ $qTipe }}</div>
+                                    <div class="leading-relaxed whitespace-nowrap"><span class="text-gray-500">-</span> {{ $qTipe }}</div>
                                 @endforeach
                             @else
-                                <span class="text-gray-400">-</span>
+                                <span class="text-gray-500">-</span>
                             @endif
                             </a>
                         </td>
@@ -170,11 +170,11 @@
                         <td class="px-3 py-3 text-sm text-gray-600 max-w-[200px]">
                             @forelse($qMerger as $qKr)
                                 <div class="leading-relaxed truncate">
-                                    <span class="text-gray-400">-</span>
+                                    <span class="text-gray-500">-</span>
                                     <span class="truncate">{{ $qKr['nama'] }}</span>
                                 </div>
                             @empty
-                                <span class="text-gray-400">-</span>
+                                <span class="text-gray-500">-</span>
                             @endforelse
                         </td>
                         <td class="px-3 py-3 text-sm text-center whitespace-nowrap">
@@ -186,11 +186,11 @@
                                     @if($qKr['teknisi'])
                                         <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs font-medium border {{ $qKrTekHelper?->warna ?? 'bg-gray-100 text-gray-600 border-gray-200' }}">{{ $qKrTekHelper?->nama ?? ucfirst($qKr['teknisi']) }}</span>
                                     @else
-                                        <span class="text-gray-400">-</span>
+                                        <span class="text-gray-500">-</span>
                                     @endif
                                 </div>
                             @empty
-                                <span class="text-gray-400">-</span>
+                                <span class="text-gray-500">-</span>
                             @endforelse
                         </td>
                         <td class="px-3 py-3 text-center whitespace-nowrap">
@@ -252,7 +252,7 @@
                     </tr>
                     @empty
                     <tr>
-                        <td colspan="12" class="px-4 py-12 text-center text-gray-400">
+                        <td colspan="12" class="px-4 py-12 text-center text-gray-500">
                             <i class="fas fa-check-circle text-3xl mb-2 block"></i>
                             Tidak ada antrian - semua service sudah selesai atau diambil
                         </td>
@@ -274,12 +274,12 @@
 
     {{-- Selesai - Siap Diambil --}}
     @if($completedServices->count() > 0)
-    <div class="bg-white border border-gray-200 rounded-xl shadow-sm">
+    <div class="bg-white clay">
         <div class="px-5 py-4 border-b border-gray-100 flex items-center justify-between">
             <h3 class="text-sm font-semibold text-gray-700 flex items-center gap-2">
                 <i class="fas fa-check-circle text-emerald-500"></i>
                 Selesai - Siap Diambil
-                <span class="text-xs font-normal text-gray-400">({{ $completedServices->total() }})</span>
+                <span class="text-xs font-normal text-gray-500">({{ $completedServices->total() }})</span>
             </h3>
         </div>
         <div x-data="scrollSync">
@@ -332,7 +332,7 @@
                                 </div>
                             @endforeach
                             @if($qDoneTeknisi->isEmpty())
-                                <span class="text-gray-400">-</span>
+                                <span class="text-gray-500">-</span>
                             @endif
                         </td>
                         <td class="px-3 py-3 text-sm text-gray-600 whitespace-nowrap">{{ $service->tanggal_selesai?->format('d/m/Y') ?? '' }}</td>
@@ -348,7 +348,7 @@
                     </tr>
                     @empty
                     <tr>
-                        <td colspan="8" class="px-4 py-8 text-center text-gray-400">
+                        <td colspan="8" class="px-4 py-8 text-center text-gray-500">
                             <i class="fas fa-check-circle text-2xl mb-1 block"></i>
                             Tidak ada service yang selesai
                         </td>
@@ -378,10 +378,10 @@
         x-transition:leave-start="opacity-100"
         x-transition:leave-end="opacity-0"
         class="fixed inset-0 z-50 flex items-center justify-center bg-black/60">
-        <div @click.stop class="bg-white rounded-2xl shadow-2xl p-6 w-full max-w-md mx-4 border border-gray-200">
+        <div @click.stop class="bg-white p-6 w-full max-w-md mx-4 clay">
             <div class="text-center">
                 <div class="flex items-center justify-end mb-2">
-                    <button @click="showConfirm = false" title="Tutup" class="text-gray-400 hover:text-gray-600 -mr-2"><i class="fas fa-times"></i></button>
+                    <button @click="showConfirm = false" title="Tutup" class="text-gray-500 hover:text-gray-600 -mr-2"><i class="fas fa-times"></i></button>
                 </div>
                 <div class="mx-auto w-12 h-12 rounded-full bg-yellow-100 flex items-center justify-center mb-4">
                     <i class="fas fa-question-circle text-yellow-500 text-xl"></i>
@@ -390,11 +390,11 @@
                 <p class="text-sm text-gray-600 mb-6" x-text="confirmData.message"></p>
                 <div class="flex gap-3 justify-center">
                     <button @click="showConfirm = false"
-                        class="px-5 py-2 text-sm font-medium text-gray-700 bg-gray-100 hover:bg-gray-200 rounded-xl">
+                        class="px-5 py-2 text-sm clay-btn-ghost">
                         Batal
                     </button>
                     <button @click="executeConfirm()"
-                        class="px-5 py-2 text-sm font-medium text-white bg-gradient-to-r from-yellow-500 to-amber-500 hover:from-yellow-400 hover:to-amber-400 rounded-xl shadow-lg shadow-yellow-500/25">
+                        class="px-5 py-2 text-sm clay-btn">
                         Ya, Lanjutkan
                     </button>
                 </div>

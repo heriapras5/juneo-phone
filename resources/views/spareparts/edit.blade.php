@@ -5,7 +5,7 @@
 
 @section('content')
 <div class="max-w-2xl mx-auto">
-    <div class="bg-white border border-gray-200 rounded-xl shadow-sm p-6">
+    <div class="bg-white clay p-6">
         <form method="POST" action="{{ route('spareparts.update', $sparepart) }}" onsubmit="this.harga_beli.value = this.harga_beli.value.replace(/\D/g, '')">
             @csrf
             @method('PUT')
@@ -61,11 +61,11 @@
                                 :class="{ 'border-yellow-500 ring-2 ring-yellow-500/30': brandDropdownOpen }">
                                 <span class="truncate" x-text="brand || '-- Pilih Brand --'"></span>
                                 <span class="flex items-center gap-1.5">
-                                    <i class="fas fa-chevron-down text-gray-400 text-xs flex-shrink-0" :class="{ 'rotate-180': brandDropdownOpen }"></i>
+                                    <i class="fas fa-chevron-down text-gray-500 text-xs flex-shrink-0" :class="{ 'rotate-180': brandDropdownOpen }"></i>
                                 </span>
                             </button>
                             <div x-show="brandDropdownOpen" x-cloak
-                                class="absolute z-20 w-full mt-1 bg-white border border-gray-200 rounded-lg shadow-lg overflow-hidden">
+                                class="absolute z-20 w-full mt-1 bg-white clay-sm overflow-hidden">
                                 <div class="p-2 border-b border-gray-100">
                                     <input type="text" x-ref="bSearchInput" x-model="brandSearch" placeholder="Cari brand..." @click.stop
                                         class="w-full px-3 py-1.5 bg-gray-50 border border-gray-200 rounded text-sm focus:ring-2 focus:ring-yellow-500/30 focus:border-yellow-500 text-gray-900 placeholder-gray-400 outline-none">
@@ -119,11 +119,11 @@
                                 :class="{ 'border-yellow-500 ring-2 ring-yellow-500/30': kategoriDropdownOpen }">
                                 <span class="truncate" x-text="kategori || '-- Pilih Kategori --'"></span>
                                 <span class="flex items-center gap-1.5">
-                                    <i class="fas fa-chevron-down text-gray-400 text-xs flex-shrink-0" :class="{ 'rotate-180': kategoriDropdownOpen }"></i>
+                                    <i class="fas fa-chevron-down text-gray-500 text-xs flex-shrink-0" :class="{ 'rotate-180': kategoriDropdownOpen }"></i>
                                 </span>
                             </button>
                             <div x-show="kategoriDropdownOpen" x-cloak
-                                class="absolute z-20 w-full mt-1 bg-white border border-gray-200 rounded-lg shadow-lg overflow-hidden">
+                                class="absolute z-20 w-full mt-1 bg-white clay-sm overflow-hidden">
                                 <div class="p-2 border-b border-gray-100">
                                     <input type="text" x-ref="kSearchInput" x-model="kategoriSearch" placeholder="Cari kategori..." @click.stop
                                         class="w-full px-3 py-1.5 bg-gray-50 border border-gray-200 rounded text-sm focus:ring-2 focus:ring-yellow-500/30 focus:border-yellow-500 text-gray-900 placeholder-gray-400 outline-none">
@@ -178,11 +178,11 @@
                             :class="{ 'border-yellow-500 ring-2 ring-yellow-500/30': tokoDropdownOpen }">
                             <span class="truncate" x-text="toko || '-- Pilih Toko --'"></span>
                             <span class="flex items-center gap-1.5">
-                                <i class="fas fa-chevron-down text-gray-400 text-xs flex-shrink-0" :class="{ 'rotate-180': tokoDropdownOpen }"></i>
+                                <i class="fas fa-chevron-down text-gray-500 text-xs flex-shrink-0" :class="{ 'rotate-180': tokoDropdownOpen }"></i>
                             </span>
                         </button>
                         <div x-show="tokoDropdownOpen" x-cloak
-                            class="absolute z-20 w-full mt-1 bg-white border border-gray-200 rounded-lg shadow-lg overflow-hidden">
+                            class="absolute z-20 w-full mt-1 bg-white clay-sm overflow-hidden">
                             <div class="p-2 border-b border-gray-100">
                                 <input type="text" x-ref="tSearchInput" x-model="tokoSearch" placeholder="Cari toko..." @click.stop
                                     class="w-full px-3 py-1.5 bg-gray-50 border border-gray-200 rounded text-sm focus:ring-2 focus:ring-yellow-500/30 focus:border-yellow-500 text-gray-900 placeholder-gray-400 outline-none">
@@ -218,9 +218,9 @@
             </div>
             <div class="flex items-center justify-end gap-3 mt-6 pt-4 border-t border-gray-100">
                 <a href="{{ route('spareparts.index') }}"
-                    class="px-4 py-2 bg-gray-100 text-gray-600 rounded-lg text-sm hover:bg-gray-200">Batal</a>
+                    class="px-4 py-2 clay-btn-ghost text-sm">Batal</a>
                 <button type="submit"
-                    class="px-4 py-2 bg-gradient-to-r from-yellow-500 to-amber-500 hover:from-yellow-400 hover:to-amber-400 text-white font-medium rounded-lg text-sm flex items-center gap-2 shadow-sm">
+                    class="px-4 py-2 clay-btn text-sm flex items-center gap-2">
                     <i class="fas fa-save"></i> Update
                 </button>
             </div>

@@ -7,7 +7,7 @@
 @php $user = auth()->user(); @endphp
 <div class="max-w-2xl mx-auto"
     x-data="{ loading: false, showDeleteModal: false, previewUrl: null }">
-    <div class="bg-white border border-gray-200 rounded-xl shadow-sm p-6">
+    <div class="bg-white clay p-6">
         <form method="POST" action="{{ route('profile.update') }}" enctype="multipart/form-data"
             @submit="loading = true">
             @csrf
@@ -21,7 +21,7 @@
                             @if($user->photo_url)
                                 <img src="{{ $user->photo_url }}?v={{ time() }}" alt="Foto" class="w-full h-full object-cover">
                                 <button type="button" @click="showDeleteModal = true"
-                                    class="absolute -top-1.5 -right-1.5 w-5 h-5 bg-red-500 text-white rounded-full text-[10px] flex items-center justify-center shadow hover:bg-red-600 transition-colors z-10">
+                                    class="absolute -top-1.5 -right-1.5 w-5 h-5 bg-red-500 text-white rounded-full text-2xs flex items-center justify-center shadow hover:bg-red-600 transition-colors z-10">
                                     <i class="fas fa-times"></i>
                                 </button>
                             @else
@@ -90,7 +90,7 @@
 
             <div class="mt-6 pt-4 border-t border-gray-100">
                 <button type="submit" :disabled="loading"
-                    class="px-6 py-2.5 bg-gradient-to-r from-yellow-500 to-amber-500 hover:from-yellow-400 hover:to-amber-400 text-white font-medium rounded-lg  flex items-center gap-2 shadow-sm shadow-yellow-500/25 disabled:opacity-50 disabled:cursor-not-allowed">
+                    class="px-6 py-2.5 clay-btn flex items-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed">
                     <i x-show="!loading" class="fas fa-save"></i>
                     <i x-show="loading" class="fas fa-spinner fa-spin"></i>
                     <span x-text="loading ? 'Menyimpan...' : 'Simpan Perubahan'"></span>
@@ -107,9 +107,9 @@
     x-transition:leave-start="opacity-100"
     x-transition:leave-end="opacity-0"
     class="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4">
-    <div class="relative w-full max-w-sm bg-white rounded-xl shadow-2xl p-6 text-center">
+    <div class="relative w-full max-w-sm bg-white p-6 text-center clay">
         <div class="flex items-center justify-end mb-2">
-            <button type="button" @click="showDeleteModal = false" title="Tutup" class="text-gray-400 hover:text-gray-600 -mr-2"><i class="fas fa-times"></i></button>
+            <button type="button" @click="showDeleteModal = false" title="Tutup" class="text-gray-500 hover:text-gray-600 -mr-2"><i class="fas fa-times"></i></button>
         </div>
         <div class="w-14 h-14 mx-auto mb-4 rounded-full bg-red-100 flex items-center justify-center">
             <i class="fas fa-trash text-red-500 text-xl"></i>
@@ -118,7 +118,7 @@
         <p class="text-sm text-gray-500 mb-6">Foto profil akan dihapus permanent</p>
         <div class="flex gap-3">
             <button type="button" @click="showDeleteModal = false"
-                class="flex-1 px-4 py-2.5 bg-gray-100 hover:bg-gray-200 text-gray-700 font-medium rounded-lg text-sm">
+                class="flex-1 px-4 py-2.5 clay-btn-ghost text-sm">
                 Batal
             </button>
             <button type="button" @click="document.getElementById('remove_foto').value = '1'; showDeleteModal = false; document.querySelector('form').submit()"

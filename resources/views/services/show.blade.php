@@ -5,7 +5,7 @@
 
 @section('content')
 <div class="max-w-4xl mx-auto space-y-6">
-    <div class="bg-white border border-gray-200 rounded-xl shadow-sm p-6">
+    <div class="bg-white clay p-6">
         <div class="flex items-start justify-between mb-6">
             <div>
                 <h3 class="text-xl font-semibold text-gray-900">Detail Service</h3>
@@ -22,11 +22,11 @@
                     <i class="fas fa-edit"></i> Edit
                 </a>
                 <button type="button" onclick="document.getElementById('previewModal').classList.remove('hidden')"
-                    class="px-4 py-2 bg-gradient-to-r from-yellow-500 to-amber-500 hover:from-yellow-400 hover:to-amber-400 text-white font-medium rounded-lg text-sm flex items-center gap-2 shadow-sm">
+                    class="px-4 py-2 clay-btn text-sm flex items-center gap-2">
                     <i class="fas fa-print"></i> Cetak Nota
                 </button>
                 <a href="{{ route('services.index') }}"
-                    class="px-4 py-2 bg-gray-100 text-gray-700 rounded-lg text-sm hover:bg-gray-200">
+                    class="px-4 py-2 clay-btn-ghost text-sm">
                     Kembali
                 </a>
             </div>
@@ -90,7 +90,7 @@
         @endif
     </div>
 
-    <div class="bg-white border border-gray-200 rounded-xl shadow-sm p-6">
+    <div class="bg-white clay p-6">
         <h3 class="text-lg font-semibold text-gray-900 mb-4 flex items-center gap-2">
             <i class="fas fa-mobile-alt text-yellow-500"></i>
             Item Service &amp; Biaya
@@ -171,7 +171,7 @@
                             @endif
                         </td>
                         <td class="py-2 px-2 text-gray-600">
-                            <span class="text-gray-400">-</span>
+                            <span class="text-gray-500">-</span>
                             <span>{{ $d['nama'] }}</span>
                         </td>
                         <td class="py-2 px-2 text-center text-gray-600">
@@ -181,7 +181,7 @@
                                 @endphp
                                 <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs font-medium border {{ $dh?->warna ?? 'bg-gray-100 text-gray-600 border-gray-200' }}">{{ $dh?->nama ?? ucfirst($d['teknisi']) }}</span>
                             @else
-                                <span class="text-gray-400">-</span>
+                                <span class="text-gray-500">-</span>
                             @endif
                         </td>
                         <td class="py-2 px-2 text-right text-gray-600">Rp {{ number_format($d['pengeluaran'], 0, ',', '.') }}</td>
@@ -204,13 +204,13 @@
             </div>
         </div>
         @else
-        <p class="text-sm text-gray-400">Tidak ada item service.</p>
+        <p class="text-sm text-gray-500">Tidak ada item service.</p>
         @endif
 
     </div>
 
     {{-- Timeline Riwayat Status --}}
-    <div class="bg-white border border-gray-200 rounded-xl shadow-sm p-6">
+    <div class="bg-white clay p-6">
         <h3 class="text-lg font-semibold text-gray-900 mb-4 flex items-center gap-2">
             <i class="fas fa-clock-rotate-left text-yellow-500"></i>
             Riwayat Status
@@ -241,7 +241,7 @@
                                         {{ $statusLabels[$history->status_to] ?? $history->status_to }}
                                     </span>
                                     @if($history->status_from)
-                                        <span class="text-xs text-gray-400">
+                                        <span class="text-xs text-gray-500">
                                             dari {{ $statusLabels[$history->status_from] ?? $history->status_from }}
                                         </span>
                                     @endif
@@ -261,7 +261,7 @@
                 </div>
             </div>
         @else
-            <div class="text-center py-8 text-gray-400">
+            <div class="text-center py-8 text-gray-500">
                 <i class="fas fa-clock-rotate-left text-3xl mb-2 block"></i>
                 <p class="text-sm">Belum ada riwayat perubahan status.</p>
                 <p class="text-xs mt-1">Riwayat akan tercatat otomatis saat status service diubah.</p>
@@ -272,10 +272,10 @@
 
 {{-- Modal Preview Cetak Nota --}}
 <div id="previewModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm">
-    <div onclick="event.stopPropagation()" class="bg-white rounded-2xl shadow-2xl p-6 w-full max-w-lg mx-4 border border-gray-200 max-h-[90vh] overflow-y-auto">
+    <div onclick="event.stopPropagation()" class="bg-white p-6 w-full max-w-lg mx-4 max-h-[90vh] overflow-y-auto clay">
         <div class="flex items-center justify-between mb-4">
             <h3 class="text-lg font-semibold text-gray-900">Preview Nota</h3>
-            <button onclick="document.getElementById('previewModal').classList.add('hidden')" class="text-gray-400 hover:text-gray-600">
+            <button onclick="document.getElementById('previewModal').classList.add('hidden')" class="text-gray-500 hover:text-gray-600">
                 <i class="fas fa-times"></i>
             </button>
         </div>
@@ -287,11 +287,11 @@
 
         <div class="flex items-center justify-center gap-3 mt-4 pt-4 border-t border-gray-100">
             <button onclick="document.getElementById('previewModal').classList.add('hidden')"
-                class="px-5 py-2 text-sm font-medium text-gray-700 bg-gray-100 hover:bg-gray-200 rounded-xl">
+                class="px-5 py-2 text-sm clay-btn-ghost">
                 Tutup
             </button>
             <button onclick="printPreview()"
-                class="px-5 py-2 text-sm font-medium text-white bg-gradient-to-r from-yellow-500 to-amber-500 hover:from-yellow-400 hover:to-amber-400 rounded-xl shadow-lg shadow-yellow-500/25 flex items-center gap-2">
+                class="px-5 py-2 text-sm clay-btn flex items-center gap-2">
                 <i class="fas fa-print"></i> Print
             </button>
             <a href="{{ route('services.print-pdf', $service) }}" target="_blank"

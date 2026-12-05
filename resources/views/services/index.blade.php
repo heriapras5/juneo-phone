@@ -36,7 +36,7 @@ window._pageData = {
 };
 </script>
 <div class="space-y-4">
-    <div class="bg-white border border-gray-200 rounded-xl p-5 shadow-sm">
+    <div class="bg-white clay p-5">
         <div class="flex flex-wrap items-end gap-3">
             <form method="GET" class="flex flex-wrap items-end gap-3 flex-1">
                 <div>
@@ -53,10 +53,10 @@ window._pageData = {
                             class="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
                             aria-label="Dari Tanggal" title="Dari Tanggal" autocomplete="off">
                         <div class="w-full px-3 py-2 bg-white border border-gray-300 rounded-lg text-sm text-left pointer-events-none"
-                            :class="[value ? 'text-gray-900' : 'text-gray-400', focused ? 'border-yellow-500 ring-2 ring-yellow-500/30' : '']">
+                            :class="[value ? 'text-gray-900' : 'text-gray-500', focused ? 'border-yellow-500 ring-2 ring-yellow-500/30' : '']">
                             <span x-text="display">dd/mm/yyyy</span>
                         </div>
-                        <i class="fas fa-chevron-down pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-xs text-gray-400"></i>
+                        <i class="fas fa-chevron-down pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-xs text-gray-500"></i>
                     </div>
                 </div>
                 <div class="w-[calc(50%-0.5rem)] sm:w-auto">
@@ -67,10 +67,10 @@ window._pageData = {
                             class="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
                             aria-label="Sampai Tanggal" title="Sampai Tanggal" autocomplete="off">
                         <div class="w-full px-3 py-2 bg-white border border-gray-300 rounded-lg text-sm text-left pointer-events-none"
-                            :class="[value ? 'text-gray-900' : 'text-gray-400', focused ? 'border-yellow-500 ring-2 ring-yellow-500/30' : '']">
+                            :class="[value ? 'text-gray-900' : 'text-gray-500', focused ? 'border-yellow-500 ring-2 ring-yellow-500/30' : '']">
                             <span x-text="display">dd/mm/yyyy</span>
                         </div>
-                        <i class="fas fa-chevron-down pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-xs text-gray-400"></i>
+                        <i class="fas fa-chevron-down pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-xs text-gray-500"></i>
                     </div>
                 </div>
                 <div>
@@ -82,17 +82,17 @@ window._pageData = {
                         @endforeach
                     </select>
                 </div>
-                <button type="submit" class="px-4 py-2 bg-gradient-to-r from-yellow-500 to-amber-500 text-white rounded-lg text-sm font-medium hover:from-yellow-400 hover:to-amber-400 shadow-sm">
+                <button type="submit" class="px-4 py-2 clay-btn text-sm">
                     <i class="fas fa-search"></i> Filter
                 </button>
                 @if(request()->anyFilled(['search', 'date_from', 'date_to', 'status']))
-                    <a href="{{ route('services.index') }}" class="px-4 py-2 bg-gray-100 text-gray-600 rounded-lg text-sm hover:bg-gray-200 ">
+                    <a href="{{ route('services.index') }}" class="px-4 py-2 clay-btn-ghost text-sm">
                         <i class="fas fa-times"></i> Reset
                     </a>
                 @endif
             </form>
             <button type="button" onclick="Alpine.$data(document.querySelector('[x-data=&quot;servicePage&quot;]')).openCreateModal()"
-                class="px-4 py-2 bg-gradient-to-r from-yellow-500 to-amber-500 hover:from-yellow-400 hover:to-amber-400 text-white font-medium rounded-lg text-sm flex items-center gap-2 shadow-sm flex-shrink-0">
+                class="px-4 py-2 clay-btn text-sm flex items-center gap-2 flex-shrink-0">
                 <i class="fas fa-plus"></i> Tambah
             </button>
         </div>
@@ -102,7 +102,7 @@ window._pageData = {
 <div x-data="servicePage" x-init="if (window._pageData?.editService) { $nextTick(() => openEditModal(window._pageData.editService)); }">
     <div class="space-y-4">
 
-        <div class="bg-white border border-gray-200 rounded-xl shadow-sm">
+        <div class="bg-white clay">
             <div class="rounded-xl" x-data="scrollSync">
                 <div class="overflow-x-auto" x-ref="table" @scroll="syncFromTable">
                 <table class="w-full min-w-[1100px]">
@@ -142,7 +142,7 @@ window._pageData = {
                                 <button data-status-badge @click="toggleStatus({{ $service->id }}, $event)"
                                     class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-medium border {{ $statusClasses[$service->status] ?? 'bg-gray-100 text-gray-600' }} cursor-pointer hover:opacity-80">
                                     {{ $statusLabels[$service->status] ?? $service->status }}
-                                    <i class="fas fa-chevron-down text-[10px]"></i>
+                                    <i class="fas fa-chevron-down text-2xs"></i>
                                 </button>
                                 <div x-show="rowState[{{ $service->id }}]?.openStatus"
                                     data-status-dropdown
@@ -153,7 +153,7 @@ window._pageData = {
                                     x-transition:leave-start="opacity-100 scale-100"
                                     x-transition:leave-end="opacity-0 scale-95"
                                     :style="rowState[{{ $service->id }}]?.statusStyle"
-                                    class="fixed z-[9999] bg-white border border-gray-200 rounded-lg shadow-lg py-1 min-w-[140px] text-left">
+                                    class="fixed z-[9999] bg-white clay-sm py-1 min-w-[140px] text-left">
                                     @php
                                         $allowedNext = $nextStatus[$service->status] ?? [];
                                         $hasOptions = !empty($allowedNext);
@@ -165,7 +165,7 @@ window._pageData = {
                                         </button>
                                     @endforeach
                                     @unless($hasOptions)
-                                        <div class="px-3 py-2 text-xs text-gray-400 italic">Tidak ada aksi tersedia</div>
+                                        <div class="px-3 py-2 text-xs text-gray-500">Tidak ada aksi tersedia</div>
                                     @endunless
                                 </div>
                             </div>
@@ -177,7 +177,7 @@ window._pageData = {
                             @endphp
                             @foreach($allTypes as $tipe)
                                 <div class="leading-relaxed whitespace-nowrap">
-                                    <span class="text-gray-400">-</span>
+                                    <span class="text-gray-500">-</span>
                                     <span>{{ $tipe }}</span>
                                 </div>
                             @endforeach
@@ -207,11 +207,11 @@ window._pageData = {
                         <td class="px-5 py-3 text-sm text-gray-600 whitespace-nowrap">
                             @forelse($mergerList as $kr)
                                 <div class="leading-relaxed whitespace-nowrap">
-                                    <span class="text-gray-400">-</span>
+                                    <span class="text-gray-500">-</span>
                                     <span>{{ $kr['nama'] }}</span>
                                 </div>
                             @empty
-                                <span class="text-gray-400">-</span>
+                                <span class="text-gray-500">-</span>
                             @endforelse
                         </td>
                         <td class="px-5 py-3 text-sm text-center whitespace-nowrap">
@@ -223,11 +223,11 @@ window._pageData = {
                                     @if($kr['teknisi'])
                                         <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs font-medium border {{ $krTekHelper?->warna ?? 'bg-gray-100 text-gray-600 border-gray-200' }}">{{ $krTekHelper?->nama ?? ucfirst($kr['teknisi']) }}</span>
                                     @else
-                                        <span class="text-gray-400">-</span>
+                                        <span class="text-gray-500">-</span>
                                     @endif
                                 </div>
                             @empty
-                                <span class="text-gray-400">-</span>
+                                <span class="text-gray-500">-</span>
                             @endforelse
                         </td>
                         <td class="px-5 py-3 text-sm text-red-700 text-right whitespace-nowrap tabular-nums">Rp {{ number_format($service->pengeluaran, 0, ',', '.') }}</td>
@@ -256,7 +256,7 @@ window._pageData = {
                         <td class="px-5 py-3 text-center whitespace-nowrap sticky right-0 bg-white z-10">
                             <div class="inline-flex flex-col items-center">
                                 <button @click="toggleAction({{ $service->id }}, $event)"
-                                    class="text-gray-400 hover:text-gray-600 p-1">
+                                    class="text-gray-500 hover:text-gray-600 p-1">
                                     <i class="fas fa-ellipsis-v"></i>
                                 </button>
                                 <div x-show="rowState[{{ $service->id }}]?.openAction"
@@ -268,7 +268,7 @@ window._pageData = {
                                     x-transition:leave-start="opacity-100 scale-100"
                                     x-transition:leave-end="opacity-0 scale-95"
                                     :style="rowState[{{ $service->id }}]?.actionStyle"
-                                    class="fixed z-[9999] bg-white border border-gray-200 rounded-lg shadow-lg py-1 min-w-[120px] text-left">
+                                    class="fixed z-[9999] bg-white clay-sm py-1 min-w-[120px] text-left">
                                      <button @click="openEditModal({{ Js::from($service) }}); closeRowDropdowns({{ $service->id }})"
                                         class="block w-full text-left px-3 py-1.5 text-sm text-blue-600 hover:bg-blue-50">
                                         <i class="fas fa-edit mr-2"></i> Edit
@@ -283,7 +283,7 @@ window._pageData = {
                     </tr>
                         @empty
                         <tr>
-                            <td colspan="15" class="px-5 py-12 text-center text-gray-400">
+                            <td colspan="15" class="px-5 py-12 text-center text-gray-500">
                             <i class="fas fa-inbox text-3xl mb-2 block"></i>
                             Belum ada data service
                         </td>
@@ -313,11 +313,11 @@ window._pageData = {
         x-transition:leave-start="opacity-100"
         x-transition:leave-end="opacity-0"
         class="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm">
-        <div @click.stop class="bg-white rounded-2xl shadow-2xl p-6 w-full max-w-2xl mx-4 border border-gray-200 relative max-h-[90vh] overflow-y-auto overflow-x-hidden form-scroll">
+        <div @click.stop class="bg-white p-6 w-full max-w-2xl mx-4 relative max-h-[90vh] overflow-y-auto overflow-x-hidden form-scroll clay">
             <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-yellow-400 via-amber-500 to-yellow-400"></div>
             <div class="flex items-center justify-between mb-6 mt-2">
                 <h3 class="text-lg font-semibold text-gray-900" x-text="editingId ? 'Edit Service' : 'Tambah Service'"></h3>
-                <button @click="showModal = false" title="Tutup" class="text-gray-400 hover:text-gray-600"><i class="fas fa-times"></i></button>
+                <button @click="showModal = false" title="Tutup" class="text-gray-500 hover:text-gray-600"><i class="fas fa-times"></i></button>
             </div>
             <form :action="editingId ? '/services/' + editingId : '/services'" method="POST" enctype="multipart/form-data" @submit="if (loading) { $event.preventDefault(); return; } loading = true">
                 @csrf
@@ -355,10 +355,10 @@ window._pageData = {
                                     class="w-full flex items-center justify-between px-3 py-2 bg-white border border-gray-200 rounded-lg text-sm focus:ring-2 focus:ring-yellow-500/30 focus:border-yellow-500 text-gray-900 outline-none cursor-pointer"
                                     :class="{ 'border-yellow-500 ring-2 ring-yellow-500/30': customerDropdownOpen }">
                                     <span class="truncate" x-text="selectedCustomer ? (selectedCustomer.nama + (selectedCustomer.no_hp ? ' (' + selectedCustomer.no_hp + ')' : '')) : '-- Pilih Pelanggan --'"></span>
-                                    <i class="fas fa-chevron-down text-gray-400 text-xs" :class="{ 'rotate-180': customerDropdownOpen }"></i>
+                                    <i class="fas fa-chevron-down text-gray-500 text-xs" :class="{ 'rotate-180': customerDropdownOpen }"></i>
                                 </button>
                                 <div x-show="customerDropdownOpen" x-cloak
-                                    class="absolute z-20 w-full mt-1 bg-white border border-gray-200 rounded-lg shadow-lg overflow-hidden">
+                                    class="absolute z-20 w-full mt-1 bg-white clay-sm overflow-hidden">
                                     <div class="p-2 border-b border-gray-100">
                                         <input type="text" x-ref="customerSearchInput" x-model="customerSearch"
                                             placeholder="Cari pelanggan..."
@@ -371,10 +371,10 @@ window._pageData = {
                                                 class="w-full text-left px-3 py-2 text-sm hover:bg-yellow-50 flex items-center justify-between"
                                                 :class="{ 'bg-yellow-50 text-yellow-700 font-medium': formData.customer_id == c.id }">
                                                 <span x-text="c.nama"></span>
-                                                <span class="text-xs text-gray-400" x-text="c.no_hp || ''"></span>
+                                                <span class="text-xs text-gray-500" x-text="c.no_hp || ''"></span>
                                             </button>
                                         </template>
-                                        <div x-show="filteredCustomers.length === 0 && customerSearch.trim() === ''" class="px-3 py-4 text-sm text-gray-400 text-center">
+                                        <div x-show="filteredCustomers.length === 0 && customerSearch.trim() === ''" class="px-3 py-4 text-sm text-gray-500 text-center">
                                             <i class="fas fa-search mr-1"></i> Ketik nama untuk mencari
                                         </div>
                                         <div x-show="filteredCustomers.length === 0 && customerSearch.trim() !== ''" class="px-3 py-2 border-t border-gray-100">
@@ -390,7 +390,7 @@ window._pageData = {
                             <input type="hidden" name="customer_id" :value="formData.customer_id">
                             @error('customer_id') <p class="text-xs text-red-500 mt-1">{{ $message }}</p> @enderror
                             <template x-if="selectedCustomer && selectedCustomer.no_hp">
-                                <p class="text-xs text-gray-400 mt-1" x-text="'No. HP: ' + selectedCustomer.no_hp"></p>
+                                <p class="text-xs text-gray-500 mt-1" x-text="'No. HP: ' + selectedCustomer.no_hp"></p>
                             </template>
                         </div>
                     </div>
@@ -411,7 +411,7 @@ window._pageData = {
                     </div>
                     <div class="space-y-3">
                         <template x-for="(item, index) in formData.items" :key="index">
-                            <div class="border border-gray-200 rounded-lg p-4 bg-white">
+                            <div class="bg-white clay-sm p-4">
                                 <div class="flex items-center justify-between mb-3 pb-2 border-b border-gray-100">
                                     <span class="text-sm font-semibold text-gray-700" x-text="'HP #' + (index + 1)"></span>
                                     <button type="button" @click="removeItem(index)"
@@ -428,10 +428,10 @@ window._pageData = {
                                                 class="w-full flex items-center justify-between px-3 py-2 bg-white border border-gray-200 rounded-lg text-sm focus:ring-2 focus:ring-yellow-500/30 focus:border-yellow-500 text-gray-900 outline-none cursor-pointer"
                                                 :class="{ 'border-yellow-500 ring-2 ring-yellow-500/30': item.typeHpDropdownOpen }">
                                                 <span class="truncate text-sm" x-text="item.type_hp ? item.type_hp : '-- Pilih Type HP --'"></span>
-                                                <i class="fas fa-chevron-down text-gray-400 text-xs flex-shrink-0 ml-1" :class="{ 'rotate-180': item.typeHpDropdownOpen }"></i>
+                                                <i class="fas fa-chevron-down text-gray-500 text-xs flex-shrink-0 ml-1" :class="{ 'rotate-180': item.typeHpDropdownOpen }"></i>
                                             </button>
                                             <div x-show="item.typeHpDropdownOpen" x-cloak
-                                                class="absolute z-20 w-full mt-1 bg-white border border-gray-200 rounded-lg shadow-lg overflow-hidden">
+                                                class="absolute z-20 w-full mt-1 bg-white clay-sm overflow-hidden">
                                                 <div class="p-2 border-b border-gray-100">
                                                     <input type="text" x-model="item.typeHpSearch"
                                                         placeholder="Cari type HP..."
@@ -483,11 +483,11 @@ window._pageData = {
                                                     </select>
                                                     <button type="button" @click="openAddTeknisi(index)"
                                                         class="flex-shrink-0 text-indigo-300 hover:text-indigo-600" title="Tambah teknisi">
-                                                        <i class="fas fa-plus text-[10px]"></i>
+                                                        <i class="fas fa-plus text-2xs"></i>
                                                     </button>
                                                     <button type="button" @click="removeKerusakan(index, ki)"
                                                         class="flex-shrink-0 text-indigo-300 hover:text-red-500">
-                                                        <i class="fas fa-times text-[10px]"></i>
+                                                        <i class="fas fa-times text-2xs"></i>
                                                     </button>
                                                 </div>
                                                 <div class="flex md:hidden flex-col gap-2 p-3 bg-indigo-50 border border-indigo-100 rounded-lg">
@@ -496,30 +496,30 @@ window._pageData = {
                                                         <div class="flex items-center gap-1">
                                                             <button type="button" @click="openAddTeknisi(index)" title="Tambah teknisi"
                                                                 class="text-indigo-300 hover:text-indigo-600 p-1">
-                                                                <i class="fas fa-plus text-[10px]"></i>
+                                                                <i class="fas fa-plus text-2xs"></i>
                                                             </button>
                                                             <button type="button" @click="removeKerusakan(index, ki)"
                                                                 class="text-indigo-300 hover:text-red-500 p-1">
-                                                                <i class="fas fa-times text-[10px]"></i>
+                                                                <i class="fas fa-times text-2xs"></i>
                                                             </button>
                                                         </div>
                                                     </div>
                                                     <div>
-                                                        <label class="block text-[10px] font-medium text-gray-400 mb-0.5">Pengeluaran</label>
+                                                        <label class="block text-2xs font-medium text-gray-500 mb-0.5">Pengeluaran</label>
                                                         <input type="text" inputmode="numeric" placeholder="Rp 0"
                                                             :value="displayNumber(k.pengeluaran)"
                                                             @input="formatCurrencyKerusakan(index, ki, 'pengeluaran', $event)"
                                                             class="w-full px-3 py-2 bg-white border border-gray-200 rounded-lg text-sm text-right outline-none focus:ring-1 focus:ring-yellow-500/30 text-gray-900">
                                                     </div>
                                                     <div>
-                                                        <label class="block text-[10px] font-medium text-gray-400 mb-0.5">Jasa Service</label>
+                                                        <label class="block text-2xs font-medium text-gray-500 mb-0.5">Jasa Service</label>
                                                         <input type="text" inputmode="numeric" placeholder="Rp 0"
                                                             :value="displayNumber(k.jasa)"
                                                             @input="formatCurrencyKerusakan(index, ki, 'jasa', $event)"
                                                             class="w-full px-3 py-2 bg-white border border-gray-200 rounded-lg text-sm text-right outline-none focus:ring-1 focus:ring-yellow-500/30 text-gray-900">
                                                     </div>
                                                     <div>
-                                                        <label class="block text-[10px] font-medium text-gray-400 mb-0.5">Teknisi</label>
+                                                        <label class="block text-2xs font-medium text-gray-500 mb-0.5">Teknisi</label>
                                                         <div class="flex items-center gap-2">
                                                             <select x-model="k.teknisi"
                                                                 class="flex-1 px-3 py-2 bg-white border border-indigo-200 rounded-lg text-sm outline-none focus:ring-1 focus:ring-yellow-500/30 text-gray-700">
@@ -539,10 +539,10 @@ window._pageData = {
                                             class="w-full flex items-center justify-between px-3 py-2 bg-white border border-gray-200 rounded-lg text-sm focus:ring-2 focus:ring-yellow-500/30 focus:border-yellow-500 text-gray-900 outline-none cursor-pointer"
                                             :class="{ 'border-yellow-500 ring-2 ring-yellow-500/30': item.kerusakanDropdownOpen }">
                                             <span class="truncate text-sm" x-text="(item.kerusakanList || []).length > 0 ? '+ Tambah Kerusakan' : '-- Pilih Kerusakan --'"></span>
-                                            <i class="fas fa-chevron-down text-gray-400 text-xs flex-shrink-0 ml-1" :class="{ 'rotate-180': item.kerusakanDropdownOpen }"></i>
+                                            <i class="fas fa-chevron-down text-gray-500 text-xs flex-shrink-0 ml-1" :class="{ 'rotate-180': item.kerusakanDropdownOpen }"></i>
                                         </button>
                                         <div x-show="item.kerusakanDropdownOpen" x-cloak
-                                            class="absolute z-20 w-full mt-1 bg-white border border-gray-200 rounded-lg shadow-lg overflow-hidden">
+                                            class="absolute z-20 w-full mt-1 bg-white clay-sm overflow-hidden">
                                             <div class="p-2 border-b border-gray-100">
                                                 <input type="text" x-model="item.kerusakanSearch"
                                                     placeholder="Cari kerusakan..."
@@ -618,12 +618,12 @@ window._pageData = {
                         <span class="text-xs font-semibold text-gray-500 uppercase tracking-wider">Ringkasan Biaya</span>
                     </div>
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                        <div class="p-3 bg-white border border-gray-200 rounded-lg">
+                        <div class="p-3 bg-white clay-sm">
                             <div class="text-xs text-gray-500 mb-1">Total Pengeluaran</div>
                             <div class="text-lg font-semibold text-gray-900" x-text="'Rp ' + totalPengeluaran.toLocaleString('id-ID')"></div>
                             @error('pengeluaran') <p class="text-xs text-red-500 mt-1">{{ $message }}</p> @enderror
                         </div>
-                        <div class="p-3 bg-white border border-gray-200 rounded-lg">
+                        <div class="p-3 bg-white clay-sm">
                             <div class="text-xs text-gray-500 mb-1">Total Jasa</div>
                             <div class="text-lg font-semibold text-gray-900" x-text="'Rp ' + totalJasa.toLocaleString('id-ID')"></div>
                             @error('jasa') <p class="text-xs text-red-500 mt-1">{{ $message }}</p> @enderror
@@ -685,11 +685,11 @@ window._pageData = {
 
                 <div class="flex items-center justify-end gap-3 pt-4 border-t border-gray-100">
                     <button type="button" @click="showModal = false"
-                        class="px-4 py-2 bg-gray-100 text-gray-600 rounded-lg text-sm hover:bg-gray-200">
+                        class="px-4 py-2 clay-btn-ghost text-sm">
                         Batal
                     </button>
                     <button type="submit"
-                        class="px-4 py-2 bg-gradient-to-r from-yellow-500 to-amber-500 hover:from-yellow-400 hover:to-amber-400 text-white font-medium rounded-lg text-sm flex items-center gap-2 shadow-sm"
+                        class="px-4 py-2 clay-btn text-sm flex items-center gap-2"
                         :disabled="loading">
                         <i class="fas fa-spinner fa-spin" x-show="loading"></i>
                         <i class="fas fa-save" x-show="!loading"></i>
@@ -709,10 +709,10 @@ window._pageData = {
         x-transition:leave-start="opacity-100"
         x-transition:leave-end="opacity-0"
         class="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm">
-        <div @click.stop class="bg-white rounded-2xl shadow-2xl p-6 w-full max-w-md mx-4 border border-gray-200">
+        <div @click.stop class="bg-white p-6 w-full max-w-md mx-4 clay">
             <div class="text-center">
                 <div class="flex items-center justify-end mb-2">
-                    <button @click="showDeleteConfirm = false" title="Tutup" class="text-gray-400 hover:text-gray-600 -mr-2"><i class="fas fa-times"></i></button>
+                    <button @click="showDeleteConfirm = false" title="Tutup" class="text-gray-500 hover:text-gray-600 -mr-2"><i class="fas fa-times"></i></button>
                 </div>
                 <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-red-100 flex items-center justify-center">
                     <i class="fas fa-exclamation-triangle text-2xl text-red-500"></i>
@@ -721,7 +721,7 @@ window._pageData = {
                 <p class="text-sm text-gray-500 mb-6" x-html="deleteData.message"></p>
                 <div class="flex items-center justify-center gap-3">
                     <button type="button" @click="showDeleteConfirm = false"
-                        class="px-4 py-2 bg-gray-100 text-gray-600 rounded-lg text-sm hover:bg-gray-200">
+                        class="px-4 py-2 clay-btn-ghost text-sm">
                         Batal
                     </button>
                     <form :action="deleteData.url" method="POST" @submit="loading = true">

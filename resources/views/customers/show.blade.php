@@ -5,7 +5,7 @@
 
 @section('content')
 <div class="space-y-6">
-    <div class="bg-white border border-gray-200 rounded-xl shadow-sm p-6">
+    <div class="bg-white clay p-6">
         <div class="flex items-start justify-between">
             <div>
                 <h3 class="text-xl font-semibold text-gray-900">{{ $customer->nama }}</h3>
@@ -13,7 +13,7 @@
             </div>
             <div class="flex gap-2">
                 <a href="{{ route('customers.index') }}"
-                    class="px-4 py-2 bg-gray-100 text-gray-700 rounded-lg text-sm hover:bg-gray-200 ">
+                    class="px-4 py-2 clay-btn-ghost text-sm">
                     <i class="fas fa-arrow-left"></i> Kembali
                 </a>
             </div>
@@ -31,7 +31,7 @@
         </div>
     </div>
 
-    <div class="bg-white border border-gray-200 rounded-xl shadow-sm">
+    <div class="bg-white clay">
         <div class="px-5 py-4 border-b border-gray-100">
             <h3 class="font-semibold text-gray-900">Riwayat Service</h3>
         </div>
@@ -86,11 +86,11 @@ $statusLabels = \App\Models\Service::statusLabels();
                         <td class="px-5 py-4 text-sm text-gray-600 max-w-xs whitespace-nowrap">
                             @forelse($sMerger as $sKr)
                                 <div class="truncate leading-relaxed">
-                                    <span class="text-gray-400">-</span>
+                                    <span class="text-gray-500">-</span>
                                     <span>{{ $sKr['nama'] }}</span>
                                 </div>
                             @empty
-                                <span class="text-gray-400">-</span>
+                                <span class="text-gray-500">-</span>
                             @endforelse
                         </td>
                         <td class="px-5 py-4 text-sm text-center whitespace-nowrap">
@@ -100,11 +100,11 @@ $statusLabels = \App\Models\Service::statusLabels();
                                     @if($sKr['teknisi'])
                                         <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs font-medium border {{ $sKrHelper?->warna ?? 'bg-gray-100 text-gray-600 border-gray-200' }}">{{ $sKrHelper?->nama ?? ucfirst($sKr['teknisi']) }}</span>
                                     @else
-                                        <span class="text-gray-400">-</span>
+                                        <span class="text-gray-500">-</span>
                                     @endif
                                 </div>
                             @empty
-                                <span class="text-gray-400">-</span>
+                                <span class="text-gray-500">-</span>
                             @endforelse
                         </td>
                         <td class="px-5 py-4 text-sm text-gray-900 text-right">Rp {{ number_format($service->jasa, 0, ',', '.') }}</td>
@@ -114,7 +114,7 @@ $statusLabels = \App\Models\Service::statusLabels();
                             </span>
                         </td>
                         <td class="px-5 py-4 text-right">
-                            <a href="{{ route('services.show', $service) }}" title="Lihat Detail" class="p-2 text-gray-400 hover:text-yellow-600 hover:bg-yellow-50 rounded-lg  inline-block">
+                            <a href="{{ route('services.show', $service) }}" title="Lihat Detail" class="p-2 text-gray-500 hover:text-yellow-600 hover:bg-yellow-50 rounded-lg  inline-block">
                                 <i class="fas fa-eye"></i>
                             </a>
                         </td>

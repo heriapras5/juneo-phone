@@ -15,7 +15,7 @@
         <h1 class="text-6xl font-bold text-gray-900 mb-2">403</h1>
         <p class="text-lg text-gray-500 mb-6">Anda tidak memiliki akses ke halaman ini.</p>
         <a href="{{ url('/dashboard') }}"
-            class="inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-yellow-500 to-amber-500 hover:from-yellow-400 hover:to-amber-400 text-white font-medium rounded-xl  shadow-lg shadow-yellow-500/25">
+            class="inline-flex items-center gap-2 px-6 py-3 clay-btn">
             <i class="fas fa-arrow-left"></i> Kembali ke Dashboard
         </a>
     </div>

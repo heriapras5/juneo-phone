@@ -15,7 +15,7 @@
 @endphp
 
 <div class="max-w-4xl mx-auto space-y-6">
-    <div class="bg-white border border-gray-200 rounded-xl shadow-sm p-6">
+    <div class="bg-white clay p-6">
         <div class="flex flex-wrap items-start justify-between gap-3 mb-6">
             <div>
                 <h3 class="text-xl font-semibold text-gray-900">Detail Jual Beli HP</h3>
@@ -40,7 +40,7 @@
                     <i class="fas fa-trash"></i> Hapus
                 </button>
                 <a href="{{ route('phone-trades.index') }}"
-                    class="px-4 py-2 bg-gray-100 text-gray-700 rounded-lg text-sm hover:bg-gray-200">
+                    class="px-4 py-2 clay-btn-ghost text-sm">
                     Kembali
                 </a>
             </div>
@@ -156,7 +156,7 @@
     </div>
 
     {{-- Status & Penjualan --}}
-    <div class="bg-white border border-gray-200 rounded-xl shadow-sm p-6"
+    <div class="bg-white clay p-6"
         x-data="{ status: '{{ old('status', $phoneTrade->status) }}' }">
         <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
             <h3 class="text-lg font-semibold text-gray-900 flex items-center gap-2">
@@ -211,7 +211,7 @@
 
             <div class="flex items-center gap-3 pt-2">
                 <button type="submit"
-                    class="px-4 py-2 bg-gradient-to-r from-yellow-500 to-amber-500 hover:from-yellow-400 hover:to-amber-400 text-white font-medium rounded-lg text-sm flex items-center gap-2 shadow-sm">
+                    class="px-4 py-2 clay-btn text-sm flex items-center gap-2">
                     <i class="fas fa-save"></i> Simpan
                 </button>
             </div>
@@ -219,7 +219,7 @@
     </div>
 
     {{-- Timeline Riwayat --}}
-    <div class="bg-white border border-gray-200 rounded-xl shadow-sm p-6">
+    <div class="bg-white clay p-6">
         <h3 class="text-lg font-semibold text-gray-900 mb-4 flex items-center gap-2">
             <i class="fas fa-clock-rotate-left text-yellow-500"></i>
             Riwayat Aktivitas
@@ -246,7 +246,7 @@
                                         </span>
                                     @endif
                                     @if($history->status_from)
-                                        <span class="text-xs text-gray-400">
+                                        <span class="text-xs text-gray-500">
                                             dari {{ $statusLabels[$history->status_from] ?? $history->status_from }}
                                         </span>
                                     @endif
@@ -279,7 +279,7 @@
                 </div>
             </div>
         @else
-            <div class="text-center py-8 text-gray-400">
+            <div class="text-center py-8 text-gray-500">
                 <i class="fas fa-clock-rotate-left text-3xl mb-2 block"></i>
                 <p class="text-sm">Belum ada riwayat perubahan.</p>
             </div>

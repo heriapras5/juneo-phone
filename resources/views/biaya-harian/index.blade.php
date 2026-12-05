@@ -6,7 +6,7 @@
 @section('content')
 <div class="space-y-4">
 
-    <div class="bg-white border border-gray-200 rounded-xl shadow-sm p-5">
+    <div class="bg-white clay p-5">
         <div class="flex items-center justify-between gap-2 mb-4">
             <div class="flex items-center gap-2">
                 <div class="w-1 h-6 bg-orange-500 rounded-full"></div>
@@ -15,7 +15,7 @@
             <div class="flex items-center gap-2">
                 @if($date !== now()->toDateString())
                 <a href="{{ route('biaya-harian.index') }}"
-                    class="px-3 py-1.5 bg-gradient-to-r from-yellow-500 to-amber-500 hover:from-yellow-400 hover:to-amber-400 text-white rounded-lg text-xs font-medium flex items-center gap-1.5 shadow-sm transition-all">
+                    class="px-3 py-1.5 clay-btn text-xs flex items-center gap-1.5 transition-all">
                     <i class="fas fa-undo-alt"></i>
                     Reset ke Hari Ini
                 </a>
@@ -25,7 +25,7 @@
                     class="px-3 py-1.5 bg-white border border-gray-200 rounded-lg text-sm focus:ring-2 focus:ring-yellow-500/30 focus:border-yellow-500 text-gray-900 outline-none">
             </div>
         </div>
-        <p class="text-xs text-gray-400 mb-4">{{ \Carbon\Carbon::parse($date)->format('d F Y') }}</p>
+        <p class="text-xs text-gray-500 mb-4">{{ \Carbon\Carbon::parse($date)->format('d F Y') }}</p>
 
         @php
         $fixedKats = ['bank_jago', 'fee_edi', 'fee_nur'];
@@ -99,7 +99,7 @@
                     </div>
                     <button type="button" @click.stop.prevent="addTambahan()"
                         class="text-xs text-indigo-600 hover:text-indigo-700 font-medium flex items-center gap-1 mt-1">
-                        <i class="fas fa-plus-circle text-[10px]"></i>
+                        <i class="fas fa-plus-circle text-2xs"></i>
                         Tambah
                     </button>
                 </div>
@@ -134,10 +134,10 @@
 
             <div class="mt-4 flex items-center justify-between">
                 <div class="flex items-center gap-2">
-                    <p class="text-xs text-gray-400">Default dapat diubah di menu Pengaturan</p>
+                    <p class="text-xs text-gray-500">Default dapat diubah di menu Pengaturan</p>
                 </div>
                 <button type="submit" :disabled="loading"
-                    class="px-5 py-2 bg-gradient-to-r from-yellow-500 to-amber-500 hover:from-yellow-400 hover:to-amber-400 text-white font-medium rounded-lg text-sm flex items-center gap-2 shadow-sm disabled:opacity-50">
+                    class="px-5 py-2 clay-btn text-sm flex items-center gap-2 disabled:opacity-50">
                     <i class="fas fa-spinner fa-spin" x-show="loading" x-cloak></i>
                     <i class="fas fa-save" x-show="!loading"></i>
                     Save
@@ -153,10 +153,10 @@
                 x-transition:leave-start="opacity-100"
                 x-transition:leave-end="opacity-0"
                 class="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm">
-                <div @click.stop class="bg-white rounded-2xl shadow-2xl p-6 w-full max-w-md mx-4 border border-gray-200">
+                <div @click.stop class="bg-white p-6 w-full max-w-md mx-4 clay">
                     <div class="text-center">
                         <div class="flex items-center justify-end mb-2">
-                            <button type="button" @click="confirmRemoveIndex = null" title="Tutup" class="text-gray-400 hover:text-gray-600 -mr-2"><i class="fas fa-times"></i></button>
+                            <button type="button" @click="confirmRemoveIndex = null" title="Tutup" class="text-gray-500 hover:text-gray-600 -mr-2"><i class="fas fa-times"></i></button>
                         </div>
                         <div class="mx-auto w-12 h-12 rounded-full bg-red-100 flex items-center justify-center mb-4">
                             <i class="fas fa-trash text-red-500 text-xl"></i>
@@ -165,7 +165,7 @@
                         <p class="text-sm text-gray-600 mb-6">Item tambahan ini akan dihapus saat data disimpan.</p>
                         <div class="flex gap-3 justify-center">
                             <button type="button" @click="confirmRemoveIndex = null"
-                                class="px-5 py-2 text-sm font-medium text-gray-700 bg-gray-100 hover:bg-gray-200 rounded-xl">
+                                class="px-5 py-2 text-sm clay-btn-ghost">
                                 Batal
                             </button>
                             <button type="button" @click="executeRemove()"
@@ -180,7 +180,7 @@
     </div>
 
     {{-- Riwayat --}}
-    <div class="bg-white border border-gray-200 rounded-xl shadow-sm">
+    <div class="bg-white clay">
         <div class="px-5 py-4 border-b border-gray-100 flex items-center justify-between">
             <h3 class="text-sm font-semibold text-gray-700">Riwayat Bulan {{ \Carbon\Carbon::createFromFormat('Y-m', $bulan)->format('F Y') }}</h3>
             <div>
@@ -215,7 +215,7 @@
                     </tr>
                     @empty
                     <tr>
-                        <td colspan="3" class="px-4 py-8 text-center text-gray-400">Tidak ada data di bulan ini</td>
+                        <td colspan="3" class="px-4 py-8 text-center text-gray-500">Tidak ada data di bulan ini</td>
                     </tr>
                     @endforelse
                 </tbody>

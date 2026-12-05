@@ -5,27 +5,27 @@
 
 @section('content')
 <div class="max-w-4xl mx-auto space-y-6">
-    <div class="bg-white border border-gray-200 rounded-xl shadow-sm p-6">
+    <div class="bg-white clay p-6">
         <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-4 mb-6">
             <div>
                 <h3 class="text-xl font-semibold text-gray-900">{{ $sparepart->nama_barang }}</h3>
                 <div class="flex flex-wrap items-center gap-2 mt-2">
                     @if($sparepart->brand)
                     <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-indigo-100 text-indigo-700">
-                        <i class="fas fa-tag text-[10px] mr-1"></i> {{ $sparepart->brand }}
+                        <i class="fas fa-tag text-2xs mr-1"></i> {{ $sparepart->brand }}
                     </span>
                     @endif
                     <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-gray-100 text-gray-700">
-                        <i class="fas fa-layer-group text-[10px] mr-1"></i> {{ $sparepart->kategori }}
+                        <i class="fas fa-layer-group text-2xs mr-1"></i> {{ $sparepart->kategori }}
                     </span>
                     @if($sparepart->toko)
                     <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-700">
-                        <i class="fas fa-store text-[10px] mr-1"></i> {{ $sparepart->toko }}
+                        <i class="fas fa-store text-2xs mr-1"></i> {{ $sparepart->toko }}
                     </span>
                     @endif
                     <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold
                         {{ $sparepart->stok > 10 ? 'bg-emerald-500 text-white' : ($sparepart->stok > 0 ? 'bg-yellow-500 text-white' : 'bg-red-500 text-white') }}">
-                        <i class="fas {{ $sparepart->stok > 0 ? 'fa-check-circle' : 'fa-exclamation-circle' }} text-[10px]"></i>
+                        <i class="fas {{ $sparepart->stok > 0 ? 'fa-check-circle' : 'fa-exclamation-circle' }} text-2xs"></i>
                         Stok: {{ $sparepart->stok }}
                     </span>
                 </div>
@@ -40,7 +40,7 @@
                     <i class="fas fa-edit"></i> Edit
                 </a>
                 <a href="{{ route('spareparts.index') }}"
-                    class="px-4 py-2 bg-gray-100 text-gray-700 rounded-lg text-sm hover:bg-gray-200">Kembali</a>
+                    class="px-4 py-2 clay-btn-ghost text-sm">Kembali</a>
             </div>
         </div>
 
@@ -62,7 +62,7 @@
         @endif
     </div>
 
-    <div class="bg-white border border-gray-200 rounded-xl shadow-sm p-6">
+    <div class="bg-white clay p-6">
         <h3 class="text-lg font-semibold text-gray-900 mb-4 flex items-center gap-2">
             <i class="fas fa-clock-rotate-left text-yellow-500"></i>
             Riwayat Mutasi Stok
@@ -90,11 +90,11 @@
                         <td class="py-2 px-2 whitespace-nowrap">
                             @if($mutasi->tipe === 'masuk')
                             <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs font-medium bg-emerald-100 text-emerald-700">
-                                <i class="fas fa-arrow-down text-[10px]"></i> Masuk
+                                <i class="fas fa-arrow-down text-2xs"></i> Masuk
                             </span>
                             @else
                             <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs font-medium bg-red-100 text-red-700">
-                                <i class="fas fa-arrow-up text-[10px]"></i> Keluar
+                                <i class="fas fa-arrow-up text-2xs"></i> Keluar
                             </span>
                             @endif
                         </td>
@@ -115,7 +115,7 @@
             </div>
         </div>
         @else
-        <div class="text-center py-8 text-gray-400">
+        <div class="text-center py-8 text-gray-500">
             <i class="fas fa-clock-rotate-left text-3xl mb-2 block"></i>
             <p class="text-sm">Belum ada mutasi stok.</p>
         </div>

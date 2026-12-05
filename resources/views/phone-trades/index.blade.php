@@ -50,7 +50,7 @@ window._pageData = Object.assign(window._pageData || {}, { editTrade: {{ Js::fro
     <div class="space-y-4">
 
         {{-- Filter --}}
-        <div class="bg-white border border-gray-200 rounded-xl p-5 shadow-sm">
+        <div class="bg-white clay p-5">
             <div class="flex flex-wrap items-end gap-3">
                 <form method="GET" class="flex flex-wrap items-end gap-3 w-full sm:w-auto">
                     <div class="w-full sm:w-auto">
@@ -87,10 +87,10 @@ window._pageData = Object.assign(window._pageData || {}, { editTrade: {{ Js::fro
                                 class="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
                                 aria-label="Dari Tanggal" title="Dari Tanggal" autocomplete="off">
                             <div class="w-full px-3 py-2 bg-white border border-gray-300 rounded-lg text-sm text-left pointer-events-none"
-                                :class="[value ? 'text-gray-900' : 'text-gray-400', focused ? 'border-yellow-500 ring-2 ring-yellow-500/30' : '']">
+                                :class="[value ? 'text-gray-900' : 'text-gray-500', focused ? 'border-yellow-500 ring-2 ring-yellow-500/30' : '']">
                                 <span x-text="display">dd/mm/yyyy</span>
                             </div>
-                            <i class="fas fa-chevron-down pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-xs text-gray-400"></i>
+                            <i class="fas fa-chevron-down pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-xs text-gray-500"></i>
                         </div>
                     </div>
                     <div class="w-[calc(50%-0.5rem)] sm:w-auto">
@@ -101,33 +101,33 @@ window._pageData = Object.assign(window._pageData || {}, { editTrade: {{ Js::fro
                                 class="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
                                 aria-label="Sampai Tanggal" title="Sampai Tanggal" autocomplete="off">
                             <div class="w-full px-3 py-2 bg-white border border-gray-300 rounded-lg text-sm text-left pointer-events-none"
-                                :class="[value ? 'text-gray-900' : 'text-gray-400', focused ? 'border-yellow-500 ring-2 ring-yellow-500/30' : '']">
+                                :class="[value ? 'text-gray-900' : 'text-gray-500', focused ? 'border-yellow-500 ring-2 ring-yellow-500/30' : '']">
                                 <span x-text="display">dd/mm/yyyy</span>
                             </div>
-                            <i class="fas fa-chevron-down pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-xs text-gray-400"></i>
+                            <i class="fas fa-chevron-down pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-xs text-gray-500"></i>
                         </div>
                     </div>
                     <button type="submit"
-                        class="px-4 py-2 bg-gradient-to-r from-yellow-500 to-amber-500 text-white rounded-lg text-sm font-medium hover:from-yellow-400 hover:to-amber-400 shadow-sm">
+                        class="px-4 py-2 clay-btn text-sm">
                         <i class="fas fa-search"></i> Filter
                     </button>
                     @if(request()->anyFilled(['search', 'status', 'sumber', 'from', 'to']))
                         <a href="{{ route('phone-trades.index') }}"
-                            class="px-4 py-2 bg-gray-100 text-gray-600 rounded-lg text-sm hover:bg-gray-200">
+                            class="px-4 py-2 clay-btn-ghost text-sm">
                             <i class="fas fa-times"></i> Reset
                         </a>
                     @endif
                 </form>
 
                 <button type="button" @click="openCreateModal()"
-                    class="px-4 py-2 bg-gradient-to-r from-yellow-500 to-amber-500 hover:from-yellow-400 hover:to-amber-400 text-white font-medium rounded-lg text-sm flex items-center gap-2 shadow-sm ml-auto flex-shrink-0">
+                    class="px-4 py-2 clay-btn text-sm flex items-center gap-2 ml-auto flex-shrink-0">
                     <i class="fas fa-plus"></i> Tambah
                 </button>
             </div>
         </div>
 
         {{-- Daftar HP --}}
-        <div class="bg-white border border-gray-200 rounded-xl shadow-sm">
+        <div class="bg-white clay">
             <div class="rounded-xl" x-data="scrollSync">
                 <div class="overflow-x-auto" x-ref="table" @scroll="syncFromTable">
                     <table class="w-full min-w-[1360px]">
@@ -208,7 +208,7 @@ window._pageData = Object.assign(window._pageData || {}, { editTrade: {{ Js::fro
                                         Rp {{ number_format($trade->harga_beli, 0, ',', '.') }}
                                     </div>
                                     @if((float) $trade->biaya_perbaikan > 0)
-                                        <div class="text-[11px] text-amber-700 font-medium tabular-nums" title="Biaya service">
+                                        <div class="text-2xs text-amber-700 font-medium tabular-nums" title="Biaya service">
                                             + Rp {{ number_format($trade->biaya_perbaikan, 0, ',', '.') }}
                                         </div>
                                     @endif
@@ -243,7 +243,7 @@ window._pageData = Object.assign(window._pageData || {}, { editTrade: {{ Js::fro
                                             class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold border {{ $trade->status_class }} {{ !empty(\App\Models\PhoneTrade::allowedTransitions()[$trade->status] ?? []) ? 'cursor-pointer hover:opacity-80' : '' }}">
                                             {{ $trade->status_label }}
                                             @if(!empty(\App\Models\PhoneTrade::allowedTransitions()[$trade->status] ?? []))
-                                                <i class="fas fa-chevron-down text-[10px]"></i>
+                                                <i class="fas fa-chevron-down text-2xs"></i>
                                             @endif
                                         </button>
                                         <div x-show="rowState[{{ $trade->id }}]?.openStatus"
@@ -255,7 +255,7 @@ window._pageData = Object.assign(window._pageData || {}, { editTrade: {{ Js::fro
                                             x-transition:leave-start="opacity-100 scale-100"
                                             x-transition:leave-end="opacity-0 scale-95"
                                             :style="rowState[{{ $trade->id }}]?.statusStyle"
-                                            class="fixed z-[9999] bg-white border border-gray-200 rounded-lg shadow-lg py-1 min-w-[140px] text-left">
+                                            class="fixed z-[9999] bg-white clay-sm py-1 min-w-[140px] text-left">
                                             @php
                                                 $allowedNext = \App\Models\PhoneTrade::allowedTransitions()[$trade->status] ?? [];
                                                 $hasOptions = !empty($allowedNext);
@@ -268,7 +268,7 @@ window._pageData = Object.assign(window._pageData || {}, { editTrade: {{ Js::fro
                                                 </button>
                                             @endforeach
                                             @unless($hasOptions)
-                                                <div class="px-3 py-2 text-xs text-gray-400 italic">Tidak ada aksi tersedia</div>
+                                                <div class="px-3 py-2 text-xs text-gray-500">Tidak ada aksi tersedia</div>
                                             @endunless
                                         </div>
                                     </div>
@@ -303,7 +303,7 @@ window._pageData = Object.assign(window._pageData || {}, { editTrade: {{ Js::fro
                             </tr>
                             @empty
                             <tr>
-                                <td colspan="12" class="px-5 py-12 text-center text-gray-400">
+                                <td colspan="12" class="px-5 py-12 text-center text-gray-500">
                                     @if(request()->anyFilled(['search', 'status', 'sumber', 'from', 'to']))
                                         <i class="fas fa-search text-3xl mb-2 block"></i>
                                         Data tidak ditemukan
@@ -330,14 +330,14 @@ window._pageData = Object.assign(window._pageData || {}, { editTrade: {{ Js::fro
         </div>
 
         {{-- Laporan Jual Beli HP (kartu di bawah tabel) --}}
-        <div class="bg-white border border-gray-200 rounded-xl p-5 shadow-sm">
+        <div class="bg-white clay p-5">
             <div class="flex flex-wrap items-start justify-between gap-3 mb-4">
                 <div>
                     <h3 class="text-sm font-semibold text-gray-900 flex items-center gap-2">
                         <i class="fas fa-chart-simple text-yellow-500"></i>
                         Laporan Jual Beli HP
                     </h3>
-                    <p class="text-xs text-gray-400 mt-1">
+                    <p class="text-xs text-gray-500 mt-1">
                         Ringkasan penjualan mengikuti periode transaksi keluar.
                         @if($hasPeriodFilter)
                             Periode: {{ $filters['from'] ? \Carbon\Carbon::parse($filters['from'])->format('d M Y') : 'awal' }}
@@ -361,17 +361,17 @@ window._pageData = Object.assign(window._pageData || {}, { editTrade: {{ Js::fro
             </div>
 
             <div class="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-3">
-                <div class="bg-gray-50 border border-gray-200 rounded-xl p-4">
+                <div class="clay-inset p-4">
                     <div class="flex items-center gap-2 text-gray-500 text-xs font-medium">
                         <span class="w-7 h-7 rounded-lg bg-yellow-100 text-yellow-600 flex items-center justify-center">
                             <i class="fas fa-mobile-screen-button text-xs"></i>
                         </span>
                         Stok Tersedia
                     </div>
-                    <p class="mt-3 text-xl font-bold text-gray-900">{{ number_format($summary['stock_count'], 0, ',', '.') }} <span class="text-xs font-medium text-gray-400">unit</span></p>
+                    <p class="mt-3 text-xl font-bold text-gray-900">{{ number_format($summary['stock_count'], 0, ',', '.') }} <span class="text-xs font-medium text-gray-500">unit</span></p>
                 </div>
 
-                <div class="bg-gray-50 border border-gray-200 rounded-xl p-4">
+                <div class="clay-inset p-4">
                     <div class="flex items-center gap-2 text-gray-500 text-xs font-medium">
                         <span class="w-7 h-7 rounded-lg bg-orange-100 text-orange-600 flex items-center justify-center">
                             <i class="fas fa-wallet text-xs"></i>
@@ -381,17 +381,17 @@ window._pageData = Object.assign(window._pageData || {}, { editTrade: {{ Js::fro
                     <p class="mt-3 text-lg font-bold text-gray-900 tabular-nums">Rp {{ number_format($summary['stock_modal'], 0, ',', '.') }}</p>
                 </div>
 
-                <div class="bg-gray-50 border border-gray-200 rounded-xl p-4">
+                <div class="clay-inset p-4">
                     <div class="flex items-center gap-2 text-gray-500 text-xs font-medium">
                         <span class="w-7 h-7 rounded-lg bg-emerald-100 text-emerald-600 flex items-center justify-center">
                             <i class="fas fa-check-circle text-xs"></i>
                         </span>
                         Terjual
                     </div>
-                    <p class="mt-3 text-xl font-bold text-gray-900">{{ number_format($summary['sold_count'], 0, ',', '.') }} <span class="text-xs font-medium text-gray-400">unit</span></p>
+                    <p class="mt-3 text-xl font-bold text-gray-900">{{ number_format($summary['sold_count'], 0, ',', '.') }} <span class="text-xs font-medium text-gray-500">unit</span></p>
                 </div>
 
-                <div class="bg-gray-50 border border-gray-200 rounded-xl p-4">
+                <div class="clay-inset p-4">
                     <div class="flex items-center gap-2 text-gray-500 text-xs font-medium">
                         <span class="w-7 h-7 rounded-lg bg-blue-100 text-blue-600 flex items-center justify-center">
                             <i class="fas fa-money-bill-wave text-xs"></i>
@@ -401,7 +401,7 @@ window._pageData = Object.assign(window._pageData || {}, { editTrade: {{ Js::fro
                     <p class="mt-3 text-lg font-bold text-gray-900 tabular-nums">Rp {{ number_format($summary['omzet'], 0, ',', '.') }}</p>
                 </div>
 
-                <div class="bg-gray-50 border border-gray-200 rounded-xl p-4">
+                <div class="clay-inset p-4">
                     <div class="flex items-center gap-2 text-gray-500 text-xs font-medium">
                         <span class="w-7 h-7 rounded-lg bg-purple-100 text-purple-600 flex items-center justify-center">
                             <i class="fas fa-box-open text-xs"></i>
@@ -411,7 +411,7 @@ window._pageData = Object.assign(window._pageData || {}, { editTrade: {{ Js::fro
                     <p class="mt-3 text-lg font-bold text-gray-900 tabular-nums">Rp {{ number_format($summary['modal_terjual'], 0, ',', '.') }}</p>
                 </div>
 
-                <div class="bg-gray-50 border border-gray-200 rounded-xl p-4">
+                <div class="clay-inset p-4">
                     <div class="flex items-center gap-2 text-gray-500 text-xs font-medium">
                         <span class="w-7 h-7 rounded-lg {{ $summary['laba'] >= 0 ? 'bg-emerald-100 text-emerald-600' : 'bg-red-100 text-red-600' }} flex items-center justify-center">
                             <i class="fas fa-chart-line text-xs"></i>
@@ -435,11 +435,11 @@ window._pageData = Object.assign(window._pageData || {}, { editTrade: {{ Js::fro
         x-transition:leave-start="opacity-100"
         x-transition:leave-end="opacity-0"
         class="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm">
-        <div @click.stop class="bg-white rounded-2xl shadow-2xl p-6 w-full max-w-3xl mx-4 border border-gray-200 relative max-h-[90vh] overflow-y-auto">
+        <div @click.stop class="bg-white p-6 w-full max-w-3xl mx-4 relative max-h-[90vh] overflow-y-auto clay">
             <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-yellow-400 via-amber-500 to-yellow-400"></div>
             <div class="flex items-center justify-between mb-6 mt-2">
                 <h3 class="text-lg font-semibold text-gray-900" x-text="editingId ? 'Edit Jual Beli HP' : 'Tambah HP'"></h3>
-                <button @click="closeModal()" title="Tutup" class="text-gray-400 hover:text-gray-600"><i class="fas fa-times"></i></button>
+                <button @click="closeModal()" title="Tutup" class="text-gray-500 hover:text-gray-600"><i class="fas fa-times"></i></button>
             </div>
 
             <form :action="editingId ? '{{ url('phone-trades') }}/' + editingId : '{{ route('phone-trades.store') }}'" method="POST"
@@ -557,16 +557,16 @@ window._pageData = Object.assign(window._pageData || {}, { editTrade: {{ Js::fro
                                     <option value="stok" x-show="!statusLocked" :disabled="statusLocked">Tersedia</option>
                                     <option value="terjual">Terjual</option>
                                 </select>
-                                <p x-show="statusLocked" class="text-[11px] text-amber-600 mt-1">Status Terjual sudah final dan tidak dapat dikembalikan ke Tersedia.</p>
+                                <p x-show="statusLocked" class="text-2xs text-amber-600 mt-1">Status Terjual sudah final dan tidak dapat dikembalikan ke Tersedia.</p>
                                 @error('status') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
                             </div>
                             <div class="flex items-end">
                                 <div x-show="formData.status === 'terjual'" class="w-full rounded-lg bg-emerald-50 border border-emerald-100 px-4 py-2">
-                                    <p class="text-[11px] text-emerald-700/70">Perkiraan profit (setelah biaya perbaikan)</p>
+                                    <p class="text-2xs text-emerald-700/70">Perkiraan profit (setelah biaya perbaikan)</p>
                                     <p class="text-sm font-bold tabular-nums" :class="labaPreview >= 0 ? 'text-emerald-600' : 'text-red-600'"
                                         x-text="'Rp ' + formatNumber(labaPreview)"></p>
                                 </div>
-                                <p x-show="formData.status !== 'terjual'" class="text-xs text-gray-400 pb-2">HP masih tersedia.</p>
+                                <p x-show="formData.status !== 'terjual'" class="text-xs text-gray-500 pb-2">HP masih tersedia.</p>
                             </div>
                         </div>
 
@@ -577,7 +577,7 @@ window._pageData = Object.assign(window._pageData || {}, { editTrade: {{ Js::fro
                                     :value="formatNumber(formData.harga_jual)" @input="onCurrencyInput('harga_jual', $event)"
                                     placeholder="0"
                                     class="w-full px-3 py-2 bg-white border border-gray-200 rounded-lg text-sm text-right focus:ring-2 focus:ring-yellow-500/30 focus:border-yellow-500 text-gray-900 outline-none tabular-nums">
-                                <p class="text-[10px] text-gray-400 mt-1">Harga jual bisa diisi sebelum status Terjual.</p>
+                                <p class="text-2xs text-gray-500 mt-1">Harga jual bisa diisi sebelum status Terjual.</p>
                                 @error('harga_jual') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
                             </div>
                             <div x-show="formData.status === 'terjual'" x-cloak>
@@ -606,13 +606,13 @@ window._pageData = Object.assign(window._pageData || {}, { editTrade: {{ Js::fro
 
                 <div class="flex items-center gap-3 mt-6 pt-4 border-t border-gray-100">
                     <button type="submit" :disabled="loading"
-                        class="px-4 py-2 bg-gradient-to-r from-yellow-500 to-amber-500 hover:from-yellow-400 hover:to-amber-400 text-white font-medium rounded-lg flex items-center gap-2 shadow-sm disabled:opacity-50 disabled:cursor-not-allowed">
+                        class="px-4 py-2 clay-btn flex items-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed">
                         <i x-show="!loading" class="fas fa-save"></i>
                         <i x-show="loading" class="fas fa-spinner fa-spin"></i>
                         <span x-text="editingId ? 'Update' : 'Save'"></span>
                     </button>
                     <button type="button" @click="closeModal()"
-                        class="px-4 py-2 bg-gray-100 text-gray-700 font-medium rounded-lg hover:bg-gray-200">Batal</button>
+                        class="px-4 py-2 clay-btn-ghost">Batal</button>
                 </div>
             </form>
         </div>

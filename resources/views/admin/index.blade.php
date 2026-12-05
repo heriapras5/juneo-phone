@@ -42,11 +42,11 @@
     @endif
 ">
     {{-- Header --}}
-    <div class="bg-white border border-gray-200 rounded-xl shadow-sm overflow-hidden">
+    <div class="bg-white clay overflow-hidden">
         @if(auth()->user()->isSuperAdmin())
         <div class="flex items-center justify-end px-5 py-3 border-b border-gray-100">
             <button type="button" @click="openCreateModal()"
-                class="px-4 py-2 bg-gradient-to-r from-yellow-500 to-amber-500 hover:from-yellow-400 hover:to-amber-400 text-white font-medium rounded-lg text-sm flex items-center gap-2 shadow-sm">
+                class="px-4 py-2 clay-btn text-sm flex items-center gap-2">
                 <i class="fas fa-plus"></i> Tambah
             </button>
         </div>
@@ -81,14 +81,14 @@
                                 <button type="button" @click="openEditModal({{ Js::from($user->only(['id', 'name', 'email', 'role', 'status'])) }})"
                                     data-edit-user="{{ $user->id }}"
                                     title="Edit Data"
-                                    class="p-2 text-gray-400 hover:text-yellow-600 hover:bg-yellow-50 rounded-lg ">
+                                    class="p-2 text-gray-500 hover:text-yellow-600 hover:bg-yellow-50 rounded-lg ">
                                     <i class="fas fa-edit"></i>
                                 </button>
                                 @endif
                                 @if(auth()->user()->isSuperAdmin() && $user->id !== auth()->id())
                                 <button type="button" @click="confirmDelete = { url: '{{ route('admin.destroy', $user) }}', message: 'Yakin ingin menghapus {{ $user->role }} {{ $user->name }}?' }"
                                     title="Hapus Data"
-                                    class="p-2 text-gray-400 hover:text-red-500 hover:bg-red-50 rounded-lg ">
+                                    class="p-2 text-gray-500 hover:text-red-500 hover:bg-red-50 rounded-lg ">
                                     <i class="fas fa-trash"></i>
                                 </button>
                                 @endif
@@ -103,7 +103,7 @@
                     </tr>
                     @empty
                     <tr>
-                        <td colspan="5" class="px-5 py-10 text-center text-gray-400">
+                        <td colspan="5" class="px-5 py-10 text-center text-gray-500">
                             <i class="fas fa-users text-3xl mb-2 block"></i>
                             Belum ada pengguna
                         </td>
@@ -127,11 +127,11 @@
         x-transition:leave-start="opacity-100"
         x-transition:leave-end="opacity-0"
         class="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm">
-        <div @click.stop class="modal-scroll overscroll-contain bg-white rounded-2xl shadow-2xl p-5 w-full max-w-sm mx-4 max-h-[90vh] overflow-y-auto border border-gray-200 relative">
+        <div @click.stop class="modal-scroll overscroll-contain bg-white p-5 w-full max-w-sm mx-4 max-h-[90vh] overflow-y-auto relative clay">
             <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-yellow-400 via-amber-500 to-yellow-400"></div>
             <div class="flex items-center justify-between mb-4 mt-1">
                 <h3 class="text-lg font-semibold text-gray-900" x-text="editingId ? 'Edit User' : 'Tambah User'"></h3>
-                <button type="button" @click="showModal = false" title="Tutup" class="text-gray-400 hover:text-gray-600"><i class="fas fa-times"></i></button>
+                <button type="button" @click="showModal = false" title="Tutup" class="text-gray-500 hover:text-gray-600"><i class="fas fa-times"></i></button>
             </div>
             <form :action="editingId ? '/admin/' + editingId : '/admin'" method="POST" @submit="loading = true">
                 @csrf
@@ -196,13 +196,13 @@
                 </div>
                 <div class="flex items-center gap-3 mt-6 pt-4 border-t border-gray-100">
                     <button type="submit" :disabled="loading"
-                        class="px-4 py-2 bg-gradient-to-r from-yellow-500 to-amber-500 hover:from-yellow-400 hover:to-amber-400 text-white font-medium rounded-lg flex items-center gap-2 shadow-sm disabled:opacity-50 disabled:cursor-not-allowed">
+                        class="px-4 py-2 clay-btn flex items-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed">
                         <i x-show="!loading" class="fas fa-save"></i>
                         <i x-show="loading" class="fas fa-spinner fa-spin"></i>
                         <span>Simpan</span>
                     </button>
                     <button type="button" @click="showModal = false"
-                        class="px-4 py-2 bg-gray-100 text-gray-700 font-medium rounded-lg hover:bg-gray-200">Batal</button>
+                        class="px-4 py-2 clay-btn-ghost">Batal</button>
                 </div>
             </form>
         </div>
