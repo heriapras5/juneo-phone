@@ -29,38 +29,8 @@
     <link rel="apple-touch-icon" href="{{ $faviconUrl }}">
 
     <style>
-        .login-card-shell {
-            position: relative;
-            overflow: hidden;
-            background: #e2e8f0;
-        }
-        .login-card-shell::before {
-            content: '';
-            position: absolute;
-            inset: -150%;
-            background: conic-gradient(
-                from 0deg,
-                rgba(253, 224, 71, 0) 0deg,
-                rgba(253, 224, 71, 0) 250deg,
-                rgba(253, 224, 71, 0.18) 270deg,
-                rgba(253, 224, 71, 0.95) 300deg,
-                rgba(245, 158, 11, 1) 330deg,
-                rgba(245, 158, 11, 0.35) 350deg,
-                rgba(253, 224, 71, 0) 360deg
-            );
-            filter: brightness(1.25);
-            animation: loginBorderSpin 5.5s linear infinite;
-        }
-        .login-card-inner {
-            position: relative;
-            z-index: 1;
-        }
-        @keyframes loginBorderSpin {
-            to { transform: rotate(360deg); }
-        }
         @media (prefers-reduced-motion: reduce) {
-            .brand-logo-scene,
-            .login-card-shell::before {
+            .brand-logo-scene {
                 animation: none;
             }
         }
@@ -76,8 +46,8 @@
 
     <main class="relative z-10 flex min-h-dvh w-full items-center justify-center px-4 py-8 sm:px-6">
         <div class="w-full max-w-[20rem] sm:max-w-[22rem]">
-            <div class="login-card-shell group rounded-[1.65rem] p-[4px] shadow-[0_25px_60px_-15px_rgba(0,0,0,0.65),0_0_50px_-20px_rgba(245,158,11,0.55)] transition-shadow duration-300 hover:shadow-[0_30px_70px_-15px_rgba(0,0,0,0.7),0_0_65px_-18px_rgba(245,158,11,0.75)] focus-within:shadow-[0_30px_70px_-15px_rgba(0,0,0,0.7),0_0_65px_-18px_rgba(245,158,11,0.75)]">
-                <div class="login-card-inner rounded-[1.55rem] bg-white p-4 sm:p-5">
+            <div class="group rounded-[1.75rem] p-[3px] bg-gradient-to-br from-amber-300/50 via-amber-500/25 to-amber-700/40 clay-glow transition-shadow duration-300">
+                <div class="clay bg-white p-4 sm:p-5">
                     {{-- Logo --}}
                     <div class="mb-3 flex justify-center">
                         <div class="brand-logo-wrap relative rounded-full transition-all duration-300 hover:-translate-y-1 hover:scale-105">
@@ -179,7 +149,7 @@
                     </label>
 
                     <button type="submit" :disabled="loading"
-                        class="flex h-10 w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-yellow-400 to-amber-500 px-4 text-sm font-bold text-slate-950 shadow-lg shadow-amber-500/20 transition hover:from-yellow-300 hover:to-amber-400 hover:shadow-amber-500/30 focus:outline-none focus:ring-4 focus:ring-amber-500/30 active:translate-y-px disabled:cursor-not-allowed disabled:opacity-60">
+                        class="flex h-10 w-full items-center justify-center gap-2 clay-btn px-4 text-sm disabled:cursor-not-allowed disabled:opacity-60">
                         <i x-show="!loading" class="fas fa-sign-in-alt"></i>
                         <i x-show="loading" class="fas fa-spinner fa-spin"></i>
                         <span x-text="loading ? 'Memproses...' : 'Masuk'"></span>
