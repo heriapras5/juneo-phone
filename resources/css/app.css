@@ -75,6 +75,7 @@
 .sidebar-collapsed nav a {
     justify-content: center;
     padding-left: 0;
+    padding-right: 0;
 }
 .sidebar-collapsed > a {
     gap: 0;
@@ -122,6 +123,7 @@ nav::-webkit-scrollbar { width: 6px; height: 6px; }
     .sidebar-desktop nav a {
         justify-content: center;
         padding-left: 0;
+        padding-right: 0;
     }
     .sidebar-desktop > a {
         gap: 0;

@@ -25,24 +25,7 @@
     <style>
         .sidebar-desktop nav a {
             position: relative;
-            transition: background-color 0.12s ease, color 0.12s ease;
-        }
-        .sidebar-desktop nav a::before {
-            content: '';
-            position: absolute;
-            left: 0;
-            top: 50%;
-            transform: translateY(-50%);
-            width: 3px;
-            height: 0;
-            background: linear-gradient(to bottom, #F59E0B, #D97706);
-            border-radius: 0 3px 3px 0;
-            transition: height 0.12s ease;
-            opacity: 0;
-        }
-        .sidebar-desktop nav a:not(.sidebar-no-hover):hover::before {
-            height: 50%;
-            opacity: 1;
+            transition: background-color 0.12s ease, color 0.12s ease, box-shadow 0.12s ease;
         }
     </style>
     @stack('styles')
@@ -80,7 +63,7 @@ x-init="
         </div>
 
         {{-- SIDEBAR DESKTOP --}}
-        <aside class="sidebar-desktop hidden md:flex flex-col fixed inset-y-0 left-0 z-40 bg-gradient-to-b from-gray-900 via-gray-950 to-black text-white border-r border-gray-800/50 w-20 overflow-hidden"
+        <aside class="sidebar-desktop hidden md:flex flex-col fixed inset-y-0 left-0 z-40 bg-gradient-to-b from-gray-900 via-gray-950 to-black text-white shadow-[10px_0_30px_-24px_rgba(0,0,0,0.9)] w-20 overflow-hidden"
             :class="{ 'sidebar-collapsed': !sidebarOpen }">
 
             {{-- Logo Area --}}
@@ -103,18 +86,18 @@ x-init="
 
                 <div class="sidebar-text flex-1 min-w-0">
                     <h1 class="text-sm font-bold tracking-wider truncate" style="color:#FFD700; text-shadow: 0 2px 8px rgba(255,215,0,0.35), 0 1px 2px rgba(0,0,0,0.5);">{{ \App\Models\Setting::getValue('nama_toko', 'Juneo Phone') }}</h1>
-                    <p class="text-[10px] tracking-wide truncate" style="color:#FFD700; opacity:0.85; text-shadow: 0 1px 4px rgba(255,215,0,0.25), 0 1px 1px rgba(0,0,0,0.4);">Service HP | Android & iPhone</p>
+                    <p class="text-2xs tracking-wide truncate" style="color:#FFD700; opacity:0.85; text-shadow: 0 1px 4px rgba(255,215,0,0.25), 0 1px 1px rgba(0,0,0,0.4);">Service HP | Android & iPhone</p>
                 </div>
             </a>
 
             {{-- Navigation --}}
-            <nav class="flex-1 overflow-y-auto py-2 px-0 space-y-0.5">
+            <nav class="flex-1 overflow-y-auto py-2 px-2 space-y-1">
 
                 {{-- Section: MAIN --}}
-                <div class="sidebar-text text-[10px] font-semibold text-gray-600 uppercase tracking-[2px] px-4 pt-4 pb-1">MENU UTAMA</div>
+                <div class="sidebar-text text-2xs font-semibold text-gray-500 uppercase tracking-[0.12em] px-4 pt-4 pb-1">MENU UTAMA</div>
 
                 <a href="{{ route('dashboard') }}"
-                    class="flex items-center gap-3 pl-4 pr-3 py-2.5 text-sm {{ request()->routeIs('dashboard') ? 'bg-gradient-to-r from-yellow-500/15 to-amber-500/5 border-r-2 border-yellow-500 text-yellow-400' : 'text-gray-400 hover:bg-white/5 hover:text-yellow-400' }}">
+                    class="flex items-center gap-3 pl-4 pr-3 py-2.5 text-sm {{ request()->routeIs('dashboard') ? 'bg-gradient-to-r from-yellow-500/20 to-amber-500/5 text-yellow-400 rounded-xl shadow-[inset_2px_2px_3px_rgba(255,255,255,0.06),inset_-2px_-2px_6px_rgba(0,0,0,0.55),inset_3px_0_0_rgba(245,158,11,0.75)]' : 'text-gray-400 hover:bg-white/5 hover:text-yellow-400 rounded-xl' }}">
                     <span class="w-8 h-8 flex items-center justify-center rounded-lg {{ request()->routeIs('dashboard') ? 'bg-yellow-500/20' : '' }}">
                         <i class="fas fa-chart-pie w-5 text-center {{ request()->routeIs('dashboard') ? 'text-yellow-400' : '' }}"></i>
                     </span>
@@ -122,7 +105,7 @@ x-init="
                 </a>
 
                 <a href="{{ route('customers.index') }}"
-                    class="flex items-center gap-3 pl-4 pr-3 py-2.5 text-sm {{ request()->routeIs('customers.*') ? 'bg-gradient-to-r from-yellow-500/15 to-amber-500/5 border-r-2 border-yellow-500 text-yellow-400' : 'text-gray-400 hover:bg-white/5 hover:text-yellow-400' }}">
+                    class="flex items-center gap-3 pl-4 pr-3 py-2.5 text-sm {{ request()->routeIs('customers.*') ? 'bg-gradient-to-r from-yellow-500/20 to-amber-500/5 text-yellow-400 rounded-xl shadow-[inset_2px_2px_3px_rgba(255,255,255,0.06),inset_-2px_-2px_6px_rgba(0,0,0,0.55),inset_3px_0_0_rgba(245,158,11,0.75)]' : 'text-gray-400 hover:bg-white/5 hover:text-yellow-400 rounded-xl' }}">
                     <span class="w-8 h-8 flex items-center justify-center rounded-lg {{ request()->routeIs('customers.*') ? 'bg-yellow-500/20' : '' }}">
                         <i class="fas fa-users w-5 text-center {{ request()->routeIs('customers.*') ? 'text-yellow-400' : '' }}"></i>
                     </span>
@@ -130,7 +113,7 @@ x-init="
                 </a>
 
                 <a href="{{ route('services.index') }}"
-                    class="flex items-center gap-3 pl-4 pr-3 py-2.5 text-sm {{ request()->routeIs('services.*') && !request()->routeIs('services.import*') && !request()->routeIs('reports.import*') ? 'bg-gradient-to-r from-yellow-500/15 to-amber-500/5 border-r-2 border-yellow-500 text-yellow-400' : 'text-gray-400 hover:bg-white/5 hover:text-yellow-400' }}">
+                    class="flex items-center gap-3 pl-4 pr-3 py-2.5 text-sm {{ request()->routeIs('services.*') && !request()->routeIs('services.import*') && !request()->routeIs('reports.import*') ? 'bg-gradient-to-r from-yellow-500/20 to-amber-500/5 text-yellow-400 rounded-xl shadow-[inset_2px_2px_3px_rgba(255,255,255,0.06),inset_-2px_-2px_6px_rgba(0,0,0,0.55),inset_3px_0_0_rgba(245,158,11,0.75)]' : 'text-gray-400 hover:bg-white/5 hover:text-yellow-400 rounded-xl' }}">
                     <span class="w-8 h-8 flex items-center justify-center rounded-lg {{ request()->routeIs('services.*') && !request()->routeIs('services.import*') && !request()->routeIs('reports.import*') ? 'bg-yellow-500/20' : '' }}">
                         <i class="fas fa-tools w-5 text-center {{ request()->routeIs('services.*') && !request()->routeIs('services.import*') ? 'text-yellow-400' : '' }}"></i>
                     </span>
@@ -138,7 +121,7 @@ x-init="
                 </a>
 
                 <a href="{{ route('biaya-harian.index') }}"
-                    class="flex items-center gap-3 pl-4 pr-3 py-2.5 text-sm {{ request()->routeIs('biaya-harian.*') ? 'bg-gradient-to-r from-yellow-500/15 to-amber-500/5 border-r-2 border-yellow-500 text-yellow-400' : 'text-gray-400 hover:bg-white/5 hover:text-yellow-400' }}">
+                    class="flex items-center gap-3 pl-4 pr-3 py-2.5 text-sm {{ request()->routeIs('biaya-harian.*') ? 'bg-gradient-to-r from-yellow-500/20 to-amber-500/5 text-yellow-400 rounded-xl shadow-[inset_2px_2px_3px_rgba(255,255,255,0.06),inset_-2px_-2px_6px_rgba(0,0,0,0.55),inset_3px_0_0_rgba(245,158,11,0.75)]' : 'text-gray-400 hover:bg-white/5 hover:text-yellow-400 rounded-xl' }}">
                     <span class="w-8 h-8 flex items-center justify-center rounded-lg {{ request()->routeIs('biaya-harian.*') ? 'bg-yellow-500/20' : '' }}">
                         <i class="fas fa-wallet w-5 text-center {{ request()->routeIs('biaya-harian.*') ? 'text-yellow-400' : '' }}"></i>
                     </span>
@@ -146,10 +129,10 @@ x-init="
                 </a>
 
                 {{-- Section: INVENTARIS --}}
-                <div class="sidebar-text text-[10px] font-semibold text-gray-600 uppercase tracking-[2px] px-4 pt-4 pb-1">STOK BARANG</div>
+                <div class="sidebar-text text-2xs font-semibold text-gray-500 uppercase tracking-[0.12em] px-4 pt-4 pb-1">STOK BARANG</div>
 
                 <a href="{{ route('spareparts.index') }}"
-                    class="flex items-center gap-3 pl-4 pr-3 py-2.5 text-sm {{ request()->routeIs('spareparts.*') ? 'bg-gradient-to-r from-yellow-500/15 to-amber-500/5 border-r-2 border-yellow-500 text-yellow-400' : 'text-gray-400 hover:bg-white/5 hover:text-yellow-400' }}">
+                    class="flex items-center gap-3 pl-4 pr-3 py-2.5 text-sm {{ request()->routeIs('spareparts.*') ? 'bg-gradient-to-r from-yellow-500/20 to-amber-500/5 text-yellow-400 rounded-xl shadow-[inset_2px_2px_3px_rgba(255,255,255,0.06),inset_-2px_-2px_6px_rgba(0,0,0,0.55),inset_3px_0_0_rgba(245,158,11,0.75)]' : 'text-gray-400 hover:bg-white/5 hover:text-yellow-400 rounded-xl' }}">
                     <span class="w-8 h-8 flex items-center justify-center rounded-lg {{ request()->routeIs('spareparts.*') ? 'bg-yellow-500/20' : '' }}">
                         <i class="fas fa-boxes w-5 text-center {{ request()->routeIs('spareparts.*') ? 'text-yellow-400' : '' }}"></i>
                     </span>
@@ -158,7 +141,7 @@ x-init="
 
                 {{-- Section: JUAL BELI HP (satu grup dengan stok barang) --}}
                 <a href="{{ route('phone-trades.index') }}"
-                    class="flex items-center gap-3 pl-4 pr-3 py-2.5 text-sm {{ request()->routeIs('phone-trades.*') ? 'bg-gradient-to-r from-yellow-500/15 to-amber-500/5 border-r-2 border-yellow-500 text-yellow-400' : 'text-gray-400 hover:bg-white/5 hover:text-yellow-400' }}">
+                    class="flex items-center gap-3 pl-4 pr-3 py-2.5 text-sm {{ request()->routeIs('phone-trades.*') ? 'bg-gradient-to-r from-yellow-500/20 to-amber-500/5 text-yellow-400 rounded-xl shadow-[inset_2px_2px_3px_rgba(255,255,255,0.06),inset_-2px_-2px_6px_rgba(0,0,0,0.55),inset_3px_0_0_rgba(245,158,11,0.75)]' : 'text-gray-400 hover:bg-white/5 hover:text-yellow-400 rounded-xl' }}">
                     <span class="w-8 h-8 flex items-center justify-center rounded-lg {{ request()->routeIs('phone-trades.*') ? 'bg-yellow-500/20' : '' }}">
                         <i class="fas fa-mobile-screen-button w-5 text-center {{ request()->routeIs('phone-trades.*') ? 'text-yellow-400' : '' }}"></i>
                     </span>
@@ -166,10 +149,10 @@ x-init="
                 </a>
 
                 {{-- Section: REPORTS --}}
-                <div class="sidebar-text text-[10px] font-semibold text-gray-600 uppercase tracking-[2px] px-4 pt-4 pb-1">LAPORAN</div>
+                <div class="sidebar-text text-2xs font-semibold text-gray-500 uppercase tracking-[0.12em] px-4 pt-4 pb-1">LAPORAN</div>
 
                 <a href="{{ route('reports.index') }}"
-                    class="flex items-center gap-3 pl-4 pr-3 py-2.5 text-sm {{ request()->routeIs('reports.*') && !request()->routeIs('reports.import*') ? 'bg-gradient-to-r from-yellow-500/15 to-amber-500/5 border-r-2 border-yellow-500 text-yellow-400' : 'text-gray-400 hover:bg-white/5 hover:text-yellow-400' }}">
+                    class="flex items-center gap-3 pl-4 pr-3 py-2.5 text-sm {{ request()->routeIs('reports.*') && !request()->routeIs('reports.import*') ? 'bg-gradient-to-r from-yellow-500/20 to-amber-500/5 text-yellow-400 rounded-xl shadow-[inset_2px_2px_3px_rgba(255,255,255,0.06),inset_-2px_-2px_6px_rgba(0,0,0,0.55),inset_3px_0_0_rgba(245,158,11,0.75)]' : 'text-gray-400 hover:bg-white/5 hover:text-yellow-400 rounded-xl' }}">
                     <span class="w-8 h-8 flex items-center justify-center rounded-lg {{ request()->routeIs('reports.*') && !request()->routeIs('reports.import*') ? 'bg-yellow-500/20' : '' }}">
                         <i class="fas fa-file-alt w-5 text-center {{ request()->routeIs('reports.*') && !request()->routeIs('reports.import*') ? 'text-yellow-400' : '' }}"></i>
                     </span>
@@ -178,16 +161,16 @@ x-init="
 
                 {{-- Section: ADMIN --}}
                 @if(in_array(auth()->user()->role, ['admin', 'superadmin']))
-                <div class="sidebar-text text-[10px] font-semibold text-gray-600 uppercase tracking-[2px] px-4 pt-4 pb-1">MASTER DATA</div>
+                <div class="sidebar-text text-2xs font-semibold text-gray-500 uppercase tracking-[0.12em] px-4 pt-4 pb-1">MASTER DATA</div>
                 <a href="{{ route('admin.index') }}"
-                    class="flex items-center gap-3 pl-4 pr-3 py-2.5 text-sm {{ request()->routeIs('admin.*') ? 'bg-gradient-to-r from-yellow-500/15 to-amber-500/5 border-r-2 border-yellow-500 text-yellow-400' : 'text-gray-400 hover:bg-white/5 hover:text-yellow-400' }}">
+                    class="flex items-center gap-3 pl-4 pr-3 py-2.5 text-sm {{ request()->routeIs('admin.*') ? 'bg-gradient-to-r from-yellow-500/20 to-amber-500/5 text-yellow-400 rounded-xl shadow-[inset_2px_2px_3px_rgba(255,255,255,0.06),inset_-2px_-2px_6px_rgba(0,0,0,0.55),inset_3px_0_0_rgba(245,158,11,0.75)]' : 'text-gray-400 hover:bg-white/5 hover:text-yellow-400 rounded-xl' }}">
                     <span class="w-8 h-8 flex items-center justify-center rounded-lg {{ request()->routeIs('admin.*') ? 'bg-yellow-500/20' : '' }}">
                         <i class="fas fa-user-shield w-5 text-center {{ request()->routeIs('admin.*') ? 'text-yellow-400' : '' }}"></i>
                     </span>
                     <span class="sidebar-text">Manajemen Users</span>
                 </a>
                 <a href="{{ route('settings') }}"
-                    class="flex items-center gap-3 pl-4 pr-3 py-2.5 text-sm {{ request()->routeIs('settings') ? 'bg-gradient-to-r from-yellow-500/15 to-amber-500/5 border-r-2 border-yellow-500 text-yellow-400' : 'text-gray-400 hover:bg-white/5 hover:text-yellow-400' }}">
+                    class="flex items-center gap-3 pl-4 pr-3 py-2.5 text-sm {{ request()->routeIs('settings') ? 'bg-gradient-to-r from-yellow-500/20 to-amber-500/5 text-yellow-400 rounded-xl shadow-[inset_2px_2px_3px_rgba(255,255,255,0.06),inset_-2px_-2px_6px_rgba(0,0,0,0.55),inset_3px_0_0_rgba(245,158,11,0.75)]' : 'text-gray-400 hover:bg-white/5 hover:text-yellow-400 rounded-xl' }}">
                     <span class="w-8 h-8 flex items-center justify-center rounded-lg {{ request()->routeIs('settings') ? 'bg-yellow-500/20' : '' }}">
                         <i class="fas fa-cog w-5 text-center {{ request()->routeIs('settings') ? 'text-yellow-400' : '' }}"></i>
                     </span>
@@ -195,10 +178,10 @@ x-init="
                 </a>
 
                 {{-- Section: DATA MANAGEMENT --}}
-                <div class="sidebar-text text-[10px] font-semibold text-gray-600 uppercase tracking-[2px] px-4 pt-4 pb-1">IMPORT, BACKUP & RESTORE</div>
+                <div class="sidebar-text text-2xs font-semibold text-gray-500 uppercase tracking-[0.12em] px-4 pt-4 pb-1">IMPORT, BACKUP & RESTORE</div>
 
                 <a href="{{ route('reports.import') }}"
-                    class="flex items-center gap-3 pl-4 pr-3 py-2.5 text-sm {{ request()->routeIs('reports.import*') ? 'bg-gradient-to-r from-yellow-500/15 to-amber-500/5 border-r-2 border-yellow-500 text-yellow-400' : 'text-gray-400 hover:bg-white/5 hover:text-yellow-400' }}">
+                    class="flex items-center gap-3 pl-4 pr-3 py-2.5 text-sm {{ request()->routeIs('reports.import*') ? 'bg-gradient-to-r from-yellow-500/20 to-amber-500/5 text-yellow-400 rounded-xl shadow-[inset_2px_2px_3px_rgba(255,255,255,0.06),inset_-2px_-2px_6px_rgba(0,0,0,0.55),inset_3px_0_0_rgba(245,158,11,0.75)]' : 'text-gray-400 hover:bg-white/5 hover:text-yellow-400 rounded-xl' }}">
                     <span class="w-8 h-8 flex items-center justify-center rounded-lg {{ request()->routeIs('reports.import*') ? 'bg-yellow-500/20' : '' }}">
                         <i class="fas fa-upload w-5 text-center {{ request()->routeIs('reports.import*') ? 'text-yellow-400' : '' }}"></i>
                     </span>
@@ -206,7 +189,7 @@ x-init="
                 </a>
 
                 <a href="{{ route('data.index') }}"
-                    class="flex items-center gap-3 pl-4 pr-3 py-2.5 text-sm {{ request()->routeIs('data.*') ? 'bg-gradient-to-r from-yellow-500/15 to-amber-500/5 border-r-2 border-yellow-500 text-yellow-400' : 'text-gray-400 hover:bg-white/5 hover:text-yellow-400' }}">
+                    class="flex items-center gap-3 pl-4 pr-3 py-2.5 text-sm {{ request()->routeIs('data.*') ? 'bg-gradient-to-r from-yellow-500/20 to-amber-500/5 text-yellow-400 rounded-xl shadow-[inset_2px_2px_3px_rgba(255,255,255,0.06),inset_-2px_-2px_6px_rgba(0,0,0,0.55),inset_3px_0_0_rgba(245,158,11,0.75)]' : 'text-gray-400 hover:bg-white/5 hover:text-yellow-400 rounded-xl' }}">
                     <span class="w-8 h-8 flex items-center justify-center rounded-lg {{ request()->routeIs('data.*') ? 'bg-yellow-500/20' : '' }}">
                         <i class="fas fa-database w-5 text-center {{ request()->routeIs('data.*') ? 'text-yellow-400' : '' }}"></i>
                     </span>
@@ -225,7 +208,7 @@ x-init="
             x-transition:leave="transition-opacity duration-75"
             x-transition:leave-start="opacity-100"
             x-transition:leave-end="opacity-0"
-            class="md:hidden fixed inset-y-0 left-0 z-40 w-64 bg-gradient-to-b from-gray-900 via-gray-950 to-black text-white flex flex-col border-r border-gray-800/50">
+            class="md:hidden fixed inset-y-0 left-0 z-40 w-64 bg-gradient-to-b from-gray-900 via-gray-950 to-black text-white flex flex-col shadow-[10px_0_30px_-20px_rgba(0,0,0,0.85)]">
 
             <div class="flex-shrink-0 flex items-center justify-between h-16 px-4 border-b border-gray-800">
                 <a href="{{ route('dashboard') }}" class="flex items-center gap-3">
@@ -245,7 +228,7 @@ x-init="
                     </div>
                     <div>
                         <span class="font-bold text-sm tracking-wider" style="color:#FFD700; text-shadow: 0 2px 6px rgba(255,215,0,0.3), 0 1px 2px rgba(0,0,0,0.5);">{{ \App\Models\Setting::getValue('nama_toko', 'Juneo Phone') }}</span>
-                        <p class="text-[9px] tracking-wide leading-none mt-0.5" style="color:#FFD700; opacity:0.8; text-shadow: 0 1px 3px rgba(255,215,0,0.2);">Service HP | Android & iPhone</p>
+                        <p class="text-2xs tracking-wide leading-none mt-0.5" style="color:#FFD700; opacity:0.8; text-shadow: 0 1px 3px rgba(255,215,0,0.2);">Service HP | Android & iPhone</p>
                     </div>
                 </a>
                 <button @click="sidebarMobileOpen = false" title="Tutup" class="text-gray-500 hover:text-white">
@@ -253,60 +236,60 @@ x-init="
                 </button>
             </div>
 
-            <nav class="flex-1 overflow-y-auto py-4 px-0 space-y-0.5">
+            <nav class="flex-1 overflow-y-auto py-4 px-2 space-y-1">
 
-                <div class="text-[10px] font-semibold text-gray-600 uppercase tracking-[2px] px-4 pb-1">MENU UTAMA</div>
+                <div class="text-2xs font-semibold text-gray-500 uppercase tracking-[0.12em] px-4 pb-1">MENU UTAMA</div>
 
                 <a href="{{ route('dashboard') }}" @click="sidebarMobileOpen = false"
-                    class="flex items-center gap-3 pl-4 pr-3 py-2.5 text-sm {{ request()->routeIs('dashboard') ? 'bg-gradient-to-r from-yellow-500/15 to-amber-500/5 border-r-2 border-yellow-500 text-yellow-400' : 'text-gray-400 hover:bg-white/5 hover:text-yellow-400' }}">
+                    class="flex items-center gap-3 pl-4 pr-3 py-2.5 text-sm {{ request()->routeIs('dashboard') ? 'bg-gradient-to-r from-yellow-500/20 to-amber-500/5 text-yellow-400 rounded-xl shadow-[inset_2px_2px_3px_rgba(255,255,255,0.06),inset_-2px_-2px_6px_rgba(0,0,0,0.55),inset_3px_0_0_rgba(245,158,11,0.75)]' : 'text-gray-400 hover:bg-white/5 hover:text-yellow-400 rounded-xl' }}">
                     <span class="w-8 h-8 flex items-center justify-center rounded-lg {{ request()->routeIs('dashboard') ? 'bg-yellow-500/20' : '' }}"><i class="fas fa-chart-pie w-5 text-center"></i></span> Dashboard
                 </a>
                 <a href="{{ route('customers.index') }}" @click="sidebarMobileOpen = false"
-                    class="flex items-center gap-3 pl-4 pr-3 py-2.5 text-sm {{ request()->routeIs('customers.*') ? 'bg-gradient-to-r from-yellow-500/15 to-amber-500/5 border-r-2 border-yellow-500 text-yellow-400' : 'text-gray-400 hover:bg-white/5 hover:text-yellow-400' }}">
+                    class="flex items-center gap-3 pl-4 pr-3 py-2.5 text-sm {{ request()->routeIs('customers.*') ? 'bg-gradient-to-r from-yellow-500/20 to-amber-500/5 text-yellow-400 rounded-xl shadow-[inset_2px_2px_3px_rgba(255,255,255,0.06),inset_-2px_-2px_6px_rgba(0,0,0,0.55),inset_3px_0_0_rgba(245,158,11,0.75)]' : 'text-gray-400 hover:bg-white/5 hover:text-yellow-400 rounded-xl' }}">
                     <span class="w-8 h-8 flex items-center justify-center rounded-lg {{ request()->routeIs('customers.*') ? 'bg-yellow-500/20' : '' }}"><i class="fas fa-users w-5 text-center"></i></span> Pelanggan
                 </a>
                 <a href="{{ route('services.index') }}" @click="sidebarMobileOpen = false"
-                    class="flex items-center gap-3 pl-4 pr-3 py-2.5 text-sm {{ request()->routeIs('services.*') && !request()->routeIs('services.import*') && !request()->routeIs('reports.import*') ? 'bg-gradient-to-r from-yellow-500/15 to-amber-500/5 border-r-2 border-yellow-500 text-yellow-400' : 'text-gray-400 hover:bg-white/5 hover:text-yellow-400' }}">
+                    class="flex items-center gap-3 pl-4 pr-3 py-2.5 text-sm {{ request()->routeIs('services.*') && !request()->routeIs('services.import*') && !request()->routeIs('reports.import*') ? 'bg-gradient-to-r from-yellow-500/20 to-amber-500/5 text-yellow-400 rounded-xl shadow-[inset_2px_2px_3px_rgba(255,255,255,0.06),inset_-2px_-2px_6px_rgba(0,0,0,0.55),inset_3px_0_0_rgba(245,158,11,0.75)]' : 'text-gray-400 hover:bg-white/5 hover:text-yellow-400 rounded-xl' }}">
                     <span class="w-8 h-8 flex items-center justify-center rounded-lg {{ request()->routeIs('services.*') && !request()->routeIs('services.import*') && !request()->routeIs('reports.import*') ? 'bg-yellow-500/20' : '' }}"><i class="fas fa-tools w-5 text-center"></i></span> Service
                 </a>
                 <a href="{{ route('biaya-harian.index') }}" @click="sidebarMobileOpen = false"
-                    class="flex items-center gap-3 pl-4 pr-3 py-2.5 text-sm {{ request()->routeIs('biaya-harian.*') ? 'bg-gradient-to-r from-yellow-500/15 to-amber-500/5 border-r-2 border-yellow-500 text-yellow-400' : 'text-gray-400 hover:bg-white/5 hover:text-yellow-400' }}">
+                    class="flex items-center gap-3 pl-4 pr-3 py-2.5 text-sm {{ request()->routeIs('biaya-harian.*') ? 'bg-gradient-to-r from-yellow-500/20 to-amber-500/5 text-yellow-400 rounded-xl shadow-[inset_2px_2px_3px_rgba(255,255,255,0.06),inset_-2px_-2px_6px_rgba(0,0,0,0.55),inset_3px_0_0_rgba(245,158,11,0.75)]' : 'text-gray-400 hover:bg-white/5 hover:text-yellow-400 rounded-xl' }}">
                     <span class="w-8 h-8 flex items-center justify-center rounded-lg {{ request()->routeIs('biaya-harian.*') ? 'bg-yellow-500/20' : '' }}"><i class="fas fa-wallet w-5 text-center"></i></span> Kebutuhan Pribadi
                 </a>
-                <div class="text-[10px] font-semibold text-gray-600 uppercase tracking-[2px] px-4 pt-4 pb-1">STOK BARANG</div>
+                <div class="text-2xs font-semibold text-gray-500 uppercase tracking-[0.12em] px-4 pt-4 pb-1">STOK BARANG</div>
                 <a href="{{ route('spareparts.index') }}" @click="sidebarMobileOpen = false"
-                    class="flex items-center gap-3 pl-4 pr-3 py-2.5 text-sm {{ request()->routeIs('spareparts.*') ? 'bg-gradient-to-r from-yellow-500/15 to-amber-500/5 border-r-2 border-yellow-500 text-yellow-400' : 'text-gray-400 hover:bg-white/5 hover:text-yellow-400' }}">
+                    class="flex items-center gap-3 pl-4 pr-3 py-2.5 text-sm {{ request()->routeIs('spareparts.*') ? 'bg-gradient-to-r from-yellow-500/20 to-amber-500/5 text-yellow-400 rounded-xl shadow-[inset_2px_2px_3px_rgba(255,255,255,0.06),inset_-2px_-2px_6px_rgba(0,0,0,0.55),inset_3px_0_0_rgba(245,158,11,0.75)]' : 'text-gray-400 hover:bg-white/5 hover:text-yellow-400 rounded-xl' }}">
                     <span class="w-8 h-8 flex items-center justify-center rounded-lg {{ request()->routeIs('spareparts.*') ? 'bg-yellow-500/20' : '' }}"><i class="fas fa-boxes w-5 text-center"></i></span> Sparepart
                 </a>
                 <a href="{{ route('phone-trades.index') }}" @click="sidebarMobileOpen = false"
-                    class="flex items-center gap-3 pl-4 pr-3 py-2.5 text-sm {{ request()->routeIs('phone-trades.*') ? 'bg-gradient-to-r from-yellow-500/15 to-amber-500/5 border-r-2 border-yellow-500 text-yellow-400' : 'text-gray-400 hover:bg-white/5 hover:text-yellow-400' }}">
+                    class="flex items-center gap-3 pl-4 pr-3 py-2.5 text-sm {{ request()->routeIs('phone-trades.*') ? 'bg-gradient-to-r from-yellow-500/20 to-amber-500/5 text-yellow-400 rounded-xl shadow-[inset_2px_2px_3px_rgba(255,255,255,0.06),inset_-2px_-2px_6px_rgba(0,0,0,0.55),inset_3px_0_0_rgba(245,158,11,0.75)]' : 'text-gray-400 hover:bg-white/5 hover:text-yellow-400 rounded-xl' }}">
                     <span class="w-8 h-8 flex items-center justify-center rounded-lg {{ request()->routeIs('phone-trades.*') ? 'bg-yellow-500/20' : '' }}"><i class="fas fa-mobile-screen-button w-5 text-center"></i></span> Jual Beli HP
                 </a>
-                <div class="text-[10px] font-semibold text-gray-600 uppercase tracking-[2px] px-4 pt-4 pb-1">LAPORAN</div>
+                <div class="text-2xs font-semibold text-gray-500 uppercase tracking-[0.12em] px-4 pt-4 pb-1">LAPORAN</div>
 
                 <a href="{{ route('reports.index') }}" @click="sidebarMobileOpen = false"
-                    class="flex items-center gap-3 pl-4 pr-3 py-2.5 text-sm {{ request()->routeIs('reports.*') && !request()->routeIs('reports.import*') ? 'bg-gradient-to-r from-yellow-500/15 to-amber-500/5 border-r-2 border-yellow-500 text-yellow-400' : 'text-gray-400 hover:bg-white/5 hover:text-yellow-400' }}">
+                    class="flex items-center gap-3 pl-4 pr-3 py-2.5 text-sm {{ request()->routeIs('reports.*') && !request()->routeIs('reports.import*') ? 'bg-gradient-to-r from-yellow-500/20 to-amber-500/5 text-yellow-400 rounded-xl shadow-[inset_2px_2px_3px_rgba(255,255,255,0.06),inset_-2px_-2px_6px_rgba(0,0,0,0.55),inset_3px_0_0_rgba(245,158,11,0.75)]' : 'text-gray-400 hover:bg-white/5 hover:text-yellow-400 rounded-xl' }}">
                     <span class="w-8 h-8 flex items-center justify-center rounded-lg {{ request()->routeIs('reports.*') && !request()->routeIs('reports.import*') ? 'bg-yellow-500/20' : '' }}"><i class="fas fa-file-alt w-5 text-center"></i></span> Laporan
                 </a>
                 @if(in_array(auth()->user()->role, ['admin', 'superadmin']))
-                <div class="text-[10px] font-semibold text-gray-600 uppercase tracking-[2px] px-4 pt-4 pb-1">MASTER DATA</div>
+                <div class="text-2xs font-semibold text-gray-500 uppercase tracking-[0.12em] px-4 pt-4 pb-1">MASTER DATA</div>
                 <a href="{{ route('admin.index') }}" @click="sidebarMobileOpen = false"
-                    class="flex items-center gap-3 pl-4 pr-3 py-2.5 text-sm {{ request()->routeIs('admin.*') ? 'bg-gradient-to-r from-yellow-500/15 to-amber-500/5 border-r-2 border-yellow-500 text-yellow-400' : 'text-gray-400 hover:bg-white/5 hover:text-yellow-400' }}">
+                    class="flex items-center gap-3 pl-4 pr-3 py-2.5 text-sm {{ request()->routeIs('admin.*') ? 'bg-gradient-to-r from-yellow-500/20 to-amber-500/5 text-yellow-400 rounded-xl shadow-[inset_2px_2px_3px_rgba(255,255,255,0.06),inset_-2px_-2px_6px_rgba(0,0,0,0.55),inset_3px_0_0_rgba(245,158,11,0.75)]' : 'text-gray-400 hover:bg-white/5 hover:text-yellow-400 rounded-xl' }}">
                     <span class="w-8 h-8 flex items-center justify-center rounded-lg {{ request()->routeIs('admin.*') ? 'bg-yellow-500/20' : '' }}"><i class="fas fa-user-shield w-5 text-center"></i></span> Manajemen Users
                 </a>
                 <a href="{{ route('settings') }}" @click="sidebarMobileOpen = false"
-                    class="flex items-center gap-3 pl-4 pr-3 py-2.5 text-sm {{ request()->routeIs('settings') ? 'bg-gradient-to-r from-yellow-500/15 to-amber-500/5 border-r-2 border-yellow-500 text-yellow-400' : 'text-gray-400 hover:bg-white/5 hover:text-yellow-400' }}">
+                    class="flex items-center gap-3 pl-4 pr-3 py-2.5 text-sm {{ request()->routeIs('settings') ? 'bg-gradient-to-r from-yellow-500/20 to-amber-500/5 text-yellow-400 rounded-xl shadow-[inset_2px_2px_3px_rgba(255,255,255,0.06),inset_-2px_-2px_6px_rgba(0,0,0,0.55),inset_3px_0_0_rgba(245,158,11,0.75)]' : 'text-gray-400 hover:bg-white/5 hover:text-yellow-400 rounded-xl' }}">
                     <span class="w-8 h-8 flex items-center justify-center rounded-lg {{ request()->routeIs('settings') ? 'bg-yellow-500/20' : '' }}"><i class="fas fa-cog w-5 text-center"></i></span> Pengaturan
                 </a>
-                <div class="text-[10px] font-semibold text-gray-600 uppercase tracking-[2px] px-4 pt-4 pb-1">PENGELOLAAN DATA</div>
+                <div class="text-2xs font-semibold text-gray-500 uppercase tracking-[0.12em] px-4 pt-4 pb-1">PENGELOLAAN DATA</div>
 
                 <a href="{{ route('reports.import') }}" @click="sidebarMobileOpen = false"
-                    class="flex items-center gap-3 pl-4 pr-3 py-2.5 text-sm {{ request()->routeIs('reports.import*') ? 'bg-gradient-to-r from-yellow-500/15 to-amber-500/5 border-r-2 border-yellow-500 text-yellow-400' : 'text-gray-400 hover:bg-white/5 hover:text-yellow-400' }}">
+                    class="flex items-center gap-3 pl-4 pr-3 py-2.5 text-sm {{ request()->routeIs('reports.import*') ? 'bg-gradient-to-r from-yellow-500/20 to-amber-500/5 text-yellow-400 rounded-xl shadow-[inset_2px_2px_3px_rgba(255,255,255,0.06),inset_-2px_-2px_6px_rgba(0,0,0,0.55),inset_3px_0_0_rgba(245,158,11,0.75)]' : 'text-gray-400 hover:bg-white/5 hover:text-yellow-400 rounded-xl' }}">
                     <span class="w-8 h-8 flex items-center justify-center rounded-lg {{ request()->routeIs('reports.import*') ? 'bg-yellow-500/20' : '' }}"><i class="fas fa-upload w-5 text-center"></i></span> Import Data
                 </a>
 
                 <a href="{{ route('data.index') }}" @click="sidebarMobileOpen = false"
-                    class="flex items-center gap-3 pl-4 pr-3 py-2.5 text-sm {{ request()->routeIs('data.*') ? 'bg-gradient-to-r from-yellow-500/15 to-amber-500/5 border-r-2 border-yellow-500 text-yellow-400' : 'text-gray-400 hover:bg-white/5 hover:text-yellow-400' }}">
+                    class="flex items-center gap-3 pl-4 pr-3 py-2.5 text-sm {{ request()->routeIs('data.*') ? 'bg-gradient-to-r from-yellow-500/20 to-amber-500/5 text-yellow-400 rounded-xl shadow-[inset_2px_2px_3px_rgba(255,255,255,0.06),inset_-2px_-2px_6px_rgba(0,0,0,0.55),inset_3px_0_0_rgba(245,158,11,0.75)]' : 'text-gray-400 hover:bg-white/5 hover:text-yellow-400 rounded-xl' }}">
                     <span class="w-8 h-8 flex items-center justify-center rounded-lg {{ request()->routeIs('data.*') ? 'bg-yellow-500/20' : '' }}"><i class="fas fa-database w-5 text-center"></i></span> Backup & Restore
                 </a>
                 @endif
@@ -318,7 +301,7 @@ x-init="
         <div class="main-content-wrap flex-1 flex flex-col overflow-hidden">
 
             {{-- Header --}}
-            <header class="h-16 bg-white border-b border-gray-200 flex items-center justify-between px-4 lg:px-6 sticky top-0 z-20">
+            <header class="h-16 bg-white shadow-[0_1px_0_rgba(17,24,39,0.04),0_10px_24px_-20px_rgba(17,24,39,0.35)] flex items-center justify-between px-4 lg:px-6 sticky top-0 z-20">
                 <div class="flex items-center gap-3">
                     <button @click="window.innerWidth < 768 ? sidebarMobileOpen = !sidebarMobileOpen : sidebarOpen = !sidebarOpen"
                         class="text-gray-500 hover:text-yellow-600">
@@ -353,7 +336,7 @@ x-init="
                             x-transition:leave="transition-opacity duration-75"
                             x-transition:leave-start="opacity-100"
                             x-transition:leave-end="opacity-0"
-                            class="absolute right-0 mt-2 w-48 bg-white border border-gray-200 rounded-xl shadow-xl py-1 z-50">
+                            class="absolute right-0 mt-2 w-48 bg-white clay-sm py-1 z-50">
                             <div class="px-4 py-2.5 border-b border-gray-100 flex items-center gap-3">
                                 <div class="w-10 h-10 rounded-full overflow-hidden bg-gradient-to-br from-yellow-100 to-amber-100 flex-shrink-0">
                                     @if(auth()->user()->photo_url)
@@ -452,7 +435,7 @@ x-init="
         x-transition:leave-start="opacity-100"
         x-transition:leave-end="opacity-0"
         class="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm">
-        <div @click.stop class="bg-white rounded-2xl shadow-2xl p-6 w-full max-w-md mx-4 border border-gray-200">
+        <div @click.stop class="bg-white clay p-6 w-full max-w-md mx-4">
             <div class="text-center">
                 <div class="flex items-center justify-end mb-2">
                     <button @click="confirmDelete = null" title="Tutup" class="text-gray-400 hover:text-gray-600 -mr-2"><i class="fas fa-times"></i></button>
@@ -466,7 +449,7 @@ x-init="
                 <p class="text-sm text-gray-600 mb-6" x-text="confirmDelete?.message"></p>
                 <div class="flex gap-3 justify-center">
                     <button @click="confirmDelete = null"
-                        class="px-5 py-2 text-sm font-medium text-gray-700 bg-gray-100 hover:bg-gray-200 rounded-xl">
+                        class="px-5 py-2 text-sm clay-btn-ghost">
                         Batal
                     </button>
                     <form :action="confirmDelete?.url" method="POST">
@@ -492,7 +475,7 @@ x-init="
         x-transition:leave-start="opacity-100"
         x-transition:leave-end="opacity-0"
         class="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm">
-        <div @click.stop class="bg-white rounded-2xl shadow-2xl p-6 w-full max-w-md mx-4 border border-gray-200">
+        <div @click.stop class="bg-white clay p-6 w-full max-w-md mx-4">
             <div class="text-center">
                 <div class="flex items-center justify-end mb-2">
                     <button @click="confirmLogout = false" title="Tutup" class="text-gray-400 hover:text-gray-600 -mr-2"><i class="fas fa-times"></i></button>
@@ -504,13 +487,13 @@ x-init="
                 <p class="text-sm text-gray-600 mb-6">Yakin ingin keluar dari aplikasi?</p>
                 <div class="flex gap-3 justify-center">
                     <button @click="confirmLogout = false"
-                        class="px-5 py-2 text-sm font-medium text-gray-700 bg-gray-100 hover:bg-gray-200 rounded-xl">
+                        class="px-5 py-2 text-sm clay-btn-ghost">
                         Batal
                     </button>
                     <form method="POST" action="{{ route('logout') }}">
                         @csrf
                         <button type="submit"
-                            class="px-5 py-2 text-sm font-medium text-white bg-gradient-to-r from-yellow-500 to-amber-500 hover:from-yellow-400 hover:to-amber-400 rounded-xl shadow-lg shadow-yellow-500/25">
+                            class="px-5 py-2 text-sm clay-btn">
                             Ya, Logout
                         </button>
                     </form>
