@@ -20,6 +20,10 @@
 .card-bar { position: relative; overflow: hidden; }
 .card-bar::after { content: ''; position: absolute; inset: 0; width: 35%; background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.5) 50%, transparent 100%); animation: barShimmer 2.4s ease-in-out infinite; }
 @keyframes barShimmer { 0% { transform: translateX(-100%); } 100% { transform: translateX(350%); } }
+/* Mobile: tinggi tetap. Mulai 640px perilaku sama seperti semula (flex-1 + min-height) agar kartu desktop tidak berubah. */
+.chart-box { position: relative; width: 100%; flex: 1 1 auto; min-height: 260px; }
+@media (min-width: 640px) { .chart-box { min-height: 300px; } }
+@media (max-width: 639px) { .chart-box { flex: 0 0 auto; height: 240px; min-height: 0; } }
 .kpi-spark { overflow: visible; display: block; }
 .kpi-spark .spark-wave { animation: sparkSway 6s ease-in-out 1.5s infinite; will-change: transform; }
 .kpi-spark .spark-line {
@@ -229,7 +233,7 @@ $hasCustomRange = request()->has('from') && request()->has('to');
                         Grafik <span id="chartPeriodLabel">{{ $periodLabels[$period] ?? 'Rentang Kustom' }}</span>
                     </h3>
                     <p class="text-[10px] text-gray-400 italic mb-2 sm:mb-3">Perbandingan Omzet, Pengeluaran &amp; Profit per periode</p>
-                    <div class="relative flex-1 min-h-[260px] sm:min-h-[300px]">
+                    <div class="chart-box">
                         <canvas id="revenueChart" class="absolute inset-0 w-full h-full"></canvas>
                     </div>
                     <div class="flex flex-nowrap items-center justify-center gap-x-2.5 sm:gap-x-4 pt-3 pb-1 text-[11px] sm:text-xs text-gray-500 border-t border-gray-100 mt-3">
@@ -1089,6 +1093,35 @@ function chartThemeTokens() {
     };
 }
 
+function formatRupiahCompact(v) {
+    v = Number(v) || 0;
+    var abs = Math.abs(v);
+    if (abs >= 1000000000) return 'Rp ' + (v / 1000000000).toLocaleString('id-ID', { maximumFractionDigits: 1 }) + 'M';
+    if (abs >= 1000000) return 'Rp ' + (v / 1000000).toLocaleString('id-ID', { maximumFractionDigits: 1 }) + 'jt';
+    if (abs >= 1000) return 'Rp ' + (v / 1000).toLocaleString('id-ID', { maximumFractionDigits: 0 }) + 'rb';
+    return 'Rp ' + v.toLocaleString('id-ID');
+}
+
+function applyChartLayout() {
+    if (!chartInstance) return;
+    var narrow = window.innerWidth < 640;
+    var o = chartInstance.options || {};
+    if (o.layout) {
+        o.layout.padding = narrow ? { top: 4, right: 4, bottom: 0, left: 0 } : { top: 5, right: 10, bottom: 0, left: 5 };
+    }
+    if (o.scales && o.scales.y && o.scales.y.ticks) {
+        o.scales.y.ticks.maxTicksLimit = narrow ? 4 : 6;
+        o.scales.y.ticks.callback = function(v) {
+            return narrow ? formatRupiahCompact(v) : 'Rp ' + Number(v).toLocaleString('id-ID');
+        };
+    }
+    if (o.scales && o.scales.x && o.scales.x.ticks) {
+        o.scales.x.ticks.maxTicksLimit = narrow ? 4 : 8;
+        o.scales.x.ticks.autoSkip = true;
+    }
+    chartInstance.update('none');
+}
+
 function applyChartTheme() {
     var t = chartThemeTokens();
 
@@ -1182,11 +1215,24 @@ document.addEventListener('DOMContentLoaded', function() {
                     tooltip: { mode: 'index', intersect: false, backgroundColor: 'rgba(0,0,0,0.8)', titleFont: { size: 11 }, bodyFont: { size: 10 }, padding: 8, cornerRadius: 6, titleColor: '#fff', bodyColor: '#fff' },
                 },
                 scales: {
-                    y: { beginAtZero: true, min: 0, ticks: { callback: function(v) { return 'Rp ' + v.toLocaleString('id-ID'); }, font: { size: 9 } }, grid: { color: 'rgba(15,23,42,0.06)', drawTicks: false }, border: { display: false } },
+                    y: { beginAtZero: true, min: 0, ticks: { callback: function(v) { return 'Rp ' + Number(v).toLocaleString('id-ID'); }, font: { size: 9 } }, grid: { color: 'rgba(15,23,42,0.06)', drawTicks: false }, border: { display: false } },
                     x: { grid: { display: false }, border: { display: false }, ticks: { maxRotation: 0, font: { size: 9 }, autoSkip: true, maxTicksLimit: 8 } }
                 }
             }
         });
+        applyChartLayout();
+        // Pastikan ukuran canvas mengikuti tinggi wadah (mis. saat kartu ikut meregang di desktop)
+        var chartBox = ctx1.parentElement;
+        if (chartBox && typeof ResizeObserver !== 'undefined') {
+            var lastBoxH = chartBox.clientHeight;
+            new ResizeObserver(function() {
+                var h = chartBox.clientHeight;
+                if (h && h !== lastBoxH) {
+                    lastBoxH = h;
+                    if (chartInstance) chartInstance.resize();
+                }
+            }).observe(chartBox);
+        }
     }
 
     var ctx2 = document.getElementById('statusChart');
@@ -1323,6 +1369,13 @@ document.addEventListener('DOMContentLoaded', function() {
     // Jam berjalan real-time (detik, menit, jam) — sinkron ke waktu server
     if (liveClockTimer) clearTimeout(liveClockTimer);
     scheduleLiveClock();
+
+    // Sesuaikan skala grafik batang saat ukuran layar berubah (mobile vs desktop)
+    var chartResizeTimer = null;
+    window.addEventListener('resize', function() {
+        clearTimeout(chartResizeTimer);
+        chartResizeTimer = setTimeout(applyChartLayout, 150);
+    });
 });
 </script>
 @endpush
