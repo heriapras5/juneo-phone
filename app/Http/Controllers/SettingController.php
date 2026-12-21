@@ -22,10 +22,10 @@ class SettingController extends Controller
             'alamat' => Setting::getValue('alamat', ''),
             'telepon' => Setting::getValue('telepon', ''),
             'logo' => Setting::getValue('logo', ''),
-            'biaya_bank_jago' => Setting::getValue('biaya_bank_jago', '110000'),
-            'biaya_fee_edi' => Setting::getValue('biaya_fee_edi', '60000'),
-            'biaya_fee_nur' => Setting::getValue('biaya_fee_nur', '30000'),
-            'biaya_lainnya' => Setting::getValue('biaya_lainnya', '0'),
+            'biaya_bank_jago' => Setting::getValue('biaya_bank_jago', ''),
+            'biaya_fee_edi' => Setting::getValue('biaya_fee_edi', ''),
+            'biaya_fee_nur' => Setting::getValue('biaya_fee_nur', ''),
+            'biaya_lainnya' => Setting::getValue('biaya_lainnya', ''),
             'nota_telepon' => Setting::getValue('nota_telepon', ''),
             'nota_rekening' => Setting::getValue('nota_rekening', ''),
         ];
@@ -87,15 +87,12 @@ class SettingController extends Controller
             );
         }
 
-        // Kolom biaya kosong = "pakai nominal bawaan": jangan menimpa nilai lama.
-        // Nilai 0 eksplisit tetap disimpan.
+        // Kolom biaya disimpan persis seperti inputan: kosong tetap kosong.
         foreach (['biaya_bank_jago', 'biaya_fee_edi', 'biaya_fee_nur', 'biaya_lainnya'] as $key) {
-            if (filled($validated[$key] ?? null)) {
-                Setting::updateOrCreate(
-                    ['key' => $key],
-                    ['value' => $validated[$key]]
-                );
-            }
+            Setting::updateOrCreate(
+                ['key' => $key],
+                ['value' => filled($validated[$key] ?? null) ? (string) $validated[$key] : '']
+            );
         }
 
         if ($request->hasFile('logo')) {

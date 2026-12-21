@@ -47,7 +47,7 @@
         <g class="spark-comet">
             <circle r="5" fill="{{ $flow }}" opacity="0.5" filter="url(#{{ $blurId }})"/>
             <circle r="2.3" fill="{{ $flow }}"/>
-            <animateMotion dur="2.8s" repeatCount="indefinite" begin="1.15s">
+            <animateMotion dur="3.2s" repeatCount="indefinite" begin="1.25s" calcMode="linear" keyPoints="0;0.7353" keyTimes="0;1">
                 <mpath href="#{{ $flowPathId }}"/>
             </animateMotion>
         </g>

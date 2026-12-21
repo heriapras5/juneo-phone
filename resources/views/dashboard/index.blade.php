@@ -21,31 +21,32 @@
 .card-bar::after { content: ''; position: absolute; inset: 0; width: 35%; background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.5) 50%, transparent 100%); animation: barShimmer 2.4s ease-in-out infinite; }
 @keyframes barShimmer { 0% { transform: translateX(-100%); } 100% { transform: translateX(350%); } }
 .kpi-spark { overflow: visible; display: block; }
-.kpi-spark .spark-wave { animation: sparkSway 5s ease-in-out 1.5s infinite; transform-origin: 50% 60%; }
+.kpi-spark .spark-wave { animation: sparkSway 6s ease-in-out 1.5s infinite; will-change: transform; }
 .kpi-spark .spark-line {
     stroke-dasharray: 100;
     stroke-dashoffset: 100;
     animation: sparkDraw 1.15s cubic-bezier(0.25, 0.8, 0.25, 1) 0.1s forwards;
 }
-/* Highlight berjalan: satu dash dengan periode penuh 100 (= pathLength),
-   jadi selalu ada tepat satu kilau yang menyapu seluruh garis tanpa putus.
-   Glow dan inti kilau bergerak bersamaan agar terlihat di terang & gelap. */
+/* Highlight berjalan: satu dash masuk dari kiri, keluar ke kanan, lalu jeda.
+   Jarak kosong (120) lebih panjang dari path (100) agar dash tidak terbelah
+   di kedua ujung. Perpindahan offset 136 membentuk satu siklus penuh, jadi
+   ulangannya menyambung tanpa lompatan. */
 .spark-flow,
 .spark-flow-glow {
-    stroke-dasharray: 16 84;
+    stroke-dasharray: 16 120;
     stroke-dashoffset: 16;
     opacity: 0;
-    animation: sparkFlowIn 0.4s ease-out 1.15s forwards, sparkFlow 2.8s linear 1.15s infinite;
+    animation: sparkFlowIn 0.6s ease-out 1.25s forwards, sparkFlow 3.2s linear 1.25s infinite;
 }
 @keyframes sparkDraw { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
 @keyframes sparkFlowIn { from { opacity: 0; } to { opacity: 1; } }
-@keyframes sparkFlow { from { stroke-dashoffset: 16; } to { stroke-dashoffset: -100; } }
+@keyframes sparkFlow { from { stroke-dashoffset: 16; } to { stroke-dashoffset: -120; } }
 @keyframes sparkGlowIn { from { opacity: 0; } to { opacity: 0.42; } }
 @keyframes sparkFillIn { from { opacity: 0; } to { opacity: 1; } }
 @keyframes sparkDotPop { from { opacity: 0; transform: scale(0); } to { opacity: 1; transform: scale(1); } }
 @keyframes sparkPing { 0% { transform: scale(1); opacity: 0.75; } 75%, 100% { transform: scale(3.2); opacity: 0; } }
-@keyframes sparkCometIn { from { opacity: 0; } to { opacity: 1; } }
-@keyframes sparkSway { 0%, 100% { transform: translateY(0.7px); } 50% { transform: translateY(-1.1px); } }
+@keyframes sparkCometFade { 0% { opacity: 0; } 6% { opacity: 1; } 70% { opacity: 1; } 76%, 100% { opacity: 0; } }
+@keyframes sparkSway { 0%, 100% { transform: translateY(0.6px); } 50% { transform: translateY(-0.9px); } }
 .spark-glow { opacity: 0; animation: sparkGlowIn 1.2s ease-out 0.3s forwards; }
 .spark-fill { opacity: 0; animation: sparkFillIn 0.9s ease-out 0.9s forwards; }
 .spark-dot {
@@ -56,7 +57,7 @@
     opacity: 0; transform-box: fill-box; transform-origin: center;
     animation: sparkPing 2.4s ease-out 1.5s infinite;
 }
-.spark-comet { opacity: 0; animation: sparkCometIn 0.35s ease-out 1.2s forwards; }
+.spark-comet { opacity: 0; animation: sparkCometFade 3.2s linear 1.25s infinite; }
 @media (prefers-reduced-motion: reduce) {
     .kpi-spark .spark-wave { animation: none; }
     .kpi-spark .spark-line { animation: none; stroke-dasharray: none; stroke-dashoffset: 0; }
@@ -114,45 +115,47 @@ $hasCustomRange = request()->has('from') && request()->has('to');
     </div>
 
     {{-- ============ Period Info Bar ============ --}}
-    <div class="anm-wrap bg-white border border-gray-200 rounded-xl shadow-sm px-3 sm:px-5 py-2.5 sm:py-3 flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-2 sm:gap-3 border-l-4 border-yellow-500/30">
-        <div class="flex items-center gap-2 sm:gap-3 flex-shrink-0">
-            <span class="flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-yellow-50 text-yellow-500 flex-shrink-0">
-                <i class="fas fa-calendar-alt text-sm sm:text-base"></i>
-            </span>
-            <div class="flex items-center gap-1.5 sm:gap-2 whitespace-nowrap leading-none">
-                <span class="text-xs sm:text-sm font-semibold text-gray-800 tabular-nums whitespace-nowrap leading-none" id="infoFromDate">{{ $fromDate->format('d M Y') }}</span>
-                <span class="text-gray-400 font-semibold {{ $fromDate->isSameDay($toDate) ? 'hidden' : '' }}" id="infoDateSep">-</span>
-                <span class="text-xs sm:text-sm font-semibold text-gray-800 tabular-nums {{ $fromDate->isSameDay($toDate) ? 'hidden' : '' }}" id="infoToDate">{{ $toDate->format('d M Y') }}</span>
-                <span class="inline-block w-1.5 h-1.5 rounded-full bg-gray-500 flex-shrink-0 mx-0.5" aria-hidden="true"></span>
-                <span class="inline-flex items-center px-2 py-1 rounded-md bg-yellow-50 text-yellow-700 text-[10px] sm:text-[11px] font-semibold uppercase tracking-wide" id="infoPeriodLabel">{{ $hasCustomRange ? 'Rentang Kustom' : ($periodLabels[$period] ?? 'Rentang Kustom') }}</span>
+    <div class="anm-wrap bg-white border border-gray-200 rounded-xl shadow-sm px-3 sm:px-5 py-2.5 sm:py-3 flex flex-col gap-2 sm:gap-3 sm:flex-row sm:flex-wrap sm:items-center border-l-4 border-yellow-500/30">
+        {{-- Baris 1 mobile: tanggal, periode, dan status dalam satu baris --}}
+        <div class="flex items-center justify-between gap-2 sm:justify-start sm:gap-3 flex-shrink-0 min-w-0">
+            <div class="flex items-center gap-1.5 sm:gap-3 min-w-0">
+                <span class="hidden sm:flex items-center justify-center w-9 h-9 rounded-lg bg-yellow-50 text-yellow-500 flex-shrink-0">
+                    <i class="fas fa-calendar-alt text-base"></i>
+                </span>
+                <div class="flex items-center gap-1.5 sm:gap-2 whitespace-nowrap leading-none min-w-0">
+                    <span class="text-[11px] sm:text-sm font-semibold text-gray-800 tabular-nums whitespace-nowrap leading-none" id="infoFromDate">{{ $fromDate->format('d M Y') }}</span>
+                    <span class="text-gray-400 font-semibold {{ $fromDate->isSameDay($toDate) ? 'hidden' : '' }}" id="infoDateSep">-</span>
+                    <span class="text-[11px] sm:text-sm font-semibold text-gray-800 tabular-nums {{ $fromDate->isSameDay($toDate) ? 'hidden' : '' }}" id="infoToDate">{{ $toDate->format('d M Y') }}</span>
+                    <span class="hidden sm:inline-block w-1.5 h-1.5 rounded-full bg-gray-500 flex-shrink-0 mx-0.5" aria-hidden="true"></span>
+                    <span class="inline-flex items-center px-1.5 sm:px-2 py-1 rounded-md bg-yellow-50 text-yellow-700 text-[10px] sm:text-[11px] font-semibold uppercase tracking-wide" id="infoPeriodLabel">{{ $hasCustomRange ? 'Rentang Kustom' : ($periodLabels[$period] ?? 'Rentang Kustom') }}</span>
+                </div>
             </div>
-        </div>
-        <div class="flex flex-wrap items-center gap-2 flex-shrink-0">
             <span id="infoBadge"
-                class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap {{ $isPeriodComplete ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-amber-50 text-amber-700 border border-amber-200' }}">
-                <i class="fas {{ $isPeriodComplete ? 'fa-check-circle' : 'fa-hourglass-half' }}"></i>
+                class="inline-flex items-center gap-1 sm:gap-1.5 px-2 sm:px-3 py-1 sm:py-1.5 rounded-lg text-[10px] sm:text-xs font-medium whitespace-nowrap flex-shrink-0 {{ $isPeriodComplete ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-amber-50 text-amber-700 border border-amber-200' }}">
+                <i class="fas {{ $isPeriodComplete ? 'fa-check-circle' : 'fa-hourglass-half' }} text-[10px] sm:text-xs"></i>
                 {{ $isPeriodComplete ? 'Selesai' : 'Belum Selesai' }}
             </span>
         </div>
-        <div class="flex flex-wrap items-center gap-x-2 gap-y-1.5 sm:gap-x-3 sm:ml-auto">
+        {{-- Baris 2 mobile: jam berjalan dan batas akhir dalam satu baris --}}
+        <div class="flex flex-nowrap items-center gap-x-2 sm:gap-x-3 sm:ml-auto min-w-0">
             {{-- Jam berjalan --}}
-            <div class="inline-flex items-center gap-1.5 sm:gap-2 whitespace-nowrap leading-none">
-                <i class="fas fa-clock text-yellow-500 text-[11px] sm:text-xs w-3.5 text-center flex-shrink-0"></i>
+            <div class="inline-flex items-center gap-1 sm:gap-2 whitespace-nowrap leading-none flex-shrink-0">
+                <i class="fas fa-clock text-yellow-500 text-[10px] sm:text-xs w-3 sm:w-3.5 text-center flex-shrink-0"></i>
                 <time id="liveClock" datetime="{{ now()->toIso8601String() }}" aria-live="off"
-                    class="text-xs sm:text-sm font-semibold text-gray-800 tabular-nums tracking-tight leading-none">{{ now()->format('H:i:s') }}</time>
-                <span class="inline-flex items-center h-[18px] px-1.5 rounded-md bg-emerald-50 border border-emerald-200 text-[10px] font-semibold uppercase tracking-wider text-emerald-700 leading-none" id="liveClockTz">{{ $timezoneLabel }}</span>
+                    class="text-[11px] sm:text-sm font-semibold text-gray-800 tabular-nums tracking-tight leading-none">{{ now()->format('H:i:s') }}</time>
+                <span class="inline-flex items-center h-[16px] sm:h-[18px] px-1 sm:px-1.5 rounded-md bg-emerald-50 border border-emerald-200 text-[9px] sm:text-[10px] font-semibold uppercase tracking-wide sm:tracking-wider text-emerald-700 leading-none" id="liveClockTz">{{ $timezoneLabel }}</span>
             </div>
 
-            <span class="hidden sm:block h-3.5 w-px bg-gray-200 flex-shrink-0" aria-hidden="true"></span>
+            <span class="h-3.5 w-px bg-gray-200 flex-shrink-0" aria-hidden="true"></span>
 
             {{-- Batas akhir periode --}}
-            <div id="infoEndDate" class="inline-flex items-center gap-1.5 sm:gap-2 whitespace-nowrap leading-none" @if($isPeriodComplete)style="display:none"@endif>
-                <i class="fas fa-flag-checkered text-gray-400 text-[11px] sm:text-xs w-3.5 text-center flex-shrink-0"></i>
-                <span class="text-[11px] sm:text-xs font-medium text-gray-500 leading-none">Berakhir</span>
-                <span class="text-xs sm:text-sm font-semibold text-gray-800 tabular-nums leading-none" id="infoEndDateText">{{ $toDate->format('d M Y') }}</span>
-                <span class="inline-block w-1.5 h-1.5 rounded-full bg-gray-500 flex-shrink-0 mx-0.5" aria-hidden="true"></span>
-                <span class="text-xs sm:text-sm font-semibold text-gray-800 tabular-nums leading-none" id="infoEndTime">{{ $endTime }}</span>
-                <span class="inline-flex items-center h-[18px] px-1.5 rounded-md bg-amber-50 border border-amber-200 text-[10px] font-semibold uppercase tracking-wider text-amber-700 leading-none" id="infoEndTimezone">{{ $timezoneLabel }}</span>
+            <div id="infoEndDate" class="inline-flex items-center gap-1 sm:gap-2 whitespace-nowrap leading-none min-w-0" @if($isPeriodComplete)style="display:none"@endif>
+                <i class="fas fa-flag-checkered text-gray-400 text-[10px] sm:text-xs w-3 sm:w-3.5 text-center flex-shrink-0 hidden sm:inline-block"></i>
+                <span class="text-[10px] sm:text-xs font-medium text-gray-500 leading-none flex-shrink-0">Berakhir</span>
+                <span class="text-[11px] sm:text-sm font-semibold text-gray-800 tabular-nums leading-none" id="infoEndDateText">{{ $toDate->format('d M Y') }}</span>
+                <span class="hidden sm:inline-block w-1.5 h-1.5 rounded-full bg-gray-500 flex-shrink-0 mx-0.5" aria-hidden="true"></span>
+                <span class="text-[11px] sm:text-sm font-semibold text-gray-800 tabular-nums leading-none" id="infoEndTime">{{ $endTime }}</span>
+                <span class="inline-flex items-center h-[16px] sm:h-[18px] px-1 sm:px-1.5 rounded-md bg-amber-50 border border-amber-200 text-[9px] sm:text-[10px] font-semibold uppercase tracking-wide sm:tracking-wider text-amber-700 leading-none" id="infoEndTimezone">{{ $timezoneLabel }}</span>
             </div>
         </div>
     </div>
@@ -220,16 +223,16 @@ $hasCustomRange = request()->has('from') && request()->has('to');
         </div>
         <div class="flex flex-col gap-6 lg:grid lg:grid-cols-3 lg:gap-6">
             <div class="chart-card lg:col-span-2 bg-white border border-gray-200 rounded-xl shadow-sm overflow-hidden flex flex-col">
-                <div class="p-5 pb-1 flex-1 flex flex-col">
+                <div class="p-3 sm:p-5 pb-1 sm:pb-1 flex-1 flex flex-col">
                     <h3 class="text-sm font-semibold text-gray-700 mb-1 flex items-center gap-2">
                         <i class="fas fa-chart-bar text-yellow-500"></i>
                         Grafik <span id="chartPeriodLabel">{{ $periodLabels[$period] ?? 'Rentang Kustom' }}</span>
                     </h3>
-                    <p class="text-[10px] text-gray-400 italic mb-3">Perbandingan Omzet, Pengeluaran &amp; Profit per periode</p>
-                    <div class="relative flex-1 min-h-[180px] sm:min-h-[260px]">
+                    <p class="text-[10px] text-gray-400 italic mb-2 sm:mb-3">Perbandingan Omzet, Pengeluaran &amp; Profit per periode</p>
+                    <div class="relative flex-1 min-h-[260px] sm:min-h-[300px]">
                         <canvas id="revenueChart" class="absolute inset-0 w-full h-full"></canvas>
                     </div>
-                    <div class="flex flex-nowrap items-center justify-center gap-x-3 sm:gap-x-4 pt-3 pb-1 text-xs text-gray-500 border-t border-gray-100 mt-3">
+                    <div class="flex flex-nowrap items-center justify-center gap-x-2.5 sm:gap-x-4 pt-3 pb-1 text-[11px] sm:text-xs text-gray-500 border-t border-gray-100 mt-3">
                         <span class="flex items-center gap-1.5 whitespace-nowrap"><span class="inline-block w-3 h-3 rounded-sm" style="background:rgba(16,185,129,0.7)"></span> Omzet</span>
                         <span class="flex items-center gap-1.5 whitespace-nowrap"><span class="inline-block w-3 h-3 rounded-sm" style="background:rgba(239,68,68,0.5)"></span> Pengeluaran</span>
                         <span class="flex items-center gap-1.5 whitespace-nowrap"><span class="inline-block w-3 h-3 rounded-sm" style="background:rgba(99,102,241,0.6)"></span> Profit</span>
@@ -743,7 +746,7 @@ function sparkSVGMarkup(id, color, spark) {
         +     '<g class="spark-comet">'
         +       '<circle r="5" fill="' + flow + '" opacity="0.5" filter="url(#' + blurId + ')"/>'
         +       '<circle r="2.3" fill="' + flow + '"/>'
-        +       '<animateMotion dur="2.8s" repeatCount="indefinite" begin="1.15s"><mpath href="#' + flowPathId + '"/></animateMotion>'
+        +       '<animateMotion dur="3.2s" repeatCount="indefinite" begin="1.25s" calcMode="linear" keyPoints="0;0.7353" keyTimes="0;1"><mpath href="#' + flowPathId + '"/></animateMotion>'
         +     '</g>'
         +   '</g>'
         + '</svg>'
@@ -940,8 +943,8 @@ function updateCards(d) {
     // Badge
     var badge = document.getElementById('infoBadge');
     var isComp = d.isComplete;
-    badge.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium ' + (isComp ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-amber-50 text-amber-700 border border-amber-200');
-    badge.innerHTML = '<i class="fas ' + (isComp ? 'fa-check-circle' : 'fa-hourglass-half') + '"></i> ' + (isComp ? 'Selesai' : 'Belum Selesai');
+    badge.className = 'inline-flex items-center gap-1 sm:gap-1.5 px-2 sm:px-3 py-1 sm:py-1.5 rounded-lg text-[10px] sm:text-xs font-medium whitespace-nowrap flex-shrink-0 ' + (isComp ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-amber-50 text-amber-700 border border-amber-200');
+    badge.innerHTML = '<i class="fas text-[10px] sm:text-xs ' + (isComp ? 'fa-check-circle' : 'fa-hourglass-half') + '"></i> ' + (isComp ? 'Selesai' : 'Belum Selesai');
 
     // Sinkronkan jam ke waktu server setiap kali data baru masuk
     if (d.serverNow) serverTimeOffset = d.serverNow - Date.now();

@@ -34,7 +34,7 @@
         <form method="POST" action="{{ route('biaya-harian.update') }}" x-data="{
             loading: false,
             _adding: false,
-            tambahanFees: {{ Js::from($tambahan->map(fn($t) => ['kategori' => 'fee_tambahan', 'nama' => $t->nama, 'jumlah' => number_format($t->jumlah, 0, ',', '.'), 'keterangan' => $t->keterangan ?? ''])->values()->toArray()) }},
+            tambahanFees: {{ Js::from($tambahan->map(fn($t) => ['kategori' => 'fee_tambahan', 'nama' => $t->nama, 'jumlah' => (float) $t->jumlah > 0 ? number_format($t->jumlah, 0, ',', '.') : '', 'keterangan' => $t->keterangan ?? ''])->values()->toArray()) }},
             confirmRemoveIndex: null,
             addTambahan() { if (this._adding) return; this._adding = true; this.tambahanFees.push({ kategori: 'fee_tambahan', nama: '', jumlah: '', keterangan: '' }); this.$nextTick(() => { this._adding = false; }); },
             confirmRemoveItem(i) { this.confirmRemoveIndex = i; },
