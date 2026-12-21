@@ -34,10 +34,12 @@ class BiayaHarian extends Model
 
     public static function defaultValues(): array
     {
+        // Nilai default murni dari Pengaturan; tidak ada angka hardcoded.
+        // Kolom kosong di Pengaturan berarti 0 / kosong.
         return [
-            'bank_jago' => (int) Setting::getValue('biaya_bank_jago', 110000),
-            'fee_edi' => (int) Setting::getValue('biaya_fee_edi', 60000),
-            'fee_nur' => (int) Setting::getValue('biaya_fee_nur', 30000),
+            'bank_jago' => (int) Setting::getValue('biaya_bank_jago', 0),
+            'fee_edi' => (int) Setting::getValue('biaya_fee_edi', 0),
+            'fee_nur' => (int) Setting::getValue('biaya_fee_nur', 0),
             'fee_tambahan' => 0,
             'lainnya' => (int) Setting::getValue('biaya_lainnya', 0),
         ];

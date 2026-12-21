@@ -51,7 +51,7 @@ Route::middleware(['auth'])->group(function () {
 
         Route::resource('customers', CustomerController::class);
         Route::post('/customers/quick', [CustomerController::class, 'quickStore'])->name('customers.quick-store');
-        Route::get('/services/queue', [ServiceController::class, 'queue'])->name('services.queue');
+        Route::redirect('/services/queue', '/services', 301);
         Route::resource('services', ServiceController::class);
         Route::get('/services/{service}/print-pdf', [ServiceController::class, 'printPdf'])->name('services.print-pdf');
         Route::put('/services/{service}/status', [ServiceController::class, 'updateStatus'])->name('services.update-status');
@@ -103,6 +103,7 @@ Route::middleware(['auth'])->group(function () {
     Route::middleware(['role:admin,superadmin'])->group(function () {
         Route::get('/settings', [SettingController::class, 'index'])->name('settings');
         Route::put('/settings', [SettingController::class, 'update'])->name('settings.update');
+        Route::put('/settings/appearance', [SettingController::class, 'updateAppearance'])->name('settings.appearance');
         Route::post('/settings/damage-categories', [SettingController::class, 'storeDamageCategory'])->name('settings.damage-categories.store');
         Route::post('/settings/damage-categories/quick', [SettingController::class, 'quickStoreDamageCategory'])->name('settings.damage-categories.quick');
         Route::put('/settings/damage-categories/{damageCategory}', [SettingController::class, 'updateDamageCategory'])->name('settings.damage-categories.update');

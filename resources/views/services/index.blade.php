@@ -464,71 +464,38 @@ window._pageData = {
                                     <div class="space-y-1.5 mb-2">
                                         <template x-for="(k, ki) in (item.kerusakanList || [])" :key="ki">
                                             <div>
-                                                <div class="hidden md:flex items-center gap-3 px-3 py-1.5 bg-indigo-50 border border-indigo-100 rounded-lg text-xs">
-                                                    <span class="flex-1 text-indigo-700 font-medium min-w-[80px]" x-text="kerusakanNama(k)"></span>
-                                                    <input type="text" inputmode="numeric" placeholder="Pengeluaran"
-                                                        :value="displayNumber(k.pengeluaran)"
-                                                        @input="formatCurrencyKerusakan(index, ki, 'pengeluaran', $event)"
-                                                        class="w-32 px-2 py-1 bg-white border border-gray-200 rounded text-xs text-right outline-none focus:ring-1 focus:ring-yellow-500/30 text-gray-900">
-                                                    <input type="text" inputmode="numeric" placeholder="Jasa"
-                                                        :value="displayNumber(k.jasa)"
-                                                        @input="formatCurrencyKerusakan(index, ki, 'jasa', $event)"
-                                                        class="w-32 px-2 py-1 bg-white border border-gray-200 rounded text-xs text-right outline-none focus:ring-1 focus:ring-yellow-500/30 text-gray-900">
+                                                <div class="flex items-center gap-2 px-3 py-2 bg-indigo-50 border border-indigo-100 rounded-lg flex-wrap md:flex-nowrap">
+                                                    <span class="max-w-[150px] shrink-0 text-indigo-700 font-medium text-xs truncate" x-text="kerusakanNama(k)"></span>
+                                                    <div class="flex items-center gap-1.5 w-full md:w-auto md:flex-1 min-w-[120px]">
+                                                        <label class="text-[10px] text-gray-500 md:hidden whitespace-nowrap">Pengeluaran</label>
+                                                        <input type="text" inputmode="numeric" placeholder="Pengeluaran"
+                                                            :value="displayNumber(k.pengeluaran)"
+                                                            @input="formatCurrencyKerusakan(index, ki, 'pengeluaran', $event)"
+                                                            class="flex-1 min-w-0 px-2.5 py-1.5 bg-white border border-gray-300 rounded text-sm text-right tabular-nums outline-none focus:ring-2 focus:ring-yellow-500/30 focus:border-yellow-500 text-gray-900">
+                                                    </div>
+                                                    <div class="flex items-center gap-1.5 w-full md:w-auto md:flex-1 min-w-[120px]">
+                                                        <label class="text-[10px] text-gray-500 md:hidden whitespace-nowrap">Jasa</label>
+                                                        <input type="text" inputmode="numeric" placeholder="Jasa"
+                                                            :value="displayNumber(k.jasa)"
+                                                            @input="formatCurrencyKerusakan(index, ki, 'jasa', $event)"
+                                                            class="flex-1 min-w-0 px-2.5 py-1.5 bg-white border border-gray-300 rounded text-sm text-right tabular-nums outline-none focus:ring-2 focus:ring-yellow-500/30 focus:border-yellow-500 text-gray-900">
+                                                    </div>
                                                     <select x-model="k.teknisi"
-                                                        class="w-36 px-1 py-1 bg-white border border-indigo-200 rounded text-xs outline-none focus:ring-1 focus:ring-yellow-500/30 text-gray-700">
+                                                        class="w-full md:w-32 shrink-0 px-2 py-1.5 bg-white border border-indigo-200 rounded text-sm outline-none focus:ring-2 focus:ring-yellow-500/30 focus:border-yellow-500 text-gray-700">
                                                         <option value="">Teknisi</option>
                                                         <template x-for="h in helpers" :key="h.id">
                                                             <option :value="h.nama.toLowerCase()" x-text="h.nama"></option>
                                                         </template>
                                                     </select>
-                                                    <button type="button" @click="openAddTeknisi(index)"
-                                                        class="flex-shrink-0 text-indigo-300 hover:text-indigo-600" title="Tambah teknisi">
-                                                        <i class="fas fa-plus text-[10px]"></i>
-                                                    </button>
-                                                    <button type="button" @click="removeKerusakan(index, ki)"
-                                                        class="flex-shrink-0 text-indigo-300 hover:text-red-500">
-                                                        <i class="fas fa-times text-[10px]"></i>
-                                                    </button>
-                                                </div>
-                                                <div class="flex md:hidden flex-col gap-2 p-3 bg-indigo-50 border border-indigo-100 rounded-lg">
-                                                    <div class="flex items-center justify-between">
-                                                        <span class="text-xs font-semibold text-indigo-700" x-text="kerusakanNama(k)"></span>
-                                                        <div class="flex items-center gap-1">
-                                                            <button type="button" @click="openAddTeknisi(index)" title="Tambah teknisi"
-                                                                class="text-indigo-300 hover:text-indigo-600 p-1">
-                                                                <i class="fas fa-plus text-[10px]"></i>
-                                                            </button>
-                                                            <button type="button" @click="removeKerusakan(index, ki)"
-                                                                class="text-indigo-300 hover:text-red-500 p-1">
-                                                                <i class="fas fa-times text-[10px]"></i>
-                                                            </button>
-                                                        </div>
-                                                    </div>
-                                                    <div>
-                                                        <label class="block text-[10px] font-medium text-gray-400 mb-0.5">Pengeluaran</label>
-                                                        <input type="text" inputmode="numeric" placeholder="Rp 0"
-                                                            :value="displayNumber(k.pengeluaran)"
-                                                            @input="formatCurrencyKerusakan(index, ki, 'pengeluaran', $event)"
-                                                            class="w-full px-3 py-2 bg-white border border-gray-200 rounded-lg text-sm text-right outline-none focus:ring-1 focus:ring-yellow-500/30 text-gray-900">
-                                                    </div>
-                                                    <div>
-                                                        <label class="block text-[10px] font-medium text-gray-400 mb-0.5">Jasa Service</label>
-                                                        <input type="text" inputmode="numeric" placeholder="Rp 0"
-                                                            :value="displayNumber(k.jasa)"
-                                                            @input="formatCurrencyKerusakan(index, ki, 'jasa', $event)"
-                                                            class="w-full px-3 py-2 bg-white border border-gray-200 rounded-lg text-sm text-right outline-none focus:ring-1 focus:ring-yellow-500/30 text-gray-900">
-                                                    </div>
-                                                    <div>
-                                                        <label class="block text-[10px] font-medium text-gray-400 mb-0.5">Teknisi</label>
-                                                        <div class="flex items-center gap-2">
-                                                            <select x-model="k.teknisi"
-                                                                class="flex-1 px-3 py-2 bg-white border border-indigo-200 rounded-lg text-sm outline-none focus:ring-1 focus:ring-yellow-500/30 text-gray-700">
-                                                                <option value="">Pilih Teknisi</option>
-                                                                <template x-for="h in helpers" :key="h.id">
-                                                                    <option :value="h.nama.toLowerCase()" x-text="h.nama"></option>
-                                                                </template>
-                                                            </select>
-                                                        </div>
+                                                    <div class="flex items-center gap-2 shrink-0 md:ml-0 ml-auto">
+                                                        <button type="button" @click="openAddTeknisi(index)"
+                                                            class="text-indigo-300 hover:text-indigo-600 p-1" title="Tambah teknisi">
+                                                            <i class="fas fa-plus text-[10px]"></i>
+                                                        </button>
+                                                        <button type="button" @click="removeKerusakan(index, ki)"
+                                                            class="text-indigo-300 hover:text-red-500 p-1">
+                                                            <i class="fas fa-times text-[10px]"></i>
+                                                        </button>
                                                     </div>
                                                 </div>
                                             </div>

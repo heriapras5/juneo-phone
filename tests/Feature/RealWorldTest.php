@@ -216,8 +216,8 @@ class RealWorldTest extends TestCase
         $this->assertEquals(300000, (int) $service1->pengeluaran);
         $this->assertEquals(500000, (int) $service1->keuntungan);
 
-        // 9. Queue view (check it loads)
-        $this->get('/services/queue')->assertStatus(200);
+        // 9. Service list view
+        $this->get('/services')->assertStatus(200);
 
         // 10. Status transitions
         // Service #1: menunggu -> dikerjakan -> selesai -> diambil

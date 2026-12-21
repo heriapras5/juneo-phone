@@ -6,13 +6,17 @@ use App\Models\DamageCategory;
 use App\Models\Setting;
 use App\Models\TypeHpOption;
 use App\Support\FaviconGenerator;
+use App\Support\Theme;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 
 class SettingController extends Controller
 {
     public function index()
     {
         $settings = [
+            'theme_color' => Theme::color(Setting::getValue('theme_color', 'default')),
+            'ui_style' => Theme::style(Setting::getValue('ui_style', 'default')),
             'nama_toko' => Setting::getValue('nama_toko', 'Juneo Phone'),
             'subtitle' => Setting::getValue('subtitle', 'Service Hp Android & iPhone'),
             'alamat' => Setting::getValue('alamat', ''),
@@ -28,7 +32,30 @@ class SettingController extends Controller
 
         $damageCategories = DamageCategory::orderBy('sort_order')->orderBy('name')->get();
 
-        return view('settings.index', compact('settings', 'damageCategories'));
+        $themeColors = Theme::colors();
+        $uiStyles = Theme::styles();
+
+        return view('settings.index', compact('settings', 'damageCategories', 'themeColors', 'uiStyles'));
+    }
+
+    public function updateAppearance(Request $request)
+    {
+        $validated = $request->validate([
+            'theme_color' => ['required', Rule::in(Theme::colorIds())],
+            'ui_style' => ['required', Rule::in(Theme::styleIds())],
+        ]);
+
+        foreach (['theme_color', 'ui_style'] as $key) {
+            Setting::updateOrCreate(
+                ['key' => $key],
+                ['value' => $validated[$key]]
+            );
+        }
+
+        Setting::flushCache();
+
+        return redirect()->route('settings')
+            ->with('success', 'Tampilan berhasil diperbarui.');
     }
 
     public function update(Request $request)
@@ -53,11 +80,22 @@ class SettingController extends Controller
             'nota_rekening' => 'nullable',
         ]);
 
-        foreach (['nama_toko', 'subtitle', 'alamat', 'telepon', 'biaya_bank_jago', 'biaya_fee_edi', 'biaya_fee_nur', 'biaya_lainnya', 'nota_telepon', 'nota_rekening'] as $key) {
+        foreach (['nama_toko', 'subtitle', 'alamat', 'telepon', 'nota_telepon', 'nota_rekening'] as $key) {
             Setting::updateOrCreate(
                 ['key' => $key],
                 ['value' => $validated[$key] ?? '']
             );
+        }
+
+        // Kolom biaya kosong = "pakai nominal bawaan": jangan menimpa nilai lama.
+        // Nilai 0 eksplisit tetap disimpan.
+        foreach (['biaya_bank_jago', 'biaya_fee_edi', 'biaya_fee_nur', 'biaya_lainnya'] as $key) {
+            if (filled($validated[$key] ?? null)) {
+                Setting::updateOrCreate(
+                    ['key' => $key],
+                    ['value' => $validated[$key]]
+                );
+            }
         }
 
         if ($request->hasFile('logo')) {

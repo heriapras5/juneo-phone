@@ -1,0 +1,351 @@
+/* ─────────────────────────────────────────────────────────────
+   Warna Tema (Theme Colors)
+   - Default Theme memakai palet kuning/amber asli agar tampilan
+     default 100% identik dengan sebelumnya.
+   - Tema lain memetakan seluruh utility yellow/amber Tailwind ke
+     skala warna aksen lewat @theme inline di bawah, sehingga semua
+     halaman ikut berubah tanpa mengubah markup.
+   ───────────────────────────────────────────────────────────── */
+
+:root {
+    --accent: #F59E0B;
+    --accent-strong: #D97706;
+    /* Warna judul toko di sidebar: default persis kuning emas lama (#FFD700) */
+    --brand-title: #FFD700;
+    /* Aksen terang (nilai hex lama agar tampilan default identik) */
+    --accent-mid: #FBBF24;
+    --accent-light: #FCD34D;
+
+    /* Kontras aksesibel untuk tombol & teks aksen.
+       Default UI + Default Theme tidak memakai token ini pada tombol lama
+       (tetap text-white) agar tampilan default 100% identik. */
+    --on-accent: #FFFFFF;
+    --btn-from: var(--brand-yellow-500);
+    --btn-to: var(--brand-amber-500);
+    --accent-text: #B45309;
+
+    /* Palet default: nilai persis Tailwind v4 yellow */
+    --brand-yellow-50: oklch(98.7% 0.026 102.212);
+    --brand-yellow-100: oklch(97.3% 0.071 103.193);
+    --brand-yellow-200: oklch(94.5% 0.129 101.54);
+    --brand-yellow-300: oklch(90.5% 0.182 98.111);
+    --brand-yellow-400: oklch(85.2% 0.199 91.936);
+    --brand-yellow-500: oklch(79.5% 0.184 86.047);
+    --brand-yellow-600: oklch(68.1% 0.162 75.834);
+    --brand-yellow-700: oklch(55.4% 0.135 66.442);
+    --brand-yellow-800: oklch(47.6% 0.114 61.907);
+    --brand-yellow-900: oklch(42.1% 0.095 57.708);
+    --brand-yellow-950: oklch(28.6% 0.066 53.813);
+
+    /* Palet default: nilai persis Tailwind v4 amber */
+    --brand-amber-50: oklch(98.7% 0.022 95.277);
+    --brand-amber-100: oklch(96.2% 0.059 95.617);
+    --brand-amber-200: oklch(92.4% 0.12 95.746);
+    --brand-amber-300: oklch(87.9% 0.169 91.605);
+    --brand-amber-400: oklch(82.8% 0.189 84.429);
+    --brand-amber-500: oklch(76.9% 0.188 70.08);
+    --brand-amber-600: oklch(66.6% 0.179 58.318);
+    --brand-amber-700: oklch(55.5% 0.163 48.998);
+    --brand-amber-800: oklch(47.3% 0.137 46.201);
+    --brand-amber-900: oklch(41.4% 0.112 45.904);
+    --brand-amber-950: oklch(27.9% 0.077 45.635);
+}
+
+html[data-theme="ocean"] {
+    --accent: #0EA5E9; --accent-strong: #0284C7;
+    --on-accent: #02131C; --btn-from: #0EA5E9; --btn-to: #0284C7; --accent-text: #0369A1;
+}
+html[data-theme="emerald"] {
+    --accent: #10B981; --accent-strong: #059669;
+    --on-accent: #02140D; --btn-from: #10B981; --btn-to: #059669; --accent-text: #047857;
+}
+html[data-theme="royal"] {
+    --accent: #8B5CF6; --accent-strong: #7C3AED;
+    --on-accent: #FFFFFF; --btn-from: #7C3AED; --btn-to: #6D28D9; --accent-text: #6D28D9;
+}
+html[data-theme="graphite"] {
+    --accent: #64748B; --accent-strong: #475569;
+    --on-accent: #FFFFFF; --btn-from: #475569; --btn-to: #334155; --accent-text: #475569;
+}
+html[data-theme="cyan"] {
+    --accent: #06B6D4; --accent-strong: #0891B2;
+    --on-accent: #021318; --btn-from: #06B6D4; --btn-to: #0891B2; --accent-text: #0E7490;
+}
+html[data-theme="rose"] {
+    --accent: #F43F5E; --accent-strong: #E11D48;
+    --on-accent: #FFFFFF; --btn-from: #E11D48; --btn-to: #BE123C; --accent-text: #BE123C;
+}
+html[data-theme="sunset"] {
+    --accent: #F97316; --accent-strong: #EA580C;
+    --on-accent: #1F0D03; --btn-from: #F97316; --btn-to: #EA580C; --accent-text: #C2410C;
+}
+html[data-theme="teal"] {
+    --accent: #14B8A6; --accent-strong: #0F766E;
+    --on-accent: #FFFFFF; --btn-from: #0F766E; --btn-to: #115E59; --accent-text: #0F766E;
+}
+
+/* Default Theme + Style UI non-default: tombol utama tidak lagi memakai
+   putih di atas emas (kontras rendah); pakai tinta gelap di atas emas. */
+html[data-ui]:not([data-ui="default"])[data-theme="default"] {
+    --on-accent: #1C1306;
+    --btn-from: #F59E0B;
+    --btn-to: #D97706;
+    --accent-text: #B45309;
+}
+
+/* Skala warna turunan untuk tema selain default */
+html[data-theme]:not([data-theme="default"]) {
+    --brand-title: color-mix(in srgb, var(--accent) 58%, white);
+    --accent-mid: color-mix(in srgb, var(--accent) 80%, white);
+    --accent-light: color-mix(in srgb, var(--accent) 55%, white);
+
+    --brand-yellow-50: color-mix(in srgb, var(--accent) 8%, white);
+    --brand-yellow-100: color-mix(in srgb, var(--accent) 16%, white);
+    --brand-yellow-200: color-mix(in srgb, var(--accent) 32%, white);
+    --brand-yellow-300: color-mix(in srgb, var(--accent) 55%, white);
+    --brand-yellow-400: color-mix(in srgb, var(--accent) 80%, white);
+    --brand-yellow-500: var(--accent);
+    --brand-yellow-600: var(--accent-strong);
+    --brand-yellow-700: color-mix(in srgb, var(--accent-strong) 76%, black);
+    --brand-yellow-800: color-mix(in srgb, var(--accent-strong) 60%, black);
+    --brand-yellow-900: color-mix(in srgb, var(--accent-strong) 46%, black);
+    --brand-yellow-950: color-mix(in srgb, var(--accent-strong) 26%, black);
+
+    --brand-amber-50: color-mix(in srgb, var(--accent-strong) 8%, white);
+    --brand-amber-100: color-mix(in srgb, var(--accent-strong) 16%, white);
+    --brand-amber-200: color-mix(in srgb, var(--accent-strong) 32%, white);
+    --brand-amber-300: color-mix(in srgb, var(--accent-strong) 55%, white);
+    --brand-amber-400: color-mix(in srgb, var(--accent-strong) 80%, white);
+    --brand-amber-500: var(--accent-strong);
+    --brand-amber-600: color-mix(in srgb, var(--accent-strong) 86%, black);
+    --brand-amber-700: color-mix(in srgb, var(--accent-strong) 72%, black);
+    --brand-amber-800: color-mix(in srgb, var(--accent-strong) 56%, black);
+    --brand-amber-900: color-mix(in srgb, var(--accent-strong) 44%, black);
+    --brand-amber-950: color-mix(in srgb, var(--accent-strong) 26%, black);
+}
+
+/* Teks aksen untuk tema non-default: pakai warna yang lebih gelap di mode
+   terang agar kontras AA di permukaan putih, dan aksen terang di mode gelap.
+   Default Theme tidak tersentuh (identitas default dipertahankan). */
+html[data-theme]:not([data-theme="default"]) :is(
+    .text-yellow-600, .text-yellow-700, .text-amber-600, .text-amber-700,
+    .hover\:text-yellow-600:hover, .hover\:text-yellow-700:hover,
+    .hover\:text-amber-600:hover, .hover\:text-amber-700:hover
+) {
+    color: var(--accent-text);
+}
+html.dark[data-theme]:not([data-theme="default"]) :is(
+    .text-yellow-600, .text-yellow-700, .text-amber-600, .text-amber-700,
+    .hover\:text-yellow-600:hover, .hover\:text-yellow-700:hover,
+    .hover\:text-amber-600:hover, .hover\:text-amber-700:hover
+) {
+    color: var(--accent-light);
+}
+
+/* ─────────────────────────────────────────────────────────────
+   Palet permukaan turunan tema.
+   Dipakai oleh seluruh Style UI (non-default) dan oleh Default UI
+   saat tema non-default dipilih, sehingga latar sidebar, header,
+   main/body, footer, kartu, tabel, dan input ikut berubah warna
+   sesuai tema. Default UI + Default Theme tidak memakai token ini.
+   ───────────────────────────────────────────────────────────── */
+html[data-theme] {
+    --theme-body-bg: color-mix(in srgb, var(--accent) 9%, #F7F9FC);
+    --theme-main-bg: color-mix(in srgb, var(--accent) 5%, #FFFFFF);
+    --theme-surface: color-mix(in srgb, var(--accent) 2%, #FFFFFF);
+    --theme-surface-2: color-mix(in srgb, var(--accent) 6%, #F8FAFC);
+    --theme-surface-3: color-mix(in srgb, var(--accent) 11%, #EEF2F7);
+    --theme-card-bg: color-mix(in srgb, var(--accent) 2%, #FFFFFF);
+    --theme-border: color-mix(in srgb, var(--accent) 18%, #E2E8F0);
+    --theme-border-strong: color-mix(in srgb, var(--accent) 28%, #CBD5E1);
+    --theme-divide: color-mix(in srgb, var(--accent) 14%, #E8EDF3);
+    --theme-header-bg: color-mix(in srgb, var(--accent) 12%, #FFFFFF);
+    --theme-header-border: color-mix(in srgb, var(--accent) 26%, #E2E8F0);
+    --theme-footer-bg: color-mix(in srgb, var(--accent) 9%, #FFFFFF);
+    --theme-footer-border: color-mix(in srgb, var(--accent) 22%, #E2E8F0);
+    --theme-sidebar-1: color-mix(in srgb, var(--accent) 30%, #0B1220);
+    --theme-sidebar-2: color-mix(in srgb, var(--accent-strong) 15%, #030712);
+    --theme-sidebar-border: color-mix(in srgb, var(--accent) 30%, #111827);
+    --theme-table-head: color-mix(in srgb, var(--accent) 10%, #F8FAFC);
+    --theme-row-hover: color-mix(in srgb, var(--accent) 7%, #FFFFFF);
+    --theme-input-bg: #FFFFFF;
+    --theme-overlay: #FFFFFF;
+    --theme-soft: color-mix(in srgb, var(--accent) 10%, #FFFFFF);
+    --theme-tint: color-mix(in srgb, var(--accent) 20%, #FFFFFF);
+}
+
+html.dark[data-theme] {
+    --theme-body-bg: color-mix(in srgb, var(--accent) 9%, #0B1220);
+    --theme-main-bg: color-mix(in srgb, var(--accent) 7%, #0B1220);
+    --theme-surface: color-mix(in srgb, var(--accent) 6%, #111827);
+    --theme-surface-2: color-mix(in srgb, var(--accent) 5%, #0F172A);
+    --theme-surface-3: color-mix(in srgb, var(--accent) 10%, #1F2937);
+    --theme-card-bg: color-mix(in srgb, var(--accent) 6%, #111827);
+    --theme-border: color-mix(in srgb, var(--accent) 20%, #1F2937);
+    --theme-border-strong: color-mix(in srgb, var(--accent) 28%, #334155);
+    --theme-divide: color-mix(in srgb, var(--accent) 14%, #1F2937);
+    --theme-header-bg: color-mix(in srgb, var(--accent) 14%, #111827);
+    --theme-header-border: color-mix(in srgb, var(--accent) 30%, #1F2937);
+    --theme-footer-bg: color-mix(in srgb, var(--accent) 10%, #111827);
+    --theme-footer-border: color-mix(in srgb, var(--accent) 24%, #1F2937);
+    --theme-sidebar-1: color-mix(in srgb, var(--accent) 24%, #0B1220);
+    --theme-sidebar-2: color-mix(in srgb, var(--accent-strong) 12%, #030712);
+    --theme-sidebar-border: color-mix(in srgb, var(--accent) 30%, #111827);
+    --theme-table-head: color-mix(in srgb, var(--accent) 10%, #111827);
+    --theme-row-hover: color-mix(in srgb, var(--accent) 9%, #111827);
+    --theme-input-bg: color-mix(in srgb, var(--accent) 5%, #0F172A);
+    --theme-overlay: color-mix(in srgb, var(--accent) 6%, #111827);
+    --theme-soft: color-mix(in srgb, var(--accent) 14%, transparent);
+    --theme-tint: color-mix(in srgb, var(--accent) 24%, transparent);
+}
+
+/* ─────────────────────────────────────────────────────────────
+   Default UI + tema non-default: warnai permukaan utama agar tema
+   terasa di sidebar, header, body/main, footer, kartu, tabel, modal.
+   Default UI + Default Theme tidak tersentuh oleh rule ini.
+   ───────────────────────────────────────────────────────────── */
+html[data-ui="default"][data-theme]:not([data-theme="default"]) body.app-shell {
+    background-color: var(--theme-body-bg);
+}
+html[data-ui="default"][data-theme]:not([data-theme="default"]) main.app-main {
+    background-color: var(--theme-main-bg);
+}
+html[data-ui="default"][data-theme]:not([data-theme="default"]) .app-header {
+    background-color: color-mix(in srgb, var(--theme-header-bg) 90%, transparent);
+    border-bottom-color: var(--theme-header-border);
+}
+html[data-ui="default"][data-theme]:not([data-theme="default"]) .app-footer {
+    background-color: var(--theme-footer-bg);
+    border-top-color: var(--theme-footer-border);
+}
+html[data-ui="default"][data-theme]:not([data-theme="default"]) :is(.sidebar-desktop, .sidebar-mobile) {
+    background-color: var(--theme-sidebar-2);
+    background-image: linear-gradient(180deg, var(--theme-sidebar-1), var(--theme-sidebar-2));
+    border-color: var(--theme-sidebar-border);
+}
+html[data-ui="default"][data-theme]:not([data-theme="default"]) :is(.sidebar-desktop, .sidebar-mobile) nav a:not([class*="from-yellow-500/15"]):hover {
+    background-color: color-mix(in srgb, var(--accent) 18%, transparent);
+}
+html[data-ui="default"][data-theme]:not([data-theme="default"]) .sidebar-mobile > div:first-child {
+    border-bottom-color: var(--theme-sidebar-border);
+}
+html[data-ui="default"][data-theme]:not([data-theme="default"]) .sidebar-section-title {
+    color: color-mix(in srgb, var(--accent) 30%, #A3B0C2);
+}
+html[data-ui="default"][data-theme]:not([data-theme="default"]) main :is(.bg-white.rounded-xl, .bg-white.rounded-2xl) {
+    background-color: var(--theme-card-bg);
+    border-color: var(--theme-border);
+}
+html[data-ui="default"][data-theme]:not([data-theme="default"]) main table {
+    background-color: var(--theme-card-bg);
+    border-color: var(--theme-border);
+}
+html[data-ui="default"][data-theme]:not([data-theme="default"]) main table thead th {
+    background-color: var(--theme-table-head);
+    border-bottom-color: var(--theme-border);
+}
+html[data-ui="default"][data-theme]:not([data-theme="default"]) main table th + th,
+html[data-ui="default"][data-theme]:not([data-theme="default"]) main table td + td {
+    border-left-color: var(--theme-border);
+}
+html[data-ui="default"][data-theme]:not([data-theme="default"]) main table tbody td {
+    border-bottom-color: var(--theme-border);
+}
+html[data-ui="default"][data-theme]:not([data-theme="default"]) main table tbody tr:hover {
+    background-color: var(--theme-row-hover);
+}
+html[data-ui="default"][data-theme]:not([data-theme="default"]) :is(
+    .fixed.inset-0 div.rounded-2xl.bg-white,
+    .fixed.inset-0 div.rounded-xl.bg-white,
+    .fixed.inset-0 form.rounded-2xl.bg-white,
+    .app-modal
+) {
+    background-color: var(--theme-overlay);
+    border-color: var(--theme-border);
+}
+html[data-ui="default"][data-theme]:not([data-theme="default"]) .theme-toggle {
+    background-color: var(--theme-surface);
+    border-color: var(--theme-border);
+}
+html[data-ui="default"][data-theme]:not([data-theme="default"]) main :is(
+    input:not(:disabled):not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not([type="file"]):not([type="hidden"]),
+    select:not(:disabled),
+    textarea:not(:disabled)
+) {
+    background-color: var(--theme-input-bg);
+    border-color: var(--theme-border-strong);
+    color: var(--ui-text, inherit);
+}
+html[data-ui="default"][data-theme]:not([data-theme="default"]) main select option {
+    background-color: var(--theme-surface);
+    color: var(--ui-text, inherit);
+}
+
+/* ─────────────────────────────────────────────────────────────
+   Token chart default (Chart.js dibaca via getComputedStyle).
+   Nilai default light mempertahankan tampilan grafik lama.
+   ───────────────────────────────────────────────────────────── */
+:root {
+    --ui-chart-grid: rgba(15, 23, 42, 0.06);
+    --ui-chart-text: #666666;
+    --ui-chart-tooltip-bg: rgba(0, 0, 0, 0.8);
+    --ui-chart-tooltip-text: #FFFFFF;
+    --ui-chart-tooltip-border: transparent;
+    --ui-chart-tooltip-border-width: 0;
+    --ui-chart-tooltip-radius: 6;
+    --ui-chart-bar-radius: 7;
+    --ui-chart-cutout: 70%;
+    --ui-chart-font-size: 9;
+    --ui-chart-font-family: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;
+    --ui-chart-bar-ratio: 0.7;
+    --ui-chart-category-ratio: 0.75;
+    --ui-chart-bar-border-width: 1;
+}
+html.dark {
+    --ui-chart-grid: rgba(255, 255, 255, 0.08);
+    --ui-chart-text: #94A3B8;
+    --ui-chart-tooltip-bg: rgba(15, 23, 42, 0.96);
+    --ui-chart-tooltip-text: #F8FAFC;
+    --ui-chart-tooltip-border: rgba(255, 255, 255, 0.12);
+    --ui-chart-tooltip-border-width: 1;
+}
+html[data-ui="default"][data-theme]:not([data-theme="default"]) {
+    --ui-chart-grid: color-mix(in srgb, var(--accent) 16%, #E2E8F0);
+    --ui-chart-text: color-mix(in srgb, var(--accent-strong) 45%, #475569);
+    --ui-chart-tooltip-bg: color-mix(in srgb, var(--accent-strong) 16%, #0F172A);
+    --ui-chart-tooltip-border: color-mix(in srgb, var(--accent) 35%, transparent);
+    --ui-chart-tooltip-border-width: 1;
+}
+html.dark[data-ui="default"][data-theme]:not([data-theme="default"]) {
+    --ui-chart-grid: rgba(255, 255, 255, 0.08);
+    --ui-chart-text: #A3B0C2;
+    --ui-chart-tooltip-bg: color-mix(in srgb, var(--accent-strong) 16%, #0F172A);
+    --ui-chart-tooltip-border: color-mix(in srgb, var(--accent) 40%, transparent);
+}
+
+/* Semua utility kuning/amber Tailwind diarahkan ke variabel runtime */
+@theme inline {
+    --color-yellow-50: var(--brand-yellow-50);
+    --color-yellow-100: var(--brand-yellow-100);
+    --color-yellow-200: var(--brand-yellow-200);
+    --color-yellow-300: var(--brand-yellow-300);
+    --color-yellow-400: var(--brand-yellow-400);
+    --color-yellow-500: var(--brand-yellow-500);
+    --color-yellow-600: var(--brand-yellow-600);
+    --color-yellow-700: var(--brand-yellow-700);
+    --color-yellow-800: var(--brand-yellow-800);
+    --color-yellow-900: var(--brand-yellow-900);
+    --color-yellow-950: var(--brand-yellow-950);
+
+    --color-amber-50: var(--brand-amber-50);
+    --color-amber-100: var(--brand-amber-100);
+    --color-amber-200: var(--brand-amber-200);
+    --color-amber-300: var(--brand-amber-300);
+    --color-amber-400: var(--brand-amber-400);
+    --color-amber-500: var(--brand-amber-500);
+    --color-amber-600: var(--brand-amber-600);
+    --color-amber-700: var(--brand-amber-700);
+    --color-amber-800: var(--brand-amber-800);
+    --color-amber-900: var(--brand-amber-900);
+    --color-amber-950: var(--brand-amber-950);
+}

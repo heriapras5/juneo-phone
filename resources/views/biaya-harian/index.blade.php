@@ -4,7 +4,7 @@
 @section('page-title', 'Kebutuhan Pribadi')
 
 @section('content')
-<div class="space-y-4">
+<div class="space-y-4 biaya-harian-page">
 
     <div class="bg-white border border-gray-200 rounded-xl shadow-sm p-5">
         <div class="flex items-center justify-between gap-2 mb-4">
@@ -46,25 +46,24 @@
                 @foreach($fixedKats as $kat)
                 @php
                 $b = $biaya->get($kat);
-                $jumlah = $b && $b->jumlah > 0 ? $b->jumlah : ($defaults[$kat] ?? 0);
+                $jumlah = $b !== null ? (float) $b->jumlah : ($defaults[$kat] ?? 0);
                 $keterangan = $b->keterangan ?? '';
                 @endphp
-                <div class="flex flex-wrap items-center gap-3 p-3 rounded-lg bg-gray-50">
+                <div class="flex flex-wrap items-center gap-3 p-3 rounded-lg bg-gray-50 border border-gray-200/80">
                     <div class="flex-1 min-w-[120px]">
-                        <label class="block text-xs font-medium text-gray-600">{{ $kategoriLabels[$kat] ?? $kat }}</label>
+                        <label class="block text-[11px] font-semibold uppercase tracking-wide text-gray-500">{{ $kategoriLabels[$kat] ?? $kat }}</label>
                     </div>
                     <div class="w-36">
                         <input type="text" inputmode="numeric" name="items[{{ $kat }}][jumlah]"
-                            value="{{ $jumlah !== null ? number_format($jumlah, 0, ',', '.') : '' }}"
-                            placeholder="0"
-                            class="w-full px-3 py-2 bg-white border border-gray-200 rounded-lg text-sm focus:ring-2 focus:ring-yellow-500/30 focus:border-yellow-500 text-gray-900 outline-none text-right"
+                            value="{{ $jumlah > 0 ? number_format($jumlah, 0, ',', '.') : '' }}"
+                            class="w-full px-3 py-2 bg-white border border-gray-300 rounded-lg text-sm font-medium tabular-nums focus:ring-2 focus:ring-yellow-500/30 focus:border-yellow-500 text-gray-900 outline-none text-right"
                             oninput="this.value = this.value.replace(/\D/g, '').replace(/\B(?=(\d{3})+(?!\d))/g, '.')">
                     </div>
                     <div class="flex-1 min-w-[150px]">
                         <input type="text" name="items[{{ $kat }}][keterangan]"
                             value="{{ $keterangan }}"
                             placeholder="Keterangan (opsional)"
-                            class="w-full px-3 py-2 bg-white border border-gray-200 rounded-lg text-sm focus:ring-2 focus:ring-yellow-500/30 focus:border-yellow-500 text-gray-900 placeholder-gray-400 outline-none">
+                            class="w-full px-3 py-2 bg-white border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-yellow-500/30 focus:border-yellow-500 text-gray-900 placeholder-gray-400 outline-none">
                     </div>
                     <input type="hidden" name="items[{{ $kat }}][kategori]" value="{{ $kat }}">
                     <input type="hidden" name="items[{{ $kat }}][nama]" value="{{ $kategoriLabels[$kat] ?? $kat }}">
@@ -74,26 +73,25 @@
                 {{-- Lainnya --}}
                 @php
                 $bLain = $biaya->get('lainnya');
-                $jumlahLain = $bLain && $bLain->jumlah > 0 ? $bLain->jumlah : ($defaults['lainnya'] ?? 0);
+                $jumlahLain = $bLain !== null ? (float) $bLain->jumlah : ($defaults['lainnya'] ?? 0);
                 $keteranganLain = $bLain->keterangan ?? '';
                 @endphp
-                <div class="p-3 rounded-lg bg-orange-50/50">
+                <div class="p-3 rounded-lg bg-gray-50 border border-gray-200/80">
                     <div class="flex flex-wrap items-center gap-3">
                         <div class="flex-1 min-w-[120px]">
-                            <label class="block text-xs font-medium text-gray-600">Lainnya</label>
+                            <label class="block text-[11px] font-semibold uppercase tracking-wide text-gray-500">Lainnya</label>
                         </div>
                         <div class="w-36">
                             <input type="text" inputmode="numeric" name="items[lainnya][jumlah]"
-                                value="{{ $jumlahLain !== null ? number_format($jumlahLain, 0, ',', '.') : '' }}"
-                                placeholder="0"
-                                class="w-full px-3 py-2 bg-white border border-gray-200 rounded-lg text-sm focus:ring-2 focus:ring-yellow-500/30 focus:border-yellow-500 text-gray-900 outline-none text-right"
+                                value="{{ $jumlahLain > 0 ? number_format($jumlahLain, 0, ',', '.') : '' }}"
+                                class="w-full px-3 py-2 bg-white border border-gray-300 rounded-lg text-sm font-medium tabular-nums focus:ring-2 focus:ring-yellow-500/30 focus:border-yellow-500 text-gray-900 outline-none text-right"
                                 oninput="this.value = this.value.replace(/\D/g, '').replace(/\B(?=(\d{3})+(?!\d))/g, '.')">
                         </div>
                         <div class="flex-1 min-w-[150px]">
                             <input type="text" name="items[lainnya][keterangan]"
                                 value="{{ $keteranganLain }}"
                                 placeholder="Keterangan (opsional)"
-                                class="w-full px-3 py-2 bg-white border border-gray-200 rounded-lg text-sm focus:ring-2 focus:ring-yellow-500/30 focus:border-yellow-500 text-gray-900 placeholder-gray-400 outline-none">
+                                class="w-full px-3 py-2 bg-white border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-yellow-500/30 focus:border-yellow-500 text-gray-900 placeholder-gray-400 outline-none">
                         </div>
                         <input type="hidden" name="items[lainnya][kategori]" value="lainnya">
                     </div>
@@ -106,21 +104,20 @@
 
                 {{-- Fee Tambahan --}}
                 <template x-for="(tf, i) in tambahanFees" :key="'tf-' + i">
-                    <div class="flex flex-wrap items-center gap-3 p-3 rounded-lg bg-gray-50">
+                    <div class="flex flex-wrap items-center gap-3 p-3 rounded-lg bg-gray-50 border border-gray-200/80">
                         <div class="flex-1 min-w-[120px]">
                             <input type="text" x-model="tf.nama" :name="'items[tambahan_' + i + '][nama]'"
-                                class="w-full px-3 py-1.5 bg-white border border-gray-200 rounded-lg text-xs font-medium text-gray-700 focus:ring-2 focus:ring-yellow-500/30 focus:border-yellow-500 outline-none">
+                                class="w-full px-3 py-1.5 bg-white border border-gray-300 rounded-lg text-xs font-medium text-gray-700 focus:ring-2 focus:ring-yellow-500/30 focus:border-yellow-500 outline-none">
                         </div>
                         <div class="w-36">
                             <input type="text" inputmode="numeric" x-model="tf.jumlah" :name="'items[tambahan_' + i + '][jumlah]'"
-                                placeholder="0"
-                                class="w-full px-3 py-2 bg-white border border-gray-200 rounded-lg text-sm focus:ring-2 focus:ring-yellow-500/30 focus:border-yellow-500 text-gray-900 outline-none text-right"
+                                class="w-full px-3 py-2 bg-white border border-gray-300 rounded-lg text-sm font-medium tabular-nums focus:ring-2 focus:ring-yellow-500/30 focus:border-yellow-500 text-gray-900 outline-none text-right"
                                 oninput="this.value = this.value.replace(/\D/g, '').replace(/\B(?=(\d{3})+(?!\d))/g, '.')">
                         </div>
                         <div class="flex-1 min-w-[150px]">
                             <input type="text" x-model="tf.keterangan" :name="'items[tambahan_' + i + '][keterangan]'"
                                 placeholder="Keterangan (opsional)"
-                                class="w-full px-3 py-2 bg-white border border-gray-200 rounded-lg text-sm focus:ring-2 focus:ring-yellow-500/30 focus:border-yellow-500 text-gray-900 placeholder-gray-400 outline-none">
+                                class="w-full px-3 py-2 bg-white border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-yellow-500/30 focus:border-yellow-500 text-gray-900 placeholder-gray-400 outline-none">
                         </div>
                         <input type="hidden" :name="'items[tambahan_' + i + '][kategori]'" value="fee_tambahan">
                         <button type="button" @click.stop="confirmRemoveItem(i)"

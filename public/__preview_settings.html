@@ -1,0 +1,2364 @@
+<!DOCTYPE html>
+<html lang="id" class="" data-theme="default" data-ui="default">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="csrf-token" content="QcGHJCnlFiAsgxt43r8e9jbu6x8B2EgWXzTn2cXW">
+    <title>Pengaturan - Sistem Manajemen Service</title>
+        <link rel="icon" type="image/x-icon" href="http://127.0.0.1:8000/favicon.ico?v=1794223794" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="http://127.0.0.1:8000/favicon.png?v=1794223794">
+    <link rel="shortcut icon" type="image/png" href="http://127.0.0.1:8000/favicon.png?v=1794223794">
+    <link rel="apple-touch-icon" href="http://127.0.0.1:8000/favicon.png?v=1794223794">
+    <script>
+        (function () {
+            try {
+                if (localStorage.getItem('theme') === 'dark') {
+                    document.documentElement.classList.add('dark');
+                }
+            } catch (e) {}
+        })();
+    </script>
+    <link rel="preload" as="style" href="http://127.0.0.1:8000/build/assets/app-RwI-pI2O.css" /><link rel="preload" as="style" href="http://127.0.0.1:8000/build/assets/app-3_VqHjff.css" /><link rel="modulepreload" as="script" href="http://127.0.0.1:8000/build/assets/app-BIY9Dfuz.js" /><link rel="stylesheet" href="http://127.0.0.1:8000/build/assets/app-RwI-pI2O.css" /><link rel="stylesheet" href="http://127.0.0.1:8000/build/assets/app-3_VqHjff.css" /><script type="module" src="http://127.0.0.1:8000/build/assets/app-BIY9Dfuz.js"></script>    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        .sidebar-desktop nav a {
+            position: relative;
+            transition: background-color 0.12s ease, color 0.12s ease;
+        }
+        .sidebar-desktop nav a::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 3px;
+            height: 0;
+            background: linear-gradient(to bottom, var(--accent), var(--accent-strong));
+            border-radius: 0 3px 3px 0;
+            transition: height 0.12s ease;
+            opacity: 0;
+        }
+        .sidebar-desktop nav a:not(.sidebar-no-hover):hover::before {
+            height: 50%;
+            opacity: 1;
+        }
+    </style>
+    <style>
+    .appearance-option {
+        background-color: #ffffff;
+        border: 1px solid #e5e7eb;
+        transition: border-color .15s ease, box-shadow .15s ease, background-color .15s ease;
+    }
+    .appearance-option:hover { border-color: #d1d5db; }
+    .appearance-option:has(input:checked) {
+        border-color: var(--accent);
+        box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent);
+    }
+    .appearance-option:has(input:focus-visible) {
+        outline: 2px solid color-mix(in srgb, var(--accent) 65%, transparent);
+        outline-offset: 2px;
+    }
+    html.dark .appearance-option { background-color: #111827; border-color: #1f2937; }
+    html.dark .appearance-option:hover { border-color: #374151; }
+    html.dark .appearance-option:has(input:checked) { border-color: var(--accent); }
+
+    /* Miniatur style UI — tipografi & bentuk mengikuti karakter tiap style */
+    .ui-thumb {
+        position: relative;
+        display: flex;
+        gap: 5px;
+        height: 74px;
+        padding: 7px;
+        border-radius: 9px;
+        overflow: hidden;
+        border: 1px solid #e5e7eb;
+        background: color-mix(in srgb, var(--accent) 5%, #f8fafc);
+        pointer-events: none;
+    }
+    .ui-thumb-side { width: 15px; border-radius: 5px; background: #111827; flex-shrink: 0; }
+    .ui-thumb-main { flex: 1; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+    .ui-thumb-bar { height: 7px; border-radius: 4px; background: #ffffff; border: 1px solid #e5e7eb; }
+    .ui-thumb-row { flex: 1; display: flex; gap: 4px; min-height: 0; }
+    .ui-thumb-card { flex: 1; border-radius: 6px; background: #ffffff; border: 1px solid #e5e7eb; box-shadow: 0 4px 8px -6px rgba(15, 23, 42, 0.28); }
+    .ui-thumb-btn { height: 6px; width: 34%; border-radius: 4px; background: linear-gradient(90deg, var(--accent), var(--accent-strong)); }
+
+    .ui-thumb-minimal { background: #fafafa; }
+    .ui-thumb-minimal .ui-thumb-card,
+    .ui-thumb-minimal .ui-thumb-bar { border-radius: 3px; box-shadow: none; }
+    .ui-thumb-minimal .ui-thumb-btn { border-radius: 3px; background: var(--brand-yellow-500); }
+
+    .ui-thumb-clay { background: color-mix(in srgb, var(--accent) 8%, #f4f2ee); border-color: transparent; }
+    .ui-thumb-clay .ui-thumb-card { border-radius: 11px; border-color: #ffffff; box-shadow: 0 6px 10px -6px color-mix(in srgb, var(--accent) 45%, transparent), inset 0 1px 1px #ffffff, inset 0 -2px 4px color-mix(in srgb, var(--accent) 18%, transparent); }
+    .ui-thumb-clay .ui-thumb-bar { border-radius: 6px; border-color: #ffffff; }
+    .ui-thumb-clay .ui-thumb-btn { height: 7px; border-radius: 7px; background: linear-gradient(180deg, color-mix(in srgb, var(--brand-yellow-500) 75%, white), var(--brand-amber-600)); box-shadow: inset 0 1px 1px rgba(255,255,255,.55), inset 0 -2px 3px rgba(0,0,0,.2); }
+
+    .ui-thumb-saas { background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 8%, #f8fafc), #f8fafc); }
+    .ui-thumb-saas .ui-thumb-card { border-radius: 4px; border-color: #e2e8f0; box-shadow: 0 5px 9px -7px rgba(15, 23, 42, 0.3); }
+    .ui-thumb-saas .ui-thumb-btn { border-radius: 3px; background: linear-gradient(180deg, var(--brand-yellow-500), var(--brand-amber-600)); }
+
+    .ui-thumb-bento {
+        background-color: #f3f4f6;
+        background-image: linear-gradient(to right, rgba(15, 23, 42, 0.06) 1px, transparent 1px), linear-gradient(to bottom, rgba(15, 23, 42, 0.06) 1px, transparent 1px);
+        background-size: 12px 12px;
+    }
+    .ui-thumb-bento .ui-thumb-side { border-radius: 4px; }
+    .ui-thumb-bento .ui-thumb-card { border-radius: 8px; border-color: #d1d5db; box-shadow: none; }
+    .ui-thumb-bento .ui-thumb-bar { border-radius: 4px; box-shadow: none; }
+    .ui-thumb-bento .ui-thumb-btn { border-radius: 4px; background: var(--brand-yellow-500); }
+
+    .ui-thumb-glass { background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 34%, #eef2f7), #dfe7f2 55%, color-mix(in srgb, var(--accent) 18%, #eef2f7)); border-color: rgba(255,255,255,.8); }
+    .ui-thumb-glass .ui-thumb-side { background: rgba(15, 23, 42, 0.72); }
+    .ui-thumb-glass .ui-thumb-card { background: rgba(255,255,255,.55); border-color: rgba(255,255,255,.75); box-shadow: 0 5px 12px -8px rgba(15,23,42,.45); }
+    .ui-thumb-glass .ui-thumb-bar { background: rgba(255,255,255,.55); border-color: rgba(255,255,255,.75); }
+    .ui-thumb-glass .ui-thumb-btn { border-radius: 4px; background: linear-gradient(180deg, var(--brand-yellow-500), var(--brand-amber-600)); }
+
+    .ui-thumb-apple { background: #f5f5f7; }
+    .ui-thumb-apple .ui-thumb-side { background: linear-gradient(180deg, #1d1d1f, #000000); }
+    .ui-thumb-apple .ui-thumb-bar { border-color: rgba(0,0,0,.06); box-shadow: 0 1px 2px rgba(0,0,0,.04); }
+    .ui-thumb-apple .ui-thumb-card { border-color: rgba(0,0,0,.05); border-radius: 9px; box-shadow: 0 5px 10px -7px rgba(0,0,0,.28); }
+    .ui-thumb-apple .ui-thumb-btn { border-radius: 999px; height: 7px; background: var(--brand-yellow-500); }
+
+    .ui-thumb-darkpremium { background: #07090d; border-color: #1f2937; }
+    .ui-thumb-darkpremium .ui-thumb-side { background: #0c0e13; }
+    .ui-thumb-darkpremium .ui-thumb-bar { background: #0f1116; border-color: rgba(255,255,255,.08); }
+    .ui-thumb-darkpremium .ui-thumb-card { background: #111318; border-color: rgba(255,255,255,.08); box-shadow: 0 6px 10px -7px rgba(0,0,0,.9); }
+    .ui-thumb-darkpremium .ui-thumb-btn { background: linear-gradient(180deg, var(--brand-yellow-500), var(--brand-amber-600)); }
+
+    html.dark .ui-thumb-minimal { background: #0b1220; border-color: #1f2937; }
+    html.dark .ui-thumb-minimal .ui-thumb-card,
+    html.dark .ui-thumb-minimal .ui-thumb-bar { background: #111827; border-color: #1f2937; }
+    html.dark .ui-thumb-saas { background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 10%, #0b1220), #0b1220); border-color: #1f2937; }
+    html.dark .ui-thumb-saas .ui-thumb-card { background: #111827; border-color: rgba(255,255,255,.08); }
+    html.dark .ui-thumb-saas .ui-thumb-bar { background: #111827; border-color: #1f2937; }
+    html.dark .ui-thumb-bento { background-color: #0b1220; border-color: #1f2937; background-image: linear-gradient(to right, rgba(255,255,255,.05) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,.05) 1px, transparent 1px); }
+    html.dark .ui-thumb-bento .ui-thumb-card { background: #111827; border-color: #1f2937; }
+    html.dark .ui-thumb-bento .ui-thumb-bar { background: #0f172a; border-color: #1f2937; }
+    html.dark .ui-thumb-apple { background: #000000; border-color: #1f2937; }
+    html.dark .ui-thumb-apple .ui-thumb-card { background: #1c1c1e; border-color: rgba(255,255,255,.08); }
+    html.dark .ui-thumb-apple .ui-thumb-bar { background: #1c1c1e; border-color: rgba(255,255,255,.08); }
+    html.dark .ui-thumb-clay { background: #0c1018; border-color: #1f2937; }
+    html.dark .ui-thumb-clay .ui-thumb-card { background: #171b26; border-color: rgba(255,255,255,.07); box-shadow: 0 6px 10px -6px rgba(0,0,0,.7), inset 0 1px 1px rgba(255,255,255,.07); }
+    html.dark .ui-thumb-clay .ui-thumb-bar { background: #121721; border-color: rgba(255,255,255,.06); }
+    html.dark .ui-thumb-glass { border-color: rgba(255,255,255,.15); }
+</style>
+</head>
+<body class="app-shell bg-gray-50 font-sans antialiased" x-data="{
+    sidebarOpen: localStorage.getItem('sidebarOpen') !== 'false',
+    sidebarMobileOpen: false,
+    userMenuOpen: false,
+    confirmDelete: null,
+    confirmLogout: false,
+    scrollLock: 0,
+    pageLoaded: false,
+    darkMode: document.documentElement.classList.contains('dark'),
+    toggleDark() {
+        this.darkMode = !this.darkMode;
+        try { localStorage.setItem('theme', this.darkMode ? 'dark' : 'light'); } catch (e) {}
+        document.documentElement.classList.toggle('dark', this.darkMode);
+    },
+    setScrollLock(v) { this.scrollLock = Math.max(0, this.scrollLock + (v ? 1 : -1)); if (this.scrollLock > 0) { document.body.style.overflow = 'hidden'; } else { document.body.style.overflow = ''; } }
+}"
+x-init="
+    $watch('sidebarOpen', val => localStorage.setItem('sidebarOpen', val));
+    $watch('sidebarMobileOpen', (val, old) => { if (val !== old) setScrollLock(val); });
+    $watch('confirmDelete', (val, old) => { if (!!val !== !!old) setScrollLock(!!val); });
+    $watch('confirmLogout', (val, old) => { if (val !== old) setScrollLock(val); });
+    pageLoaded = true;
+">
+
+    <div class="flex h-screen">
+
+        
+        <div x-show="sidebarMobileOpen" x-cloak
+            x-transition:enter="transition-opacity duration-100"
+            x-transition:enter-start="opacity-0"
+            x-transition:enter-end="opacity-100"
+            x-transition:leave="transition-opacity duration-75"
+            x-transition:leave-start="opacity-100"
+            x-transition:leave-end="opacity-0"
+            class="fixed inset-0 z-30 bg-black/60 md:hidden"
+            @click="sidebarMobileOpen = false">
+        </div>
+
+        
+        <aside class="sidebar-desktop hidden md:flex flex-col fixed inset-y-0 left-0 z-40 bg-gradient-to-b from-gray-900 via-gray-950 to-black text-white border-r border-gray-800/50 w-20 overflow-hidden"
+            :class="{ 'sidebar-collapsed': !sidebarOpen }">
+
+            
+            <a href="http://127.0.0.1:8000/dashboard"
+                class="flex-shrink-0 flex justify-center flex-row items-center gap-3 px-3 pt-5 pb-5">
+                <div :class="{ 'w-16 h-16': sidebarOpen, 'w-10 h-10': !sidebarOpen }" class="brand-logo-wrap relative flex-shrink-0 rounded-full w-16 h-16 transition-all duration-150 ease-in-out">
+                    <div class="brand-logo-scene relative h-full w-full">
+                        <div class="pointer-events-none absolute -bottom-2 left-1/2 z-0 h-2 w-3/4 -translate-x-1/2 rounded-full bg-black/50 blur-md"></div>
+                                                    <img src="http://127.0.0.1:8000/logo-display.png?v=1794223794" alt="Logo" width="64" height="64" decoding="async"
+                                class="absolute inset-0 z-10 h-full w-full rounded-full object-cover"
+                                onerror="this.onerror=null;this.src='http://127.0.0.1:8000/favicon.png';">
+                                            </div>
+                </div>
+
+                <div class="sidebar-text flex-1 min-w-0">
+                    <h1 class="text-sm font-bold tracking-wider truncate" style="color:var(--brand-title); text-shadow: 0 2px 8px color-mix(in srgb, var(--brand-title) 35%, transparent), 0 1px 2px rgba(0,0,0,0.5);">Juneo Phone</h1>
+                    <p class="text-[10px] tracking-wide truncate" style="color:var(--brand-title); opacity:0.85; text-shadow: 0 1px 4px color-mix(in srgb, var(--brand-title) 25%, transparent), 0 1px 1px rgba(0,0,0,0.4);">Service HP | Android & iPhone</p>
+                </div>
+            </a>
+
+            
+            <nav class="flex-1 overflow-y-auto py-2 px-0 space-y-0.5">
+
+                
+                <div class="sidebar-text sidebar-section-title">MENU UTAMA</div>
+
+                <a href="http://127.0.0.1:8000/dashboard"
+                    class="flex items-center gap-3 pl-4 pr-3 py-2.5 text-sm text-gray-400 hover:bg-white/5 hover:text-yellow-400">
+                    <span class="w-8 h-8 flex items-center justify-center rounded-lg ">
+                        <i class="fas fa-chart-pie w-5 text-center "></i>
+                    </span>
+                    <span class="sidebar-text">Dashboard</span>
+                </a>
+
+                <a href="http://127.0.0.1:8000/customers"
+                    class="flex items-center gap-3 pl-4 pr-3 py-2.5 text-sm text-gray-400 hover:bg-white/5 hover:text-yellow-400">
+                    <span class="w-8 h-8 flex items-center justify-center rounded-lg ">
+                        <i class="fas fa-users w-5 text-center "></i>
+                    </span>
+                    <span class="sidebar-text">Pelanggan</span>
+                </a>
+
+                <a href="http://127.0.0.1:8000/services"
+                    class="flex items-center gap-3 pl-4 pr-3 py-2.5 text-sm text-gray-400 hover:bg-white/5 hover:text-yellow-400">
+                    <span class="w-8 h-8 flex items-center justify-center rounded-lg ">
+                        <i class="fas fa-tools w-5 text-center "></i>
+                    </span>
+                    <span class="sidebar-text">Service</span>
+                </a>
+
+                <a href="http://127.0.0.1:8000/biaya-harian"
+                    class="flex items-center gap-3 pl-4 pr-3 py-2.5 text-sm text-gray-400 hover:bg-white/5 hover:text-yellow-400">
+                    <span class="w-8 h-8 flex items-center justify-center rounded-lg ">
+                        <i class="fas fa-wallet w-5 text-center "></i>
+                    </span>
+                    <span class="sidebar-text">Kebutuhan Pribadi</span>
+                </a>
+
+                
+                <div class="sidebar-text sidebar-section-title">STOK BARANG</div>
+
+                <a href="http://127.0.0.1:8000/spareparts"
+                    class="flex items-center gap-3 pl-4 pr-3 py-2.5 text-sm text-gray-400 hover:bg-white/5 hover:text-yellow-400">
+                    <span class="w-8 h-8 flex items-center justify-center rounded-lg ">
+                        <i class="fas fa-boxes w-5 text-center "></i>
+                    </span>
+                    <span class="sidebar-text">Sparepart</span>
+                </a>
+
+                
+                <a href="http://127.0.0.1:8000/phone-trades"
+                    class="flex items-center gap-3 pl-4 pr-3 py-2.5 text-sm text-gray-400 hover:bg-white/5 hover:text-yellow-400">
+                    <span class="w-8 h-8 flex items-center justify-center rounded-lg ">
+                        <i class="fas fa-mobile-screen-button w-5 text-center "></i>
+                    </span>
+                    <span class="sidebar-text">Jual Beli HP</span>
+                </a>
+
+                
+                <div class="sidebar-text sidebar-section-title">LAPORAN</div>
+
+                <a href="http://127.0.0.1:8000/reports"
+                    class="flex items-center gap-3 pl-4 pr-3 py-2.5 text-sm text-gray-400 hover:bg-white/5 hover:text-yellow-400">
+                    <span class="w-8 h-8 flex items-center justify-center rounded-lg ">
+                        <i class="fas fa-file-alt w-5 text-center "></i>
+                    </span>
+                    <span class="sidebar-text">Laporan</span>
+                </a>
+
+                
+                                <div class="sidebar-text sidebar-section-title">MASTER DATA</div>
+                <a href="http://127.0.0.1:8000/admin"
+                    class="flex items-center gap-3 pl-4 pr-3 py-2.5 text-sm text-gray-400 hover:bg-white/5 hover:text-yellow-400">
+                    <span class="w-8 h-8 flex items-center justify-center rounded-lg ">
+                        <i class="fas fa-user-shield w-5 text-center "></i>
+                    </span>
+                    <span class="sidebar-text">Manajemen Users</span>
+                </a>
+                <a href="http://127.0.0.1:8000/settings"
+                    class="flex items-center gap-3 pl-4 pr-3 py-2.5 text-sm bg-gradient-to-r from-yellow-500/15 to-amber-500/5 text-yellow-400">
+                    <span class="w-8 h-8 flex items-center justify-center rounded-lg bg-yellow-500/20">
+                        <i class="fas fa-cog w-5 text-center text-yellow-400"></i>
+                    </span>
+                    <span class="sidebar-text">Pengaturan</span>
+                </a>
+
+                
+                <div class="sidebar-text sidebar-section-title">IMPORT, BACKUP & RESTORE</div>
+
+                <a href="http://127.0.0.1:8000/reports/import"
+                    class="flex items-center gap-3 pl-4 pr-3 py-2.5 text-sm text-gray-400 hover:bg-white/5 hover:text-yellow-400">
+                    <span class="w-8 h-8 flex items-center justify-center rounded-lg ">
+                        <i class="fas fa-upload w-5 text-center "></i>
+                    </span>
+                    <span class="sidebar-text">Import Data</span>
+                </a>
+
+                <a href="http://127.0.0.1:8000/data"
+                    class="flex items-center gap-3 pl-4 pr-3 py-2.5 text-sm text-gray-400 hover:bg-white/5 hover:text-yellow-400">
+                    <span class="w-8 h-8 flex items-center justify-center rounded-lg ">
+                        <i class="fas fa-database w-5 text-center "></i>
+                    </span>
+                    <span class="sidebar-text">Backup & Restore</span>
+                </a>
+                            </nav>
+
+        </aside>
+
+        
+        <aside x-show="sidebarMobileOpen" x-cloak
+            x-transition:enter="transition-opacity duration-100"
+            x-transition:enter-start="opacity-0"
+            x-transition:enter-end="opacity-100"
+            x-transition:leave="transition-opacity duration-75"
+            x-transition:leave-start="opacity-100"
+            x-transition:leave-end="opacity-0"
+            class="sidebar-mobile md:hidden fixed inset-y-0 left-0 z-40 w-64 bg-gradient-to-b from-gray-900 via-gray-950 to-black text-white flex flex-col border-r border-gray-800/50">
+
+            <div class="flex-shrink-0 flex items-center justify-between h-16 px-4 border-b border-gray-800">
+                <a href="http://127.0.0.1:8000/dashboard" class="flex items-center gap-3">
+                    <div class="brand-logo-wrap relative w-9 h-9 rounded-full flex-shrink-0">
+                        <div class="brand-logo-scene relative h-full w-full">
+                            <div class="pointer-events-none absolute -bottom-1.5 left-1/2 z-0 h-1.5 w-3/4 -translate-x-1/2 rounded-full bg-black/50 blur-sm"></div>
+                                                            <img src="http://127.0.0.1:8000/logo-display.png?v=1794223794" alt="Logo" decoding="async"
+                                    class="absolute inset-0 z-10 h-full w-full rounded-full object-cover"
+                                    onerror="this.onerror=null;this.src='http://127.0.0.1:8000/favicon.png';">
+                                                    </div>
+                    </div>
+                    <div>
+                        <span class="font-bold text-sm tracking-wider" style="color:var(--brand-title); text-shadow: 0 2px 6px color-mix(in srgb, var(--brand-title) 30%, transparent), 0 1px 2px rgba(0,0,0,0.5);">Juneo Phone</span>
+                        <p class="text-[9px] tracking-wide leading-none mt-0.5" style="color:var(--brand-title); opacity:0.8; text-shadow: 0 1px 3px color-mix(in srgb, var(--brand-title) 20%, transparent);">Service HP | Android & iPhone</p>
+                    </div>
+                </a>
+                <button @click="sidebarMobileOpen = false" title="Tutup" class="text-gray-500 hover:text-white">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+
+            <nav class="flex-1 overflow-y-auto py-4 px-0 space-y-0.5">
+
+                <div class="sidebar-section-title">MENU UTAMA</div>
+
+                <a href="http://127.0.0.1:8000/dashboard" @click="sidebarMobileOpen = false"
+                    class="flex items-center gap-3 pl-4 pr-3 py-2.5 text-sm text-gray-400 hover:bg-white/5 hover:text-yellow-400">
+                    <span class="w-8 h-8 flex items-center justify-center rounded-lg "><i class="fas fa-chart-pie w-5 text-center"></i></span> Dashboard
+                </a>
+                <a href="http://127.0.0.1:8000/customers" @click="sidebarMobileOpen = false"
+                    class="flex items-center gap-3 pl-4 pr-3 py-2.5 text-sm text-gray-400 hover:bg-white/5 hover:text-yellow-400">
+                    <span class="w-8 h-8 flex items-center justify-center rounded-lg "><i class="fas fa-users w-5 text-center"></i></span> Pelanggan
+                </a>
+                <a href="http://127.0.0.1:8000/services" @click="sidebarMobileOpen = false"
+                    class="flex items-center gap-3 pl-4 pr-3 py-2.5 text-sm text-gray-400 hover:bg-white/5 hover:text-yellow-400">
+                    <span class="w-8 h-8 flex items-center justify-center rounded-lg "><i class="fas fa-tools w-5 text-center"></i></span> Service
+                </a>
+                <a href="http://127.0.0.1:8000/biaya-harian" @click="sidebarMobileOpen = false"
+                    class="flex items-center gap-3 pl-4 pr-3 py-2.5 text-sm text-gray-400 hover:bg-white/5 hover:text-yellow-400">
+                    <span class="w-8 h-8 flex items-center justify-center rounded-lg "><i class="fas fa-wallet w-5 text-center"></i></span> Kebutuhan Pribadi
+                </a>
+                <div class="sidebar-section-title">STOK BARANG</div>
+                <a href="http://127.0.0.1:8000/spareparts" @click="sidebarMobileOpen = false"
+                    class="flex items-center gap-3 pl-4 pr-3 py-2.5 text-sm text-gray-400 hover:bg-white/5 hover:text-yellow-400">
+                    <span class="w-8 h-8 flex items-center justify-center rounded-lg "><i class="fas fa-boxes w-5 text-center"></i></span> Sparepart
+                </a>
+                <a href="http://127.0.0.1:8000/phone-trades" @click="sidebarMobileOpen = false"
+                    class="flex items-center gap-3 pl-4 pr-3 py-2.5 text-sm text-gray-400 hover:bg-white/5 hover:text-yellow-400">
+                    <span class="w-8 h-8 flex items-center justify-center rounded-lg "><i class="fas fa-mobile-screen-button w-5 text-center"></i></span> Jual Beli HP
+                </a>
+                <div class="sidebar-section-title">LAPORAN</div>
+
+                <a href="http://127.0.0.1:8000/reports" @click="sidebarMobileOpen = false"
+                    class="flex items-center gap-3 pl-4 pr-3 py-2.5 text-sm text-gray-400 hover:bg-white/5 hover:text-yellow-400">
+                    <span class="w-8 h-8 flex items-center justify-center rounded-lg "><i class="fas fa-file-alt w-5 text-center"></i></span> Laporan
+                </a>
+                                <div class="sidebar-section-title">MASTER DATA</div>
+                <a href="http://127.0.0.1:8000/admin" @click="sidebarMobileOpen = false"
+                    class="flex items-center gap-3 pl-4 pr-3 py-2.5 text-sm text-gray-400 hover:bg-white/5 hover:text-yellow-400">
+                    <span class="w-8 h-8 flex items-center justify-center rounded-lg "><i class="fas fa-user-shield w-5 text-center"></i></span> Manajemen Users
+                </a>
+                <a href="http://127.0.0.1:8000/settings" @click="sidebarMobileOpen = false"
+                    class="flex items-center gap-3 pl-4 pr-3 py-2.5 text-sm bg-gradient-to-r from-yellow-500/15 to-amber-500/5 text-yellow-400">
+                    <span class="w-8 h-8 flex items-center justify-center rounded-lg bg-yellow-500/20"><i class="fas fa-cog w-5 text-center"></i></span> Pengaturan
+                </a>
+                <div class="sidebar-section-title">PENGELOLAAN DATA</div>
+
+                <a href="http://127.0.0.1:8000/reports/import" @click="sidebarMobileOpen = false"
+                    class="flex items-center gap-3 pl-4 pr-3 py-2.5 text-sm text-gray-400 hover:bg-white/5 hover:text-yellow-400">
+                    <span class="w-8 h-8 flex items-center justify-center rounded-lg "><i class="fas fa-upload w-5 text-center"></i></span> Import Data
+                </a>
+
+                <a href="http://127.0.0.1:8000/data" @click="sidebarMobileOpen = false"
+                    class="flex items-center gap-3 pl-4 pr-3 py-2.5 text-sm text-gray-400 hover:bg-white/5 hover:text-yellow-400">
+                    <span class="w-8 h-8 flex items-center justify-center rounded-lg "><i class="fas fa-database w-5 text-center"></i></span> Backup & Restore
+                </a>
+                            </nav>
+
+        </aside>
+
+        
+        <div class="main-content-wrap flex-1 flex flex-col overflow-hidden">
+
+            
+            <header class="app-header h-14 bg-white/85 backdrop-blur-md border-b border-gray-200/80 shadow-[0_1px_2px_rgba(15,23,42,0.04)] flex items-center justify-between px-4 lg:px-6 sticky top-0 z-20">
+                <div class="flex items-center gap-3">
+                    <button @click="window.innerWidth < 768 ? sidebarMobileOpen = !sidebarMobileOpen : sidebarOpen = !sidebarOpen"
+                        class="p-2 -ml-2 rounded-lg text-gray-500 hover:text-yellow-600 hover:bg-yellow-50 transition-colors">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                    <h2 class="text-base lg:text-lg font-semibold text-gray-800 flex items-center gap-2">
+                        <span class="truncate">Pengaturan</span>
+                    </h2>
+                </div>
+
+                <div class="flex items-center gap-3 sm:gap-4">
+                    <button type="button" @click="toggleDark()"
+                        :title="darkMode ? 'Ganti ke mode terang' : 'Ganti ke mode gelap'"
+                        :aria-label="darkMode ? 'Ganti ke mode terang' : 'Ganti ke mode gelap'"
+                        class="theme-toggle">
+                        <i class="fas fa-sun" x-show="darkMode" x-cloak></i>
+                        <i class="fas fa-moon" x-show="!darkMode" x-cloak></i>
+                    </button>
+                    <div class="relative" @click.outside="userMenuOpen = false">
+                        <button @click="userMenuOpen = !userMenuOpen"
+                            class="flex items-center gap-2 text-sm text-gray-700 hover:text-yellow-600">
+                            <div class="w-8 h-8 rounded-full overflow-hidden bg-gradient-to-br from-yellow-500 to-amber-600 flex items-center justify-center text-white text-sm font-bold shadow-md">
+                                                                    S
+                                                            </div>
+                            <span class="hidden sm:block font-medium">Super Admin</span>
+                            <i class="fas fa-chevron-down text-xs text-gray-400"></i>
+                        </button>
+
+                        <div x-show="userMenuOpen" x-cloak
+                            x-transition:enter="transition-opacity duration-100"
+                            x-transition:enter-start="opacity-0"
+                            x-transition:enter-end="opacity-100"
+                            x-transition:leave="transition-opacity duration-75"
+                            x-transition:leave-start="opacity-100"
+                            x-transition:leave-end="opacity-0"
+                            class="absolute right-0 mt-2 w-48 bg-white border border-gray-200/80 rounded-2xl shadow-xl shadow-gray-900/10 py-1 z-50 overflow-hidden">
+                            <div class="px-4 py-2.5 border-b border-gray-100 flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-full overflow-hidden bg-gradient-to-br from-yellow-100 to-amber-100 flex-shrink-0">
+                                                                            <div class="w-full h-full flex items-center justify-center text-sm font-bold text-yellow-600">
+                                            S
+                                        </div>
+                                                                    </div>
+                                <div>
+                                    <p class="text-sm font-medium text-gray-900">Super Admin</p>
+                                    <p class="text-xs text-yellow-600 capitalize">superadmin</p>
+                                </div>
+                            </div>
+                            <a href="http://127.0.0.1:8000/profile" @click="userMenuOpen = false"
+                                class="w-full text-left px-4 py-2.5 text-sm text-gray-700 hover:bg-yellow-50 flex items-center gap-2">
+                                <i class="fas fa-user-circle text-yellow-600"></i> Profil
+                            </a>
+                            <button @click="confirmLogout = true; userMenuOpen = false"
+                                class="w-full text-left px-4 py-2.5 text-sm text-red-600 hover:bg-red-50 flex items-center gap-2">
+                                <i class="fas fa-sign-out-alt"></i> Logout
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            
+            <main class="app-main flex-1 overflow-y-auto px-4 pb-4 pt-3 lg:px-6 lg:pb-6 lg:pt-4 bg-gray-50">
+                
+                
+                
+                
+                <div x-show="pageLoaded" x-cloak>
+                    <div class="max-w-2xl mx-auto">
+    <div class="bg-white border border-gray-200 rounded-xl shadow-sm p-6">
+        <form method="POST" action="http://127.0.0.1:8000/settings" enctype="multipart/form-data" x-data="{
+            loading: false,
+            previewLogo: null,
+        }" @submit="loading = true">
+            <input type="hidden" name="_token" value="QcGHJCnlFiAsgxt43r8e9jbu6x8B2EgWXzTn2cXW" autocomplete="off">            <input type="hidden" name="_method" value="PUT">
+            <div class="space-y-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Logo</label>
+                    <div class="flex items-start gap-4">
+                        <div class="w-20 h-20 rounded-full overflow-hidden flex items-center justify-center bg-gray-50 flex-shrink-0 ring-1 ring-amber-200 shadow-lg shadow-amber-500/20">
+                            <template x-if="!previewLogo">
+                                                                    <img src="http://127.0.0.1:8000/logo-display.png?v=1794223794" alt="Logo" class="w-full h-full object-cover">
+                                                            </template>
+                            <template x-if="previewLogo">
+                                <img :src="previewLogo" alt="Preview" class="w-full h-full object-cover">
+                            </template>
+                        </div>
+                        <div class="flex-1">
+                            <input type="file" name="logo" accept="image/jpeg,image/png,image/svg+xml"
+                                @change="previewLogo = URL.createObjectURL($event.target.files[0])"
+                                class="w-full px-4 py-2.5 bg-white border border-gray-200 rounded-lg focus:ring-2 focus:ring-yellow-500/30 text-gray-700 outline-none ">
+                            <p class="text-xs text-gray-500 mt-1">Format: JPG, PNG, SVG. Maks 2MB. Biarkan kosong jika tidak diubah.</p>
+                                                    </div>
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Nama</label>
+                    <input type="text" name="nama_toko" value="Juneo Phone"
+                        class="w-full px-4 py-2.5 bg-white border border-gray-200 rounded-lg focus:ring-2 focus:ring-yellow-500/30 focus:border-yellow-500 text-gray-900 outline-none">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Subtitle</label>
+                    <input type="text" name="subtitle" value="Service Hp Android &amp; iPhone"
+                        class="w-full px-4 py-2.5 bg-white border border-gray-200 rounded-lg focus:ring-2 focus:ring-yellow-500/30 focus:border-yellow-500 text-gray-900 outline-none"
+                        placeholder="Service Hp Android & iPhone">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Alamat</label>
+                    <textarea name="alamat" rows="2"
+                        class="w-full px-4 py-2.5 bg-white border border-gray-200 rounded-lg focus:ring-2 focus:ring-yellow-500/30 focus:border-yellow-500 text-gray-900 outline-none">Jl. Jepara - Bangsri KM. 11 Ds Sekuro RT. 022/005
+Mlonggo - Jepara, 59452</textarea>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Telepon</label>
+                    <input type="text" name="telepon" value="085320007879"
+                        class="w-full px-4 py-2.5 bg-white border border-gray-200 rounded-lg focus:ring-2 focus:ring-yellow-500/30 focus:border-yellow-500 text-gray-900 outline-none">
+                </div>
+            </div>
+
+        
+        <div class="mt-6">
+                <div class="flex items-center gap-2 mb-3">
+                    <div class="w-1 h-5 bg-orange-500 rounded-full"></div>
+                    <span class="text-xs font-semibold text-gray-500 uppercase tracking-wider">Kebutuhan Pribadi (Default)</span>
+                </div>
+                <p class="text-xs text-gray-500 mb-4">Nominal default Kebutuhan Pribadi yang dipakai di halaman Kebutuhan Pribadi. Bisa diubah per hari di halaman tersebut. Kosongkan kolom bila tidak ada nominal.</p>
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Bank Jago</label>
+                        <input type="text" inputmode="numeric" name="biaya_bank_jago"
+                            value=""
+                            class="w-full px-4 py-2.5 bg-white border border-gray-200 rounded-lg focus:ring-2 focus:ring-yellow-500/30 focus:border-yellow-500 text-gray-900 outline-none text-right"
+                            oninput="this.value = this.value.replace(/\D/g, '').replace(/\B(?=(\d{3})+(?!\d))/g, '.')">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Fee Edi</label>
+                        <input type="text" inputmode="numeric" name="biaya_fee_edi"
+                            value=""
+                            class="w-full px-4 py-2.5 bg-white border border-gray-200 rounded-lg focus:ring-2 focus:ring-yellow-500/30 focus:border-yellow-500 text-gray-900 outline-none text-right"
+                            oninput="this.value = this.value.replace(/\D/g, '').replace(/\B(?=(\d{3})+(?!\d))/g, '.')">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Fee Nur</label>
+                        <input type="text" inputmode="numeric" name="biaya_fee_nur"
+                            value=""
+                            class="w-full px-4 py-2.5 bg-white border border-gray-200 rounded-lg focus:ring-2 focus:ring-yellow-500/30 focus:border-yellow-500 text-gray-900 outline-none text-right"
+                            oninput="this.value = this.value.replace(/\D/g, '').replace(/\B(?=(\d{3})+(?!\d))/g, '.')">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Lainnya</label>
+                        <input type="text" inputmode="numeric" name="biaya_lainnya"
+                            value=""
+                            class="w-full px-4 py-2.5 bg-white border border-gray-200 rounded-lg focus:ring-2 focus:ring-yellow-500/30 focus:border-yellow-500 text-gray-900 outline-none text-right"
+                            oninput="this.value = this.value.replace(/\D/g, '').replace(/\B(?=(\d{3})+(?!\d))/g, '.')">
+                    </div>
+                </div>
+            </div>
+
+            
+            <div class="mt-6">
+                <div class="flex items-center gap-2 mb-3">
+                    <div class="w-1 h-5 bg-purple-500 rounded-full"></div>
+                    <span class="text-xs font-semibold text-gray-500 uppercase tracking-wider">Pengaturan Nota</span>
+                </div>
+                <p class="text-xs text-gray-500 mb-4">Data yang akan tampil di nota cetak / preview service.</p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">No. HP (Nota)</label>
+                        <input type="text" name="nota_telepon" value="085320007879"
+                            class="w-full px-4 py-2.5 bg-white border border-gray-200 rounded-lg focus:ring-2 focus:ring-yellow-500/30 focus:border-yellow-500 text-gray-900 outline-none"
+                            placeholder="08xxxxxxxxx">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">No. Rekening</label>
+                        <input type="text" name="nota_rekening" value="2470703167 a.n Ressa Aditya (BCA)"
+                            class="w-full px-4 py-2.5 bg-white border border-gray-200 rounded-lg focus:ring-2 focus:ring-yellow-500/30 focus:border-yellow-500 text-gray-900 outline-none"
+                            placeholder="BCA 1234567890 a.n. Juneo Phone">
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-6 pt-4 border-t border-gray-100">
+                <button type="submit" :disabled="loading"
+                    class="px-4 py-2 bg-gradient-to-r from-yellow-500 to-amber-500 hover:from-yellow-400 hover:to-amber-400 text-white font-medium rounded-lg flex items-center gap-2 shadow-sm shadow-yellow-500/25 disabled:opacity-50 disabled:cursor-not-allowed">
+                    <i x-show="!loading" class="fas fa-save"></i>
+                    <i x-show="loading" class="fas fa-spinner fa-spin"></i>
+                    <span x-text="loading ? 'Menyimpan...' : 'Simpan'"></span>
+                </button>
+            </div>
+        </form>
+
+        
+        <div class="mt-6 hidden">
+            <div class="flex items-center gap-2 mb-3">
+                <div class="w-1 h-5 bg-yellow-500 rounded-full"></div>
+                <span class="text-xs font-semibold text-gray-500 uppercase tracking-wider">Jenis Kerusakan</span>
+            </div>
+            <p class="text-sm text-gray-500 mb-3">Kelola daftar jenis kerusakan HP yang muncul di form Service. Data akan tersimpan otomatis di database.</p>
+
+            
+            <div id="damage-list" class="flex flex-wrap gap-1.5 mb-4 ">
+                                <div class="group inline-flex items-center gap-1 px-2.5 py-1 bg-gray-100 text-gray-700 rounded-full text-xs">
+                    <span>Reball CPU</span>
+                    <button type="button"
+                        @click="confirmDelete = { url: 'http://127.0.0.1:8000/settings/damage-categories/2', message: 'Hapus jenis kerusakan ini?' }"
+                        class="text-gray-400 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity"
+                        title="Hapus">
+                        <i class="fas fa-times text-[10px]"></i>
+                    </button>
+                </div>
+                                <div class="group inline-flex items-center gap-1 px-2.5 py-1 bg-gray-100 text-gray-700 rounded-full text-xs">
+                    <span>Tombol</span>
+                    <button type="button"
+                        @click="confirmDelete = { url: 'http://127.0.0.1:8000/settings/damage-categories/3', message: 'Hapus jenis kerusakan ini?' }"
+                        class="text-gray-400 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity"
+                        title="Hapus">
+                        <i class="fas fa-times text-[10px]"></i>
+                    </button>
+                </div>
+                                <div class="group inline-flex items-center gap-1 px-2.5 py-1 bg-gray-100 text-gray-700 rounded-full text-xs">
+                    <span>Ganti Baterai</span>
+                    <button type="button"
+                        @click="confirmDelete = { url: 'http://127.0.0.1:8000/settings/damage-categories/4', message: 'Hapus jenis kerusakan ini?' }"
+                        class="text-gray-400 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity"
+                        title="Hapus">
+                        <i class="fas fa-times text-[10px]"></i>
+                    </button>
+                </div>
+                                <div class="group inline-flex items-center gap-1 px-2.5 py-1 bg-gray-100 text-gray-700 rounded-full text-xs">
+                    <span>Setting</span>
+                    <button type="button"
+                        @click="confirmDelete = { url: 'http://127.0.0.1:8000/settings/damage-categories/5', message: 'Hapus jenis kerusakan ini?' }"
+                        class="text-gray-400 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity"
+                        title="Hapus">
+                        <i class="fas fa-times text-[10px]"></i>
+                    </button>
+                </div>
+                                <div class="group inline-flex items-center gap-1 px-2.5 py-1 bg-gray-100 text-gray-700 rounded-full text-xs">
+                    <span>Blank</span>
+                    <button type="button"
+                        @click="confirmDelete = { url: 'http://127.0.0.1:8000/settings/damage-categories/6', message: 'Hapus jenis kerusakan ini?' }"
+                        class="text-gray-400 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity"
+                        title="Hapus">
+                        <i class="fas fa-times text-[10px]"></i>
+                    </button>
+                </div>
+                                <div class="group inline-flex items-center gap-1 px-2.5 py-1 bg-gray-100 text-gray-700 rounded-full text-xs">
+                    <span>Jasa Pasang LCD</span>
+                    <button type="button"
+                        @click="confirmDelete = { url: 'http://127.0.0.1:8000/settings/damage-categories/7', message: 'Hapus jenis kerusakan ini?' }"
+                        class="text-gray-400 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity"
+                        title="Hapus">
+                        <i class="fas fa-times text-[10px]"></i>
+                    </button>
+                </div>
+                                <div class="group inline-flex items-center gap-1 px-2.5 py-1 bg-gray-100 text-gray-700 rounded-full text-xs">
+                    <span>Soket LCD</span>
+                    <button type="button"
+                        @click="confirmDelete = { url: 'http://127.0.0.1:8000/settings/damage-categories/8', message: 'Hapus jenis kerusakan ini?' }"
+                        class="text-gray-400 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity"
+                        title="Hapus">
+                        <i class="fas fa-times text-[10px]"></i>
+                    </button>
+                </div>
+                                <div class="group inline-flex items-center gap-1 px-2.5 py-1 bg-gray-100 text-gray-700 rounded-full text-xs">
+                    <span>Ganti LCD</span>
+                    <button type="button"
+                        @click="confirmDelete = { url: 'http://127.0.0.1:8000/settings/damage-categories/9', message: 'Hapus jenis kerusakan ini?' }"
+                        class="text-gray-400 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity"
+                        title="Hapus">
+                        <i class="fas fa-times text-[10px]"></i>
+                    </button>
+                </div>
+                                <div class="group inline-flex items-center gap-1 px-2.5 py-1 bg-gray-100 text-gray-700 rounded-full text-xs">
+                    <span>Fuse</span>
+                    <button type="button"
+                        @click="confirmDelete = { url: 'http://127.0.0.1:8000/settings/damage-categories/10', message: 'Hapus jenis kerusakan ini?' }"
+                        class="text-gray-400 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity"
+                        title="Hapus">
+                        <i class="fas fa-times text-[10px]"></i>
+                    </button>
+                </div>
+                                <div class="group inline-flex items-center gap-1 px-2.5 py-1 bg-gray-100 text-gray-700 rounded-full text-xs">
+                    <span>Blank, Keypad</span>
+                    <button type="button"
+                        @click="confirmDelete = { url: 'http://127.0.0.1:8000/settings/damage-categories/11', message: 'Hapus jenis kerusakan ini?' }"
+                        class="text-gray-400 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity"
+                        title="Hapus">
+                        <i class="fas fa-times text-[10px]"></i>
+                    </button>
+                </div>
+                                <div class="group inline-flex items-center gap-1 px-2.5 py-1 bg-gray-100 text-gray-700 rounded-full text-xs">
+                    <span>Unblock Imei</span>
+                    <button type="button"
+                        @click="confirmDelete = { url: 'http://127.0.0.1:8000/settings/damage-categories/12', message: 'Hapus jenis kerusakan ini?' }"
+                        class="text-gray-400 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity"
+                        title="Hapus">
+                        <i class="fas fa-times text-[10px]"></i>
+                    </button>
+                </div>
+                                <div class="group inline-flex items-center gap-1 px-2.5 py-1 bg-gray-100 text-gray-700 rounded-full text-xs">
+                    <span>Unblock Imei 3 Bulan</span>
+                    <button type="button"
+                        @click="confirmDelete = { url: 'http://127.0.0.1:8000/settings/damage-categories/13', message: 'Hapus jenis kerusakan ini?' }"
+                        class="text-gray-400 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity"
+                        title="Hapus">
+                        <i class="fas fa-times text-[10px]"></i>
+                    </button>
+                </div>
+                                <div class="group inline-flex items-center gap-1 px-2.5 py-1 bg-gray-100 text-gray-700 rounded-full text-xs">
+                    <span>Ganti Baterai</span>
+                    <button type="button"
+                        @click="confirmDelete = { url: 'http://127.0.0.1:8000/settings/damage-categories/14', message: 'Hapus jenis kerusakan ini?' }"
+                        class="text-gray-400 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity"
+                        title="Hapus">
+                        <i class="fas fa-times text-[10px]"></i>
+                    </button>
+                </div>
+                                <div class="group inline-flex items-center gap-1 px-2.5 py-1 bg-gray-100 text-gray-700 rounded-full text-xs">
+                    <span>Jalur Cas</span>
+                    <button type="button"
+                        @click="confirmDelete = { url: 'http://127.0.0.1:8000/settings/damage-categories/15', message: 'Hapus jenis kerusakan ini?' }"
+                        class="text-gray-400 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity"
+                        title="Hapus">
+                        <i class="fas fa-times text-[10px]"></i>
+                    </button>
+                </div>
+                                <div class="group inline-flex items-center gap-1 px-2.5 py-1 bg-gray-100 text-gray-700 rounded-full text-xs">
+                    <span>Setting WA</span>
+                    <button type="button"
+                        @click="confirmDelete = { url: 'http://127.0.0.1:8000/settings/damage-categories/16', message: 'Hapus jenis kerusakan ini?' }"
+                        class="text-gray-400 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity"
+                        title="Hapus">
+                        <i class="fas fa-times text-[10px]"></i>
+                    </button>
+                </div>
+                                <div class="group inline-flex items-center gap-1 px-2.5 py-1 bg-gray-100 text-gray-700 rounded-full text-xs">
+                    <span>Iklan</span>
+                    <button type="button"
+                        @click="confirmDelete = { url: 'http://127.0.0.1:8000/settings/damage-categories/17', message: 'Hapus jenis kerusakan ini?' }"
+                        class="text-gray-400 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity"
+                        title="Hapus">
+                        <i class="fas fa-times text-[10px]"></i>
+                    </button>
+                </div>
+                                <div class="group inline-flex items-center gap-1 px-2.5 py-1 bg-gray-100 text-gray-700 rounded-full text-xs">
+                    <span>Antena, Sensor, Earpiece</span>
+                    <button type="button"
+                        @click="confirmDelete = { url: 'http://127.0.0.1:8000/settings/damage-categories/18', message: 'Hapus jenis kerusakan ini?' }"
+                        class="text-gray-400 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity"
+                        title="Hapus">
+                        <i class="fas fa-times text-[10px]"></i>
+                    </button>
+                </div>
+                                <div class="group inline-flex items-center gap-1 px-2.5 py-1 bg-gray-100 text-gray-700 rounded-full text-xs">
+                    <span>Jasa Pasang Baterai</span>
+                    <button type="button"
+                        @click="confirmDelete = { url: 'http://127.0.0.1:8000/settings/damage-categories/19', message: 'Hapus jenis kerusakan ini?' }"
+                        class="text-gray-400 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity"
+                        title="Hapus">
+                        <i class="fas fa-times text-[10px]"></i>
+                    </button>
+                </div>
+                                <div class="group inline-flex items-center gap-1 px-2.5 py-1 bg-gray-100 text-gray-700 rounded-full text-xs">
+                    <span>Ganti Mic</span>
+                    <button type="button"
+                        @click="confirmDelete = { url: 'http://127.0.0.1:8000/settings/damage-categories/20', message: 'Hapus jenis kerusakan ini?' }"
+                        class="text-gray-400 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity"
+                        title="Hapus">
+                        <i class="fas fa-times text-[10px]"></i>
+                    </button>
+                </div>
+                                <div class="group inline-flex items-center gap-1 px-2.5 py-1 bg-gray-100 text-gray-700 rounded-full text-xs">
+                    <span>Matot, Reball CPU</span>
+                    <button type="button"
+                        @click="confirmDelete = { url: 'http://127.0.0.1:8000/settings/damage-categories/21', message: 'Hapus jenis kerusakan ini?' }"
+                        class="text-gray-400 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity"
+                        title="Hapus">
+                        <i class="fas fa-times text-[10px]"></i>
+                    </button>
+                </div>
+                                <div class="group inline-flex items-center gap-1 px-2.5 py-1 bg-gray-100 text-gray-700 rounded-full text-xs">
+                    <span>Konektor Cas</span>
+                    <button type="button"
+                        @click="confirmDelete = { url: 'http://127.0.0.1:8000/settings/damage-categories/22', message: 'Hapus jenis kerusakan ini?' }"
+                        class="text-gray-400 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity"
+                        title="Hapus">
+                        <i class="fas fa-times text-[10px]"></i>
+                    </button>
+                </div>
+                                <div class="group inline-flex items-center gap-1 px-2.5 py-1 bg-gray-100 text-gray-700 rounded-full text-xs">
+                    <span>Baterai No Teg, Swicth</span>
+                    <button type="button"
+                        @click="confirmDelete = { url: 'http://127.0.0.1:8000/settings/damage-categories/23', message: 'Hapus jenis kerusakan ini?' }"
+                        class="text-gray-400 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity"
+                        title="Hapus">
+                        <i class="fas fa-times text-[10px]"></i>
+                    </button>
+                </div>
+                                <div class="group inline-flex items-center gap-1 px-2.5 py-1 bg-gray-100 text-gray-700 rounded-full text-xs">
+                    <span>Ganti PCB</span>
+                    <button type="button"
+                        @click="confirmDelete = { url: 'http://127.0.0.1:8000/settings/damage-categories/24', message: 'Hapus jenis kerusakan ini?' }"
+                        class="text-gray-400 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity"
+                        title="Hapus">
+                        <i class="fas fa-times text-[10px]"></i>
+                    </button>
+                </div>
+                                <div class="group inline-flex items-center gap-1 px-2.5 py-1 bg-gray-100 text-gray-700 rounded-full text-xs">
+                    <span>Ganti Baterai Bekas</span>
+                    <button type="button"
+                        @click="confirmDelete = { url: 'http://127.0.0.1:8000/settings/damage-categories/25', message: 'Hapus jenis kerusakan ini?' }"
+                        class="text-gray-400 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity"
+                        title="Hapus">
+                        <i class="fas fa-times text-[10px]"></i>
+                    </button>
+                </div>
+                                <div class="group inline-flex items-center gap-1 px-2.5 py-1 bg-gray-100 text-gray-700 rounded-full text-xs">
+                    <span>Switch</span>
+                    <button type="button"
+                        @click="confirmDelete = { url: 'http://127.0.0.1:8000/settings/damage-categories/26', message: 'Hapus jenis kerusakan ini?' }"
+                        class="text-gray-400 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity"
+                        title="Hapus">
+                        <i class="fas fa-times text-[10px]"></i>
+                    </button>
+                </div>
+                                <div class="group inline-flex items-center gap-1 px-2.5 py-1 bg-gray-100 text-gray-700 rounded-full text-xs">
+                    <span>Mati Total Short</span>
+                    <button type="button"
+                        @click="confirmDelete = { url: 'http://127.0.0.1:8000/settings/damage-categories/27', message: 'Hapus jenis kerusakan ini?' }"
+                        class="text-gray-400 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity"
+                        title="Hapus">
+                        <i class="fas fa-times text-[10px]"></i>
+                    </button>
+                </div>
+                                <div class="group inline-flex items-center gap-1 px-2.5 py-1 bg-gray-100 text-gray-700 rounded-full text-xs">
+                    <span>Mati Total Backlight</span>
+                    <button type="button"
+                        @click="confirmDelete = { url: 'http://127.0.0.1:8000/settings/damage-categories/28', message: 'Hapus jenis kerusakan ini?' }"
+                        class="text-gray-400 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity"
+                        title="Hapus">
+                        <i class="fas fa-times text-[10px]"></i>
+                    </button>
+                </div>
+                                <div class="group inline-flex items-center gap-1 px-2.5 py-1 bg-gray-100 text-gray-700 rounded-full text-xs">
+                    <span>Fuse, Keypad</span>
+                    <button type="button"
+                        @click="confirmDelete = { url: 'http://127.0.0.1:8000/settings/damage-categories/29', message: 'Hapus jenis kerusakan ini?' }"
+                        class="text-gray-400 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity"
+                        title="Hapus">
+                        <i class="fas fa-times text-[10px]"></i>
+                    </button>
+                </div>
+                                <div class="group inline-flex items-center gap-1 px-2.5 py-1 bg-gray-100 text-gray-700 rounded-full text-xs">
+                    <span>Ganti Flexible Board</span>
+                    <button type="button"
+                        @click="confirmDelete = { url: 'http://127.0.0.1:8000/settings/damage-categories/30', message: 'Hapus jenis kerusakan ini?' }"
+                        class="text-gray-400 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity"
+                        title="Hapus">
+                        <i class="fas fa-times text-[10px]"></i>
+                    </button>
+                </div>
+                                <div class="group inline-flex items-center gap-1 px-2.5 py-1 bg-gray-100 text-gray-700 rounded-full text-xs">
+                    <span>Lem Ulang LCD</span>
+                    <button type="button"
+                        @click="confirmDelete = { url: 'http://127.0.0.1:8000/settings/damage-categories/31', message: 'Hapus jenis kerusakan ini?' }"
+                        class="text-gray-400 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity"
+                        title="Hapus">
+                        <i class="fas fa-times text-[10px]"></i>
+                    </button>
+                </div>
+                                <div class="group inline-flex items-center gap-1 px-2.5 py-1 bg-gray-100 text-gray-700 rounded-full text-xs">
+                    <span>Icon Headset, Lemot</span>
+                    <button type="button"
+                        @click="confirmDelete = { url: 'http://127.0.0.1:8000/settings/damage-categories/32', message: 'Hapus jenis kerusakan ini?' }"
+                        class="text-gray-400 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity"
+                        title="Hapus">
+                        <i class="fas fa-times text-[10px]"></i>
+                    </button>
+                </div>
+                                <div class="group inline-flex items-center gap-1 px-2.5 py-1 bg-gray-100 text-gray-700 rounded-full text-xs">
+                    <span>Move Data</span>
+                    <button type="button"
+                        @click="confirmDelete = { url: 'http://127.0.0.1:8000/settings/damage-categories/33', message: 'Hapus jenis kerusakan ini?' }"
+                        class="text-gray-400 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity"
+                        title="Hapus">
+                        <i class="fas fa-times text-[10px]"></i>
+                    </button>
+                </div>
+                                <div class="group inline-flex items-center gap-1 px-2.5 py-1 bg-gray-100 text-gray-700 rounded-full text-xs">
+                    <span>Matot</span>
+                    <button type="button"
+                        @click="confirmDelete = { url: 'http://127.0.0.1:8000/settings/damage-categories/34', message: 'Hapus jenis kerusakan ini?' }"
+                        class="text-gray-400 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity"
+                        title="Hapus">
+                        <i class="fas fa-times text-[10px]"></i>
+                    </button>
+                </div>
+                                <div class="group inline-flex items-center gap-1 px-2.5 py-1 bg-gray-100 text-gray-700 rounded-full text-xs">
+                    <span>Ganti Baterai, PCB</span>
+                    <button type="button"
+                        @click="confirmDelete = { url: 'http://127.0.0.1:8000/settings/damage-categories/36', message: 'Hapus jenis kerusakan ini?' }"
+                        class="text-gray-400 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity"
+                        title="Hapus">
+                        <i class="fas fa-times text-[10px]"></i>
+                    </button>
+                </div>
+                                <div class="group inline-flex items-center gap-1 px-2.5 py-1 bg-gray-100 text-gray-700 rounded-full text-xs">
+                    <span>Konektor Kotor</span>
+                    <button type="button"
+                        @click="confirmDelete = { url: 'http://127.0.0.1:8000/settings/damage-categories/37', message: 'Hapus jenis kerusakan ini?' }"
+                        class="text-gray-400 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity"
+                        title="Hapus">
+                        <i class="fas fa-times text-[10px]"></i>
+                    </button>
+                </div>
+                                <div class="group inline-flex items-center gap-1 px-2.5 py-1 bg-gray-100 text-gray-700 rounded-full text-xs">
+                    <span>Soket Baterai Lepas</span>
+                    <button type="button"
+                        @click="confirmDelete = { url: 'http://127.0.0.1:8000/settings/damage-categories/38', message: 'Hapus jenis kerusakan ini?' }"
+                        class="text-gray-400 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity"
+                        title="Hapus">
+                        <i class="fas fa-times text-[10px]"></i>
+                    </button>
+                </div>
+                                <div class="group inline-flex items-center gap-1 px-2.5 py-1 bg-gray-100 text-gray-700 rounded-full text-xs">
+                    <span>Ganti Konektor Cas</span>
+                    <button type="button"
+                        @click="confirmDelete = { url: 'http://127.0.0.1:8000/settings/damage-categories/39', message: 'Hapus jenis kerusakan ini?' }"
+                        class="text-gray-400 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity"
+                        title="Hapus">
+                        <i class="fas fa-times text-[10px]"></i>
+                    </button>
+                </div>
+                                <div class="group inline-flex items-center gap-1 px-2.5 py-1 bg-gray-100 text-gray-700 rounded-full text-xs">
+                    <span>Repair IC eMMC</span>
+                    <button type="button"
+                        @click="confirmDelete = { url: 'http://127.0.0.1:8000/settings/damage-categories/40', message: 'Hapus jenis kerusakan ini?' }"
+                        class="text-gray-400 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity"
+                        title="Hapus">
+                        <i class="fas fa-times text-[10px]"></i>
+                    </button>
+                </div>
+                                <div class="group inline-flex items-center gap-1 px-2.5 py-1 bg-gray-100 text-gray-700 rounded-full text-xs">
+                    <span>Ganti Backglass</span>
+                    <button type="button"
+                        @click="confirmDelete = { url: 'http://127.0.0.1:8000/settings/damage-categories/41', message: 'Hapus jenis kerusakan ini?' }"
+                        class="text-gray-400 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity"
+                        title="Hapus">
+                        <i class="fas fa-times text-[10px]"></i>
+                    </button>
+                </div>
+                                <div class="group inline-flex items-center gap-1 px-2.5 py-1 bg-gray-100 text-gray-700 rounded-full text-xs">
+                    <span>Tempered Glass</span>
+                    <button type="button"
+                        @click="confirmDelete = { url: 'http://127.0.0.1:8000/settings/damage-categories/42', message: 'Hapus jenis kerusakan ini?' }"
+                        class="text-gray-400 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity"
+                        title="Hapus">
+                        <i class="fas fa-times text-[10px]"></i>
+                    </button>
+                </div>
+                                <div class="group inline-flex items-center gap-1 px-2.5 py-1 bg-gray-100 text-gray-700 rounded-full text-xs">
+                    <span>Ganti LCD + TG</span>
+                    <button type="button"
+                        @click="confirmDelete = { url: 'http://127.0.0.1:8000/settings/damage-categories/43', message: 'Hapus jenis kerusakan ini?' }"
+                        class="text-gray-400 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity"
+                        title="Hapus">
+                        <i class="fas fa-times text-[10px]"></i>
+                    </button>
+                </div>
+                                <div class="group inline-flex items-center gap-1 px-2.5 py-1 bg-gray-100 text-gray-700 rounded-full text-xs">
+                    <span>Reset</span>
+                    <button type="button"
+                        @click="confirmDelete = { url: 'http://127.0.0.1:8000/settings/damage-categories/44', message: 'Hapus jenis kerusakan ini?' }"
+                        class="text-gray-400 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity"
+                        title="Hapus">
+                        <i class="fas fa-times text-[10px]"></i>
+                    </button>
+                </div>
+                                <div class="group inline-flex items-center gap-1 px-2.5 py-1 bg-gray-100 text-gray-700 rounded-full text-xs">
+                    <span>Backlight</span>
+                    <button type="button"
+                        @click="confirmDelete = { url: 'http://127.0.0.1:8000/settings/damage-categories/45', message: 'Hapus jenis kerusakan ini?' }"
+                        class="text-gray-400 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity"
+                        title="Hapus">
+                        <i class="fas fa-times text-[10px]"></i>
+                    </button>
+                </div>
+                                <div class="group inline-flex items-center gap-1 px-2.5 py-1 bg-gray-100 text-gray-700 rounded-full text-xs">
+                    <span>FRP</span>
+                    <button type="button"
+                        @click="confirmDelete = { url: 'http://127.0.0.1:8000/settings/damage-categories/46', message: 'Hapus jenis kerusakan ini?' }"
+                        class="text-gray-400 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity"
+                        title="Hapus">
+                        <i class="fas fa-times text-[10px]"></i>
+                    </button>
+                </div>
+                                <div class="group inline-flex items-center gap-1 px-2.5 py-1 bg-gray-100 text-gray-700 rounded-full text-xs">
+                    <span>Mati Total</span>
+                    <button type="button"
+                        @click="confirmDelete = { url: 'http://127.0.0.1:8000/settings/damage-categories/47', message: 'Hapus jenis kerusakan ini?' }"
+                        class="text-gray-400 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity"
+                        title="Hapus">
+                        <i class="fas fa-times text-[10px]"></i>
+                    </button>
+                </div>
+                                <div class="group inline-flex items-center gap-1 px-2.5 py-1 bg-gray-100 text-gray-700 rounded-full text-xs">
+                    <span>Lupa Pola/Pin</span>
+                    <button type="button"
+                        @click="confirmDelete = { url: 'http://127.0.0.1:8000/settings/damage-categories/48', message: 'Hapus jenis kerusakan ini?' }"
+                        class="text-gray-400 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity"
+                        title="Hapus">
+                        <i class="fas fa-times text-[10px]"></i>
+                    </button>
+                </div>
+                                <div class="group inline-flex items-center gap-1 px-2.5 py-1 bg-gray-100 text-gray-700 rounded-full text-xs">
+                    <span>Speaker</span>
+                    <button type="button"
+                        @click="confirmDelete = { url: 'http://127.0.0.1:8000/settings/damage-categories/49', message: 'Hapus jenis kerusakan ini?' }"
+                        class="text-gray-400 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity"
+                        title="Hapus">
+                        <i class="fas fa-times text-[10px]"></i>
+                    </button>
+                </div>
+                                <div class="group inline-flex items-center gap-1 px-2.5 py-1 bg-gray-100 text-gray-700 rounded-full text-xs">
+                    <span>Cleaning</span>
+                    <button type="button"
+                        @click="confirmDelete = { url: 'http://127.0.0.1:8000/settings/damage-categories/50', message: 'Hapus jenis kerusakan ini?' }"
+                        class="text-gray-400 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity"
+                        title="Hapus">
+                        <i class="fas fa-times text-[10px]"></i>
+                    </button>
+                </div>
+                                <div class="group inline-flex items-center gap-1 px-2.5 py-1 bg-gray-100 text-gray-700 rounded-full text-xs">
+                    <span>Modul Kamera Depan</span>
+                    <button type="button"
+                        @click="confirmDelete = { url: 'http://127.0.0.1:8000/settings/damage-categories/51', message: 'Hapus jenis kerusakan ini?' }"
+                        class="text-gray-400 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity"
+                        title="Hapus">
+                        <i class="fas fa-times text-[10px]"></i>
+                    </button>
+                </div>
+                                <div class="group inline-flex items-center gap-1 px-2.5 py-1 bg-gray-100 text-gray-700 rounded-full text-xs">
+                    <span>Jalur LCD</span>
+                    <button type="button"
+                        @click="confirmDelete = { url: 'http://127.0.0.1:8000/settings/damage-categories/52', message: 'Hapus jenis kerusakan ini?' }"
+                        class="text-gray-400 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity"
+                        title="Hapus">
+                        <i class="fas fa-times text-[10px]"></i>
+                    </button>
+                </div>
+                                <div class="group inline-flex items-center gap-1 px-2.5 py-1 bg-gray-100 text-gray-700 rounded-full text-xs">
+                    <span>Sinyal</span>
+                    <button type="button"
+                        @click="confirmDelete = { url: 'http://127.0.0.1:8000/settings/damage-categories/53', message: 'Hapus jenis kerusakan ini?' }"
+                        class="text-gray-400 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity"
+                        title="Hapus">
+                        <i class="fas fa-times text-[10px]"></i>
+                    </button>
+                </div>
+                                <div class="group inline-flex items-center gap-1 px-2.5 py-1 bg-gray-100 text-gray-700 rounded-full text-xs">
+                    <span>Overhead</span>
+                    <button type="button"
+                        @click="confirmDelete = { url: 'http://127.0.0.1:8000/settings/damage-categories/54', message: 'Hapus jenis kerusakan ini?' }"
+                        class="text-gray-400 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity"
+                        title="Hapus">
+                        <i class="fas fa-times text-[10px]"></i>
+                    </button>
+                </div>
+                                <div class="group inline-flex items-center gap-1 px-2.5 py-1 bg-gray-100 text-gray-700 rounded-full text-xs">
+                    <span>Sensor</span>
+                    <button type="button"
+                        @click="confirmDelete = { url: 'http://127.0.0.1:8000/settings/damage-categories/55', message: 'Hapus jenis kerusakan ini?' }"
+                        class="text-gray-400 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity"
+                        title="Hapus">
+                        <i class="fas fa-times text-[10px]"></i>
+                    </button>
+                </div>
+                                <div class="group inline-flex items-center gap-1 px-2.5 py-1 bg-gray-100 text-gray-700 rounded-full text-xs">
+                    <span>Mati Total Reball CPU</span>
+                    <button type="button"
+                        @click="confirmDelete = { url: 'http://127.0.0.1:8000/settings/damage-categories/56', message: 'Hapus jenis kerusakan ini?' }"
+                        class="text-gray-400 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity"
+                        title="Hapus">
+                        <i class="fas fa-times text-[10px]"></i>
+                    </button>
+                </div>
+                                <div class="group inline-flex items-center gap-1 px-2.5 py-1 bg-gray-100 text-gray-700 rounded-full text-xs">
+                    <span>Ganti Housing</span>
+                    <button type="button"
+                        @click="confirmDelete = { url: 'http://127.0.0.1:8000/settings/damage-categories/57', message: 'Hapus jenis kerusakan ini?' }"
+                        class="text-gray-400 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity"
+                        title="Hapus">
+                        <i class="fas fa-times text-[10px]"></i>
+                    </button>
+                </div>
+                                <div class="group inline-flex items-center gap-1 px-2.5 py-1 bg-gray-100 text-gray-700 rounded-full text-xs">
+                    <span>Kena Air</span>
+                    <button type="button"
+                        @click="confirmDelete = { url: 'http://127.0.0.1:8000/settings/damage-categories/58', message: 'Hapus jenis kerusakan ini?' }"
+                        class="text-gray-400 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity"
+                        title="Hapus">
+                        <i class="fas fa-times text-[10px]"></i>
+                    </button>
+                </div>
+                                <div class="group inline-flex items-center gap-1 px-2.5 py-1 bg-gray-100 text-gray-700 rounded-full text-xs">
+                    <span>Mati Total Ex Water</span>
+                    <button type="button"
+                        @click="confirmDelete = { url: 'http://127.0.0.1:8000/settings/damage-categories/59', message: 'Hapus jenis kerusakan ini?' }"
+                        class="text-gray-400 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity"
+                        title="Hapus">
+                        <i class="fas fa-times text-[10px]"></i>
+                    </button>
+                </div>
+                                <div class="group inline-flex items-center gap-1 px-2.5 py-1 bg-gray-100 text-gray-700 rounded-full text-xs">
+                    <span>Ganti Backdoor</span>
+                    <button type="button"
+                        @click="confirmDelete = { url: 'http://127.0.0.1:8000/settings/damage-categories/60', message: 'Hapus jenis kerusakan ini?' }"
+                        class="text-gray-400 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity"
+                        title="Hapus">
+                        <i class="fas fa-times text-[10px]"></i>
+                    </button>
+                </div>
+                                <div class="group inline-flex items-center gap-1 px-2.5 py-1 bg-gray-100 text-gray-700 rounded-full text-xs">
+                    <span>Ganti Frame</span>
+                    <button type="button"
+                        @click="confirmDelete = { url: 'http://127.0.0.1:8000/settings/damage-categories/61', message: 'Hapus jenis kerusakan ini?' }"
+                        class="text-gray-400 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity"
+                        title="Hapus">
+                        <i class="fas fa-times text-[10px]"></i>
+                    </button>
+                </div>
+                                <div class="group inline-flex items-center gap-1 px-2.5 py-1 bg-gray-100 text-gray-700 rounded-full text-xs">
+                    <span>Custom Rom</span>
+                    <button type="button"
+                        @click="confirmDelete = { url: 'http://127.0.0.1:8000/settings/damage-categories/62', message: 'Hapus jenis kerusakan ini?' }"
+                        class="text-gray-400 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity"
+                        title="Hapus">
+                        <i class="fas fa-times text-[10px]"></i>
+                    </button>
+                </div>
+                                <div class="group inline-flex items-center gap-1 px-2.5 py-1 bg-gray-100 text-gray-700 rounded-full text-xs">
+                    <span>Matot IC Power</span>
+                    <button type="button"
+                        @click="confirmDelete = { url: 'http://127.0.0.1:8000/settings/damage-categories/63', message: 'Hapus jenis kerusakan ini?' }"
+                        class="text-gray-400 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity"
+                        title="Hapus">
+                        <i class="fas fa-times text-[10px]"></i>
+                    </button>
+                </div>
+                                <div class="group inline-flex items-center gap-1 px-2.5 py-1 bg-gray-100 text-gray-700 rounded-full text-xs">
+                    <span>Backup, Reset</span>
+                    <button type="button"
+                        @click="confirmDelete = { url: 'http://127.0.0.1:8000/settings/damage-categories/64', message: 'Hapus jenis kerusakan ini?' }"
+                        class="text-gray-400 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity"
+                        title="Hapus">
+                        <i class="fas fa-times text-[10px]"></i>
+                    </button>
+                </div>
+                                <div class="group inline-flex items-center gap-1 px-2.5 py-1 bg-gray-100 text-gray-700 rounded-full text-xs">
+                    <span>Soket Lepas</span>
+                    <button type="button"
+                        @click="confirmDelete = { url: 'http://127.0.0.1:8000/settings/damage-categories/65', message: 'Hapus jenis kerusakan ini?' }"
+                        class="text-gray-400 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity"
+                        title="Hapus">
+                        <i class="fas fa-times text-[10px]"></i>
+                    </button>
+                </div>
+                                <div class="group inline-flex items-center gap-1 px-2.5 py-1 bg-gray-100 text-gray-700 rounded-full text-xs">
+                    <span>Ganti Housing</span>
+                    <button type="button"
+                        @click="confirmDelete = { url: 'http://127.0.0.1:8000/settings/damage-categories/66', message: 'Hapus jenis kerusakan ini?' }"
+                        class="text-gray-400 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity"
+                        title="Hapus">
+                        <i class="fas fa-times text-[10px]"></i>
+                    </button>
+                </div>
+                                <div class="group inline-flex items-center gap-1 px-2.5 py-1 bg-gray-100 text-gray-700 rounded-full text-xs">
+                    <span>Soket Charger</span>
+                    <button type="button"
+                        @click="confirmDelete = { url: 'http://127.0.0.1:8000/settings/damage-categories/67', message: 'Hapus jenis kerusakan ini?' }"
+                        class="text-gray-400 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity"
+                        title="Hapus">
+                        <i class="fas fa-times text-[10px]"></i>
+                    </button>
+                </div>
+                                <div class="group inline-flex items-center gap-1 px-2.5 py-1 bg-gray-100 text-gray-700 rounded-full text-xs">
+                    <span>Jasa Pasang Kamera</span>
+                    <button type="button"
+                        @click="confirmDelete = { url: 'http://127.0.0.1:8000/settings/damage-categories/68', message: 'Hapus jenis kerusakan ini?' }"
+                        class="text-gray-400 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity"
+                        title="Hapus">
+                        <i class="fas fa-times text-[10px]"></i>
+                    </button>
+                </div>
+                                <div class="group inline-flex items-center gap-1 px-2.5 py-1 bg-gray-100 text-gray-700 rounded-full text-xs">
+                    <span>Baterai No Teg</span>
+                    <button type="button"
+                        @click="confirmDelete = { url: 'http://127.0.0.1:8000/settings/damage-categories/69', message: 'Hapus jenis kerusakan ini?' }"
+                        class="text-gray-400 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity"
+                        title="Hapus">
+                        <i class="fas fa-times text-[10px]"></i>
+                    </button>
+                </div>
+                                <div class="group inline-flex items-center gap-1 px-2.5 py-1 bg-gray-100 text-gray-700 rounded-full text-xs">
+                    <span>Layar Kedip</span>
+                    <button type="button"
+                        @click="confirmDelete = { url: 'http://127.0.0.1:8000/settings/damage-categories/70', message: 'Hapus jenis kerusakan ini?' }"
+                        class="text-gray-400 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity"
+                        title="Hapus">
+                        <i class="fas fa-times text-[10px]"></i>
+                    </button>
+                </div>
+                                <div class="group inline-flex items-center gap-1 px-2.5 py-1 bg-gray-100 text-gray-700 rounded-full text-xs">
+                    <span>Icon Headset</span>
+                    <button type="button"
+                        @click="confirmDelete = { url: 'http://127.0.0.1:8000/settings/damage-categories/71', message: 'Hapus jenis kerusakan ini?' }"
+                        class="text-gray-400 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity"
+                        title="Hapus">
+                        <i class="fas fa-times text-[10px]"></i>
+                    </button>
+                </div>
+                                <div class="group inline-flex items-center gap-1 px-2.5 py-1 bg-gray-100 text-gray-700 rounded-full text-xs">
+                    <span>Reball IC eMMC</span>
+                    <button type="button"
+                        @click="confirmDelete = { url: 'http://127.0.0.1:8000/settings/damage-categories/72', message: 'Hapus jenis kerusakan ini?' }"
+                        class="text-gray-400 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity"
+                        title="Hapus">
+                        <i class="fas fa-times text-[10px]"></i>
+                    </button>
+                </div>
+                                <div class="group inline-flex items-center gap-1 px-2.5 py-1 bg-gray-100 text-gray-700 rounded-full text-xs">
+                    <span>Restart</span>
+                    <button type="button"
+                        @click="confirmDelete = { url: 'http://127.0.0.1:8000/settings/damage-categories/73', message: 'Hapus jenis kerusakan ini?' }"
+                        class="text-gray-400 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity"
+                        title="Hapus">
+                        <i class="fas fa-times text-[10px]"></i>
+                    </button>
+                </div>
+                                <div class="group inline-flex items-center gap-1 px-2.5 py-1 bg-gray-100 text-gray-700 rounded-full text-xs">
+                    <span>Buzzer</span>
+                    <button type="button"
+                        @click="confirmDelete = { url: 'http://127.0.0.1:8000/settings/damage-categories/74', message: 'Hapus jenis kerusakan ini?' }"
+                        class="text-gray-400 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity"
+                        title="Hapus">
+                        <i class="fas fa-times text-[10px]"></i>
+                    </button>
+                </div>
+                                <div class="group inline-flex items-center gap-1 px-2.5 py-1 bg-gray-100 text-gray-700 rounded-full text-xs">
+                    <span>Recovery, Imei</span>
+                    <button type="button"
+                        @click="confirmDelete = { url: 'http://127.0.0.1:8000/settings/damage-categories/75', message: 'Hapus jenis kerusakan ini?' }"
+                        class="text-gray-400 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity"
+                        title="Hapus">
+                        <i class="fas fa-times text-[10px]"></i>
+                    </button>
+                </div>
+                                <div class="group inline-flex items-center gap-1 px-2.5 py-1 bg-gray-100 text-gray-700 rounded-full text-xs">
+                    <span>Software</span>
+                    <button type="button"
+                        @click="confirmDelete = { url: 'http://127.0.0.1:8000/settings/damage-categories/76', message: 'Hapus jenis kerusakan ini?' }"
+                        class="text-gray-400 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity"
+                        title="Hapus">
+                        <i class="fas fa-times text-[10px]"></i>
+                    </button>
+                </div>
+                                <div class="group inline-flex items-center gap-1 px-2.5 py-1 bg-gray-100 text-gray-700 rounded-full text-xs">
+                    <span>Swap Mesin</span>
+                    <button type="button"
+                        @click="confirmDelete = { url: 'http://127.0.0.1:8000/settings/damage-categories/77', message: 'Hapus jenis kerusakan ini?' }"
+                        class="text-gray-400 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity"
+                        title="Hapus">
+                        <i class="fas fa-times text-[10px]"></i>
+                    </button>
+                </div>
+                                <div class="group inline-flex items-center gap-1 px-2.5 py-1 bg-gray-100 text-gray-700 rounded-full text-xs">
+                    <span>Pindah Data</span>
+                    <button type="button"
+                        @click="confirmDelete = { url: 'http://127.0.0.1:8000/settings/damage-categories/78', message: 'Hapus jenis kerusakan ini?' }"
+                        class="text-gray-400 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity"
+                        title="Hapus">
+                        <i class="fas fa-times text-[10px]"></i>
+                    </button>
+                </div>
+                                <div class="group inline-flex items-center gap-1 px-2.5 py-1 bg-gray-100 text-gray-700 rounded-full text-xs">
+                    <span>Iklan, Tombol</span>
+                    <button type="button"
+                        @click="confirmDelete = { url: 'http://127.0.0.1:8000/settings/damage-categories/79', message: 'Hapus jenis kerusakan ini?' }"
+                        class="text-gray-400 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity"
+                        title="Hapus">
+                        <i class="fas fa-times text-[10px]"></i>
+                    </button>
+                </div>
+                                <div class="group inline-flex items-center gap-1 px-2.5 py-1 bg-gray-100 text-gray-700 rounded-full text-xs">
+                    <span>Ganti LCD Oled</span>
+                    <button type="button"
+                        @click="confirmDelete = { url: 'http://127.0.0.1:8000/settings/damage-categories/80', message: 'Hapus jenis kerusakan ini?' }"
+                        class="text-gray-400 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity"
+                        title="Hapus">
+                        <i class="fas fa-times text-[10px]"></i>
+                    </button>
+                </div>
+                                <div class="group inline-flex items-center gap-1 px-2.5 py-1 bg-gray-100 text-gray-700 rounded-full text-xs">
+                    <span>Ganti LCD Bekas</span>
+                    <button type="button"
+                        @click="confirmDelete = { url: 'http://127.0.0.1:8000/settings/damage-categories/81', message: 'Hapus jenis kerusakan ini?' }"
+                        class="text-gray-400 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity"
+                        title="Hapus">
+                        <i class="fas fa-times text-[10px]"></i>
+                    </button>
+                </div>
+                                <div class="group inline-flex items-center gap-1 px-2.5 py-1 bg-gray-100 text-gray-700 rounded-full text-xs">
+                    <span>TS No Respon</span>
+                    <button type="button"
+                        @click="confirmDelete = { url: 'http://127.0.0.1:8000/settings/damage-categories/82', message: 'Hapus jenis kerusakan ini?' }"
+                        class="text-gray-400 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity"
+                        title="Hapus">
+                        <i class="fas fa-times text-[10px]"></i>
+                    </button>
+                </div>
+                                <div class="group inline-flex items-center gap-1 px-2.5 py-1 bg-gray-100 text-gray-700 rounded-full text-xs">
+                    <span>Mati Total, IC Power</span>
+                    <button type="button"
+                        @click="confirmDelete = { url: 'http://127.0.0.1:8000/settings/damage-categories/83', message: 'Hapus jenis kerusakan ini?' }"
+                        class="text-gray-400 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity"
+                        title="Hapus">
+                        <i class="fas fa-times text-[10px]"></i>
+                    </button>
+                </div>
+                                <div class="group inline-flex items-center gap-1 px-2.5 py-1 bg-gray-100 text-gray-700 rounded-full text-xs">
+                    <span>Stuck Logo</span>
+                    <button type="button"
+                        @click="confirmDelete = { url: 'http://127.0.0.1:8000/settings/damage-categories/84', message: 'Hapus jenis kerusakan ini?' }"
+                        class="text-gray-400 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity"
+                        title="Hapus">
+                        <i class="fas fa-times text-[10px]"></i>
+                    </button>
+                </div>
+                                <div class="group inline-flex items-center gap-1 px-2.5 py-1 bg-gray-100 text-gray-700 rounded-full text-xs">
+                    <span>Jasa Ganti Baterai</span>
+                    <button type="button"
+                        @click="confirmDelete = { url: 'http://127.0.0.1:8000/settings/damage-categories/85', message: 'Hapus jenis kerusakan ini?' }"
+                        class="text-gray-400 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity"
+                        title="Hapus">
+                        <i class="fas fa-times text-[10px]"></i>
+                    </button>
+                </div>
+                                <div class="group inline-flex items-center gap-1 px-2.5 py-1 bg-gray-100 text-gray-700 rounded-full text-xs">
+                    <span>Stuck Logo, Reball CPU</span>
+                    <button type="button"
+                        @click="confirmDelete = { url: 'http://127.0.0.1:8000/settings/damage-categories/86', message: 'Hapus jenis kerusakan ini?' }"
+                        class="text-gray-400 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity"
+                        title="Hapus">
+                        <i class="fas fa-times text-[10px]"></i>
+                    </button>
+                </div>
+                                <div class="group inline-flex items-center gap-1 px-2.5 py-1 bg-gray-100 text-gray-700 rounded-full text-xs">
+                    <span>Bypass Passcode</span>
+                    <button type="button"
+                        @click="confirmDelete = { url: 'http://127.0.0.1:8000/settings/damage-categories/87', message: 'Hapus jenis kerusakan ini?' }"
+                        class="text-gray-400 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity"
+                        title="Hapus">
+                        <i class="fas fa-times text-[10px]"></i>
+                    </button>
+                </div>
+                                <div class="group inline-flex items-center gap-1 px-2.5 py-1 bg-gray-100 text-gray-700 rounded-full text-xs">
+                    <span>LCD Robek</span>
+                    <button type="button"
+                        @click="confirmDelete = { url: 'http://127.0.0.1:8000/settings/damage-categories/88', message: 'Hapus jenis kerusakan ini?' }"
+                        class="text-gray-400 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity"
+                        title="Hapus">
+                        <i class="fas fa-times text-[10px]"></i>
+                    </button>
+                </div>
+                                <div class="group inline-flex items-center gap-1 px-2.5 py-1 bg-gray-100 text-gray-700 rounded-full text-xs">
+                    <span>Tombol, Konektor Cas</span>
+                    <button type="button"
+                        @click="confirmDelete = { url: 'http://127.0.0.1:8000/settings/damage-categories/89', message: 'Hapus jenis kerusakan ini?' }"
+                        class="text-gray-400 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity"
+                        title="Hapus">
+                        <i class="fas fa-times text-[10px]"></i>
+                    </button>
+                </div>
+                                <div class="group inline-flex items-center gap-1 px-2.5 py-1 bg-gray-100 text-gray-700 rounded-full text-xs">
+                    <span>Bypass Hello</span>
+                    <button type="button"
+                        @click="confirmDelete = { url: 'http://127.0.0.1:8000/settings/damage-categories/90', message: 'Hapus jenis kerusakan ini?' }"
+                        class="text-gray-400 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity"
+                        title="Hapus">
+                        <i class="fas fa-times text-[10px]"></i>
+                    </button>
+                </div>
+                                <div class="group inline-flex items-center gap-1 px-2.5 py-1 bg-gray-100 text-gray-700 rounded-full text-xs">
+                    <span>LCD Kedip</span>
+                    <button type="button"
+                        @click="confirmDelete = { url: 'http://127.0.0.1:8000/settings/damage-categories/91', message: 'Hapus jenis kerusakan ini?' }"
+                        class="text-gray-400 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity"
+                        title="Hapus">
+                        <i class="fas fa-times text-[10px]"></i>
+                    </button>
+                </div>
+                                <div class="group inline-flex items-center gap-1 px-2.5 py-1 bg-gray-100 text-gray-700 rounded-full text-xs">
+                    <span>Mic</span>
+                    <button type="button"
+                        @click="confirmDelete = { url: 'http://127.0.0.1:8000/settings/damage-categories/92', message: 'Hapus jenis kerusakan ini?' }"
+                        class="text-gray-400 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity"
+                        title="Hapus">
+                        <i class="fas fa-times text-[10px]"></i>
+                    </button>
+                </div>
+                                <div class="group inline-flex items-center gap-1 px-2.5 py-1 bg-gray-100 text-gray-700 rounded-full text-xs">
+                    <span>Ganti Flexi Board</span>
+                    <button type="button"
+                        @click="confirmDelete = { url: 'http://127.0.0.1:8000/settings/damage-categories/93', message: 'Hapus jenis kerusakan ini?' }"
+                        class="text-gray-400 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity"
+                        title="Hapus">
+                        <i class="fas fa-times text-[10px]"></i>
+                    </button>
+                </div>
+                                <div class="group inline-flex items-center gap-1 px-2.5 py-1 bg-gray-100 text-gray-700 rounded-full text-xs">
+                    <span>Ganti Kaca Kamera</span>
+                    <button type="button"
+                        @click="confirmDelete = { url: 'http://127.0.0.1:8000/settings/damage-categories/94', message: 'Hapus jenis kerusakan ini?' }"
+                        class="text-gray-400 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity"
+                        title="Hapus">
+                        <i class="fas fa-times text-[10px]"></i>
+                    </button>
+                </div>
+                                <div class="group inline-flex items-center gap-1 px-2.5 py-1 bg-gray-100 text-gray-700 rounded-full text-xs">
+                    <span>No Charger</span>
+                    <button type="button"
+                        @click="confirmDelete = { url: 'http://127.0.0.1:8000/settings/damage-categories/95', message: 'Hapus jenis kerusakan ini?' }"
+                        class="text-gray-400 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity"
+                        title="Hapus">
+                        <i class="fas fa-times text-[10px]"></i>
+                    </button>
+                </div>
+                                <div class="group inline-flex items-center gap-1 px-2.5 py-1 bg-gray-100 text-gray-700 rounded-full text-xs">
+                    <span>Ganti IC Wifi</span>
+                    <button type="button"
+                        @click="confirmDelete = { url: 'http://127.0.0.1:8000/settings/damage-categories/96', message: 'Hapus jenis kerusakan ini?' }"
+                        class="text-gray-400 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity"
+                        title="Hapus">
+                        <i class="fas fa-times text-[10px]"></i>
+                    </button>
+                </div>
+                                <div class="group inline-flex items-center gap-1 px-2.5 py-1 bg-gray-100 text-gray-700 rounded-full text-xs">
+                    <span>Ganti Baterai</span>
+                    <button type="button"
+                        @click="confirmDelete = { url: 'http://127.0.0.1:8000/settings/damage-categories/97', message: 'Hapus jenis kerusakan ini?' }"
+                        class="text-gray-400 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity"
+                        title="Hapus">
+                        <i class="fas fa-times text-[10px]"></i>
+                    </button>
+                </div>
+                                <div class="group inline-flex items-center gap-1 px-2.5 py-1 bg-gray-100 text-gray-700 rounded-full text-xs">
+                    <span>Kena Air Getar</span>
+                    <button type="button"
+                        @click="confirmDelete = { url: 'http://127.0.0.1:8000/settings/damage-categories/98', message: 'Hapus jenis kerusakan ini?' }"
+                        class="text-gray-400 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity"
+                        title="Hapus">
+                        <i class="fas fa-times text-[10px]"></i>
+                    </button>
+                </div>
+                                <div class="group inline-flex items-center gap-1 px-2.5 py-1 bg-gray-100 text-gray-700 rounded-full text-xs">
+                    <span>Checkup</span>
+                    <button type="button"
+                        @click="confirmDelete = { url: 'http://127.0.0.1:8000/settings/damage-categories/99', message: 'Hapus jenis kerusakan ini?' }"
+                        class="text-gray-400 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity"
+                        title="Hapus">
+                        <i class="fas fa-times text-[10px]"></i>
+                    </button>
+                </div>
+                                <div class="group inline-flex items-center gap-1 px-2.5 py-1 bg-gray-100 text-gray-700 rounded-full text-xs">
+                    <span>Ganti IC eMMC</span>
+                    <button type="button"
+                        @click="confirmDelete = { url: 'http://127.0.0.1:8000/settings/damage-categories/100', message: 'Hapus jenis kerusakan ini?' }"
+                        class="text-gray-400 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity"
+                        title="Hapus">
+                        <i class="fas fa-times text-[10px]"></i>
+                    </button>
+                </div>
+                                <div class="group inline-flex items-center gap-1 px-2.5 py-1 bg-gray-100 text-gray-700 rounded-full text-xs">
+                    <span>Flexible LCD Putus</span>
+                    <button type="button"
+                        @click="confirmDelete = { url: 'http://127.0.0.1:8000/settings/damage-categories/101', message: 'Hapus jenis kerusakan ini?' }"
+                        class="text-gray-400 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity"
+                        title="Hapus">
+                        <i class="fas fa-times text-[10px]"></i>
+                    </button>
+                </div>
+                                <div class="group inline-flex items-center gap-1 px-2.5 py-1 bg-gray-100 text-gray-700 rounded-full text-xs">
+                    <span>Mati Total Short Wifi</span>
+                    <button type="button"
+                        @click="confirmDelete = { url: 'http://127.0.0.1:8000/settings/damage-categories/102', message: 'Hapus jenis kerusakan ini?' }"
+                        class="text-gray-400 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity"
+                        title="Hapus">
+                        <i class="fas fa-times text-[10px]"></i>
+                    </button>
+                </div>
+                                <div class="group inline-flex items-center gap-1 px-2.5 py-1 bg-gray-100 text-gray-700 rounded-full text-xs">
+                    <span>Mati Total Reball Nand</span>
+                    <button type="button"
+                        @click="confirmDelete = { url: 'http://127.0.0.1:8000/settings/damage-categories/103', message: 'Hapus jenis kerusakan ini?' }"
+                        class="text-gray-400 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity"
+                        title="Hapus">
+                        <i class="fas fa-times text-[10px]"></i>
+                    </button>
+                </div>
+                                <div class="group inline-flex items-center gap-1 px-2.5 py-1 bg-gray-100 text-gray-700 rounded-full text-xs">
+                    <span>Ganti Soket Baterai</span>
+                    <button type="button"
+                        @click="confirmDelete = { url: 'http://127.0.0.1:8000/settings/damage-categories/104', message: 'Hapus jenis kerusakan ini?' }"
+                        class="text-gray-400 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity"
+                        title="Hapus">
+                        <i class="fas fa-times text-[10px]"></i>
+                    </button>
+                </div>
+                                <div class="group inline-flex items-center gap-1 px-2.5 py-1 bg-gray-100 text-gray-700 rounded-full text-xs">
+                    <span>Jalur Lampu LCD</span>
+                    <button type="button"
+                        @click="confirmDelete = { url: 'http://127.0.0.1:8000/settings/damage-categories/105', message: 'Hapus jenis kerusakan ini?' }"
+                        class="text-gray-400 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity"
+                        title="Hapus">
+                        <i class="fas fa-times text-[10px]"></i>
+                    </button>
+                </div>
+                                <div class="group inline-flex items-center gap-1 px-2.5 py-1 bg-gray-100 text-gray-700 rounded-full text-xs">
+                    <span>Jasa Ganti Backdoor</span>
+                    <button type="button"
+                        @click="confirmDelete = { url: 'http://127.0.0.1:8000/settings/damage-categories/106', message: 'Hapus jenis kerusakan ini?' }"
+                        class="text-gray-400 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity"
+                        title="Hapus">
+                        <i class="fas fa-times text-[10px]"></i>
+                    </button>
+                </div>
+                                <div class="group inline-flex items-center gap-1 px-2.5 py-1 bg-gray-100 text-gray-700 rounded-full text-xs">
+                    <span>Tombol</span>
+                    <button type="button"
+                        @click="confirmDelete = { url: 'http://127.0.0.1:8000/settings/damage-categories/108', message: 'Hapus jenis kerusakan ini?' }"
+                        class="text-gray-400 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity"
+                        title="Hapus">
+                        <i class="fas fa-times text-[10px]"></i>
+                    </button>
+                </div>
+                                <div class="group inline-flex items-center gap-1 px-2.5 py-1 bg-gray-100 text-gray-700 rounded-full text-xs">
+                    <span>Ganti Modul Kamera</span>
+                    <button type="button"
+                        @click="confirmDelete = { url: 'http://127.0.0.1:8000/settings/damage-categories/109', message: 'Hapus jenis kerusakan ini?' }"
+                        class="text-gray-400 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity"
+                        title="Hapus">
+                        <i class="fas fa-times text-[10px]"></i>
+                    </button>
+                </div>
+                                <div class="group inline-flex items-center gap-1 px-2.5 py-1 bg-gray-100 text-gray-700 rounded-full text-xs">
+                    <span>Soket Kamera</span>
+                    <button type="button"
+                        @click="confirmDelete = { url: 'http://127.0.0.1:8000/settings/damage-categories/110', message: 'Hapus jenis kerusakan ini?' }"
+                        class="text-gray-400 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity"
+                        title="Hapus">
+                        <i class="fas fa-times text-[10px]"></i>
+                    </button>
+                </div>
+                                <div class="group inline-flex items-center gap-1 px-2.5 py-1 bg-gray-100 text-gray-700 rounded-full text-xs">
+                    <span>Baseband</span>
+                    <button type="button"
+                        @click="confirmDelete = { url: 'http://127.0.0.1:8000/settings/damage-categories/111', message: 'Hapus jenis kerusakan ini?' }"
+                        class="text-gray-400 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity"
+                        title="Hapus">
+                        <i class="fas fa-times text-[10px]"></i>
+                    </button>
+                </div>
+                                <div class="group inline-flex items-center gap-1 px-2.5 py-1 bg-gray-100 text-gray-700 rounded-full text-xs">
+                    <span>Charger Error</span>
+                    <button type="button"
+                        @click="confirmDelete = { url: 'http://127.0.0.1:8000/settings/damage-categories/112', message: 'Hapus jenis kerusakan ini?' }"
+                        class="text-gray-400 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity"
+                        title="Hapus">
+                        <i class="fas fa-times text-[10px]"></i>
+                    </button>
+                </div>
+                                <div class="group inline-flex items-center gap-1 px-2.5 py-1 bg-gray-100 text-gray-700 rounded-full text-xs">
+                    <span>Ganti Mesin</span>
+                    <button type="button"
+                        @click="confirmDelete = { url: 'http://127.0.0.1:8000/settings/damage-categories/113', message: 'Hapus jenis kerusakan ini?' }"
+                        class="text-gray-400 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity"
+                        title="Hapus">
+                        <i class="fas fa-times text-[10px]"></i>
+                    </button>
+                </div>
+                                <div class="group inline-flex items-center gap-1 px-2.5 py-1 bg-gray-100 text-gray-700 rounded-full text-xs">
+                    <span>Ganti Frame, Housing, Backdoor</span>
+                    <button type="button"
+                        @click="confirmDelete = { url: 'http://127.0.0.1:8000/settings/damage-categories/114', message: 'Hapus jenis kerusakan ini?' }"
+                        class="text-gray-400 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity"
+                        title="Hapus">
+                        <i class="fas fa-times text-[10px]"></i>
+                    </button>
+                </div>
+                                <div class="group inline-flex items-center gap-1 px-2.5 py-1 bg-gray-100 text-gray-700 rounded-full text-xs">
+                    <span>Repair Imei</span>
+                    <button type="button"
+                        @click="confirmDelete = { url: 'http://127.0.0.1:8000/settings/damage-categories/115', message: 'Hapus jenis kerusakan ini?' }"
+                        class="text-gray-400 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity"
+                        title="Hapus">
+                        <i class="fas fa-times text-[10px]"></i>
+                    </button>
+                </div>
+                                <div class="group inline-flex items-center gap-1 px-2.5 py-1 bg-gray-100 text-gray-700 rounded-full text-xs">
+                    <span>Antena</span>
+                    <button type="button"
+                        @click="confirmDelete = { url: 'http://127.0.0.1:8000/settings/damage-categories/116', message: 'Hapus jenis kerusakan ini?' }"
+                        class="text-gray-400 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity"
+                        title="Hapus">
+                        <i class="fas fa-times text-[10px]"></i>
+                    </button>
+                </div>
+                                <div class="group inline-flex items-center gap-1 px-2.5 py-1 bg-gray-100 text-gray-700 rounded-full text-xs">
+                    <span>Reball IC Wifi</span>
+                    <button type="button"
+                        @click="confirmDelete = { url: 'http://127.0.0.1:8000/settings/damage-categories/117', message: 'Hapus jenis kerusakan ini?' }"
+                        class="text-gray-400 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity"
+                        title="Hapus">
+                        <i class="fas fa-times text-[10px]"></i>
+                    </button>
+                </div>
+                                <div class="group inline-flex items-center gap-1 px-2.5 py-1 bg-gray-100 text-gray-700 rounded-full text-xs">
+                    <span>Bypass Oguard</span>
+                    <button type="button"
+                        @click="confirmDelete = { url: 'http://127.0.0.1:8000/settings/damage-categories/118', message: 'Hapus jenis kerusakan ini?' }"
+                        class="text-gray-400 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity"
+                        title="Hapus">
+                        <i class="fas fa-times text-[10px]"></i>
+                    </button>
+                </div>
+                                <div class="group inline-flex items-center gap-1 px-2.5 py-1 bg-gray-100 text-gray-700 rounded-full text-xs">
+                    <span>Other</span>
+                    <button type="button"
+                        @click="confirmDelete = { url: 'http://127.0.0.1:8000/settings/damage-categories/119', message: 'Hapus jenis kerusakan ini?' }"
+                        class="text-gray-400 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity"
+                        title="Hapus">
+                        <i class="fas fa-times text-[10px]"></i>
+                    </button>
+                </div>
+                                <div class="group inline-flex items-center gap-1 px-2.5 py-1 bg-gray-100 text-gray-700 rounded-full text-xs">
+                    <span>Bypass</span>
+                    <button type="button"
+                        @click="confirmDelete = { url: 'http://127.0.0.1:8000/settings/damage-categories/120', message: 'Hapus jenis kerusakan ini?' }"
+                        class="text-gray-400 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity"
+                        title="Hapus">
+                        <i class="fas fa-times text-[10px]"></i>
+                    </button>
+                </div>
+                                <div class="group inline-flex items-center gap-1 px-2.5 py-1 bg-gray-100 text-gray-700 rounded-full text-xs">
+                    <span>Slot Sim</span>
+                    <button type="button"
+                        @click="confirmDelete = { url: 'http://127.0.0.1:8000/settings/damage-categories/121', message: 'Hapus jenis kerusakan ini?' }"
+                        class="text-gray-400 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity"
+                        title="Hapus">
+                        <i class="fas fa-times text-[10px]"></i>
+                    </button>
+                </div>
+                                <div class="group inline-flex items-center gap-1 px-2.5 py-1 bg-gray-100 text-gray-700 rounded-full text-xs">
+                    <span>Display</span>
+                    <button type="button"
+                        @click="confirmDelete = { url: 'http://127.0.0.1:8000/settings/damage-categories/122', message: 'Hapus jenis kerusakan ini?' }"
+                        class="text-gray-400 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity"
+                        title="Hapus">
+                        <i class="fas fa-times text-[10px]"></i>
+                    </button>
+                </div>
+                                <div class="group inline-flex items-center gap-1 px-2.5 py-1 bg-gray-100 text-gray-700 rounded-full text-xs">
+                    <span>Fuse, Tombol</span>
+                    <button type="button"
+                        @click="confirmDelete = { url: 'http://127.0.0.1:8000/settings/damage-categories/123', message: 'Hapus jenis kerusakan ini?' }"
+                        class="text-gray-400 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity"
+                        title="Hapus">
+                        <i class="fas fa-times text-[10px]"></i>
+                    </button>
+                </div>
+                                <div class="group inline-flex items-center gap-1 px-2.5 py-1 bg-gray-100 text-gray-700 rounded-full text-xs">
+                    <span>Flexible Buzzer</span>
+                    <button type="button"
+                        @click="confirmDelete = { url: 'http://127.0.0.1:8000/settings/damage-categories/124', message: 'Hapus jenis kerusakan ini?' }"
+                        class="text-gray-400 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity"
+                        title="Hapus">
+                        <i class="fas fa-times text-[10px]"></i>
+                    </button>
+                </div>
+                                <div class="group inline-flex items-center gap-1 px-2.5 py-1 bg-gray-100 text-gray-700 rounded-full text-xs">
+                    <span>Rehot CPU</span>
+                    <button type="button"
+                        @click="confirmDelete = { url: 'http://127.0.0.1:8000/settings/damage-categories/125', message: 'Hapus jenis kerusakan ini?' }"
+                        class="text-gray-400 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity"
+                        title="Hapus">
+                        <i class="fas fa-times text-[10px]"></i>
+                    </button>
+                </div>
+                                <div class="group inline-flex items-center gap-1 px-2.5 py-1 bg-gray-100 text-gray-700 rounded-full text-xs">
+                    <span>Gant</span>
+                    <button type="button"
+                        @click="confirmDelete = { url: 'http://127.0.0.1:8000/settings/damage-categories/126', message: 'Hapus jenis kerusakan ini?' }"
+                        class="text-gray-400 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity"
+                        title="Hapus">
+                        <i class="fas fa-times text-[10px]"></i>
+                    </button>
+                </div>
+                                <div class="group inline-flex items-center gap-1 px-2.5 py-1 bg-gray-100 text-gray-700 rounded-full text-xs">
+                    <span>Low Them</span>
+                    <button type="button"
+                        @click="confirmDelete = { url: 'http://127.0.0.1:8000/settings/damage-categories/127', message: 'Hapus jenis kerusakan ini?' }"
+                        class="text-gray-400 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity"
+                        title="Hapus">
+                        <i class="fas fa-times text-[10px]"></i>
+                    </button>
+                </div>
+                                <div class="group inline-flex items-center gap-1 px-2.5 py-1 bg-gray-100 text-gray-700 rounded-full text-xs">
+                    <span>Ganti Sidik Jari</span>
+                    <button type="button"
+                        @click="confirmDelete = { url: 'http://127.0.0.1:8000/settings/damage-categories/128', message: 'Hapus jenis kerusakan ini?' }"
+                        class="text-gray-400 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity"
+                        title="Hapus">
+                        <i class="fas fa-times text-[10px]"></i>
+                    </button>
+                </div>
+                                <div class="group inline-flex items-center gap-1 px-2.5 py-1 bg-gray-100 text-gray-700 rounded-full text-xs">
+                    <span>Soket Baterai Rontok</span>
+                    <button type="button"
+                        @click="confirmDelete = { url: 'http://127.0.0.1:8000/settings/damage-categories/129', message: 'Hapus jenis kerusakan ini?' }"
+                        class="text-gray-400 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity"
+                        title="Hapus">
+                        <i class="fas fa-times text-[10px]"></i>
+                    </button>
+                </div>
+                                <div class="group inline-flex items-center gap-1 px-2.5 py-1 bg-gray-100 text-gray-700 rounded-full text-xs">
+                    <span>Ganti Kamera</span>
+                    <button type="button"
+                        @click="confirmDelete = { url: 'http://127.0.0.1:8000/settings/damage-categories/130', message: 'Hapus jenis kerusakan ini?' }"
+                        class="text-gray-400 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity"
+                        title="Hapus">
+                        <i class="fas fa-times text-[10px]"></i>
+                    </button>
+                </div>
+                                <div class="group inline-flex items-center gap-1 px-2.5 py-1 bg-gray-100 text-gray-700 rounded-full text-xs">
+                    <span>Flexible Cas</span>
+                    <button type="button"
+                        @click="confirmDelete = { url: 'http://127.0.0.1:8000/settings/damage-categories/131', message: 'Hapus jenis kerusakan ini?' }"
+                        class="text-gray-400 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity"
+                        title="Hapus">
+                        <i class="fas fa-times text-[10px]"></i>
+                    </button>
+                </div>
+                                <div class="group inline-flex items-center gap-1 px-2.5 py-1 bg-gray-100 text-gray-700 rounded-full text-xs">
+                    <span>Cleaning Konektor Cas</span>
+                    <button type="button"
+                        @click="confirmDelete = { url: 'http://127.0.0.1:8000/settings/damage-categories/132', message: 'Hapus jenis kerusakan ini?' }"
+                        class="text-gray-400 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity"
+                        title="Hapus">
+                        <i class="fas fa-times text-[10px]"></i>
+                    </button>
+                </div>
+                                <div class="group inline-flex items-center gap-1 px-2.5 py-1 bg-gray-100 text-gray-700 rounded-full text-xs">
+                    <span>Repair Sistem</span>
+                    <button type="button"
+                        @click="confirmDelete = { url: 'http://127.0.0.1:8000/settings/damage-categories/133', message: 'Hapus jenis kerusakan ini?' }"
+                        class="text-gray-400 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity"
+                        title="Hapus">
+                        <i class="fas fa-times text-[10px]"></i>
+                    </button>
+                </div>
+                                <div class="group inline-flex items-center gap-1 px-2.5 py-1 bg-gray-100 text-gray-700 rounded-full text-xs">
+                    <span>Recovery</span>
+                    <button type="button"
+                        @click="confirmDelete = { url: 'http://127.0.0.1:8000/settings/damage-categories/134', message: 'Hapus jenis kerusakan ini?' }"
+                        class="text-gray-400 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity"
+                        title="Hapus">
+                        <i class="fas fa-times text-[10px]"></i>
+                    </button>
+                </div>
+                                <div class="group inline-flex items-center gap-1 px-2.5 py-1 bg-gray-100 text-gray-700 rounded-full text-xs">
+                    <span>Reball IC RAM</span>
+                    <button type="button"
+                        @click="confirmDelete = { url: 'http://127.0.0.1:8000/settings/damage-categories/135', message: 'Hapus jenis kerusakan ini?' }"
+                        class="text-gray-400 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity"
+                        title="Hapus">
+                        <i class="fas fa-times text-[10px]"></i>
+                    </button>
+                </div>
+                                <div class="group inline-flex items-center gap-1 px-2.5 py-1 bg-gray-100 text-gray-700 rounded-full text-xs">
+                    <span>Isi Lagu</span>
+                    <button type="button"
+                        @click="confirmDelete = { url: 'http://127.0.0.1:8000/settings/damage-categories/136', message: 'Hapus jenis kerusakan ini?' }"
+                        class="text-gray-400 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity"
+                        title="Hapus">
+                        <i class="fas fa-times text-[10px]"></i>
+                    </button>
+                </div>
+                                <div class="group inline-flex items-center gap-1 px-2.5 py-1 bg-gray-100 text-gray-700 rounded-full text-xs">
+                    <span>Jalur Wifi</span>
+                    <button type="button"
+                        @click="confirmDelete = { url: 'http://127.0.0.1:8000/settings/damage-categories/137', message: 'Hapus jenis kerusakan ini?' }"
+                        class="text-gray-400 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity"
+                        title="Hapus">
+                        <i class="fas fa-times text-[10px]"></i>
+                    </button>
+                </div>
+                                <div class="group inline-flex items-center gap-1 px-2.5 py-1 bg-gray-100 text-gray-700 rounded-full text-xs">
+                    <span>Daftar iCloud</span>
+                    <button type="button"
+                        @click="confirmDelete = { url: 'http://127.0.0.1:8000/settings/damage-categories/138', message: 'Hapus jenis kerusakan ini?' }"
+                        class="text-gray-400 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity"
+                        title="Hapus">
+                        <i class="fas fa-times text-[10px]"></i>
+                    </button>
+                </div>
+                                <div class="group inline-flex items-center gap-1 px-2.5 py-1 bg-gray-100 text-gray-700 rounded-full text-xs">
+                    <span>Jasa Pasang Backglass</span>
+                    <button type="button"
+                        @click="confirmDelete = { url: 'http://127.0.0.1:8000/settings/damage-categories/139', message: 'Hapus jenis kerusakan ini?' }"
+                        class="text-gray-400 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity"
+                        title="Hapus">
+                        <i class="fas fa-times text-[10px]"></i>
+                    </button>
+                </div>
+                                <div class="group inline-flex items-center gap-1 px-2.5 py-1 bg-gray-100 text-gray-700 rounded-full text-xs">
+                    <span>Lem LCD No Bongkar</span>
+                    <button type="button"
+                        @click="confirmDelete = { url: 'http://127.0.0.1:8000/settings/damage-categories/140', message: 'Hapus jenis kerusakan ini?' }"
+                        class="text-gray-400 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity"
+                        title="Hapus">
+                        <i class="fas fa-times text-[10px]"></i>
+                    </button>
+                </div>
+                                <div class="group inline-flex items-center gap-1 px-2.5 py-1 bg-gray-100 text-gray-700 rounded-full text-xs">
+                    <span>Update iOs</span>
+                    <button type="button"
+                        @click="confirmDelete = { url: 'http://127.0.0.1:8000/settings/damage-categories/141', message: 'Hapus jenis kerusakan ini?' }"
+                        class="text-gray-400 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity"
+                        title="Hapus">
+                        <i class="fas fa-times text-[10px]"></i>
+                    </button>
+                </div>
+                                <div class="group inline-flex items-center gap-1 px-2.5 py-1 bg-gray-100 text-gray-700 rounded-full text-xs">
+                    <span>Rakit</span>
+                    <button type="button"
+                        @click="confirmDelete = { url: 'http://127.0.0.1:8000/settings/damage-categories/142', message: 'Hapus jenis kerusakan ini?' }"
+                        class="text-gray-400 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity"
+                        title="Hapus">
+                        <i class="fas fa-times text-[10px]"></i>
+                    </button>
+                </div>
+                                <div class="group inline-flex items-center gap-1 px-2.5 py-1 bg-gray-100 text-gray-700 rounded-full text-xs">
+                    <span>Reball IC Power</span>
+                    <button type="button"
+                        @click="confirmDelete = { url: 'http://127.0.0.1:8000/settings/damage-categories/143', message: 'Hapus jenis kerusakan ini?' }"
+                        class="text-gray-400 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity"
+                        title="Hapus">
+                        <i class="fas fa-times text-[10px]"></i>
+                    </button>
+                </div>
+                                <div class="group inline-flex items-center gap-1 px-2.5 py-1 bg-gray-100 text-gray-700 rounded-full text-xs">
+                    <span>Restart, Reball CPU</span>
+                    <button type="button"
+                        @click="confirmDelete = { url: 'http://127.0.0.1:8000/settings/damage-categories/144', message: 'Hapus jenis kerusakan ini?' }"
+                        class="text-gray-400 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity"
+                        title="Hapus">
+                        <i class="fas fa-times text-[10px]"></i>
+                    </button>
+                </div>
+                                <div class="group inline-flex items-center gap-1 px-2.5 py-1 bg-gray-100 text-gray-700 rounded-full text-xs">
+                    <span>Fake Charging</span>
+                    <button type="button"
+                        @click="confirmDelete = { url: 'http://127.0.0.1:8000/settings/damage-categories/145', message: 'Hapus jenis kerusakan ini?' }"
+                        class="text-gray-400 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity"
+                        title="Hapus">
+                        <i class="fas fa-times text-[10px]"></i>
+                    </button>
+                </div>
+                                <div class="group inline-flex items-center gap-1 px-2.5 py-1 bg-gray-100 text-gray-700 rounded-full text-xs">
+                    <span>Mic Front Cam</span>
+                    <button type="button"
+                        @click="confirmDelete = { url: 'http://127.0.0.1:8000/settings/damage-categories/146', message: 'Hapus jenis kerusakan ini?' }"
+                        class="text-gray-400 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity"
+                        title="Hapus">
+                        <i class="fas fa-times text-[10px]"></i>
+                    </button>
+                </div>
+                                <div class="group inline-flex items-center gap-1 px-2.5 py-1 bg-gray-100 text-gray-700 rounded-full text-xs">
+                    <span>Jalur eMMC</span>
+                    <button type="button"
+                        @click="confirmDelete = { url: 'http://127.0.0.1:8000/settings/damage-categories/147', message: 'Hapus jenis kerusakan ini?' }"
+                        class="text-gray-400 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity"
+                        title="Hapus">
+                        <i class="fas fa-times text-[10px]"></i>
+                    </button>
+                </div>
+                            </div>
+            <p id="damage-empty-msg" class="text-sm text-gray-400 italic mb-4  hidden ">Belum ada jenis kerusakan. Tambahkan melalui form di bawah.</p>
+
+            <form method="POST" action="http://127.0.0.1:8000/settings/damage-categories" class="flex items-center gap-2">
+                <input type="hidden" name="_token" value="QcGHJCnlFiAsgxt43r8e9jbu6x8B2EgWXzTn2cXW" autocomplete="off">                <input type="text" name="name" placeholder="Nama kerusakan..."
+                    class="flex-1 px-3 py-2 text-sm bg-white border border-gray-200 rounded-lg focus:ring-2 focus:ring-yellow-500/30 focus:border-yellow-500 text-gray-900 outline-none"
+                    maxlength="255">
+                <button type="submit"
+                    class="px-3 py-2 bg-gradient-to-r from-yellow-500 to-amber-500 hover:from-yellow-400 hover:to-amber-400 text-white font-medium rounded-lg text-sm shadow-sm">
+                    <i class="fas fa-plus"></i>
+                </button>
+            </form>
+        </div>
+
+    </div>
+
+    
+    <div class="mt-6">
+        <div class="bg-white border border-gray-200 rounded-xl shadow-sm p-6 mb-6"
+    x-data="{
+        theme: 'default',
+        ui: 'default',
+        savedTheme: 'default',
+        savedUi: 'default',
+        get dirty() { return this.theme !== this.savedTheme || this.ui !== this.savedUi; },
+        preferDark() {
+            try { return localStorage.getItem('theme') === 'dark'; } catch (e) { return false; }
+        },
+        applyPreview() {
+            const root = document.documentElement;
+            root.dataset.theme = this.theme;
+            root.dataset.ui = this.ui;
+            root.classList.toggle('dark', this.ui === 'darkpremium' || this.preferDark());
+        },
+        resetPreview() {
+            this.theme = this.savedTheme;
+            this.ui = this.savedUi;
+            this.applyPreview();
+        }
+    }">
+    <form method="POST" action="http://127.0.0.1:8000/settings/appearance" class="space-y-6">
+        <input type="hidden" name="_token" value="QcGHJCnlFiAsgxt43r8e9jbu6x8B2EgWXzTn2cXW" autocomplete="off">        <input type="hidden" name="_method" value="PUT">
+        <div class="flex items-start gap-3">
+            <span class="mt-0.5 w-1 h-5 bg-yellow-500 rounded-full flex-shrink-0"></span>
+            <div>
+                <h3 class="text-sm font-semibold text-gray-900">Tampilan Aplikasi</h3>
+                <p class="text-xs text-gray-500 mt-1 leading-relaxed">Pilih warna tema dan gaya antarmuka. Pratinjau langsung terlihat di halaman ini — klik Simpan untuk menerapkan ke semua pengguna.</p>
+            </div>
+        </div>
+
+        <fieldset>
+            <legend class="text-[13px] font-semibold text-gray-800">Warna Tema</legend>
+            <p class="text-[11px] text-gray-500 mt-0.5 mb-3">Warna aksen untuk tombol, menu aktif, sorotan, sekaligus nuansa sidebar, header, latar, kartu, tabel, dan grafik.</p>
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+                                <label class="appearance-option flex items-center gap-3 rounded-lg px-3 py-2.5 cursor-pointer">
+                    <input type="radio" name="theme_color" value="default" class="sr-only"
+                        x-model="theme" @change="applyPreview()" checked>
+                    <span class="flex-shrink-0 w-6 h-6 rounded-full ring-1 ring-black/5"
+                        style="background: linear-gradient(135deg, #F59E0B, #D97706);"></span>
+                    <span class="min-w-0">
+                        <span class="block text-[13px] font-medium text-gray-800 truncate">Default Theme</span>
+                        <span class="block text-[10px] text-gray-400 tabular-nums">#F59E0B</span>
+                    </span>
+                </label>
+                                <label class="appearance-option flex items-center gap-3 rounded-lg px-3 py-2.5 cursor-pointer">
+                    <input type="radio" name="theme_color" value="ocean" class="sr-only"
+                        x-model="theme" @change="applyPreview()" >
+                    <span class="flex-shrink-0 w-6 h-6 rounded-full ring-1 ring-black/5"
+                        style="background: linear-gradient(135deg, #0EA5E9, #0284C7);"></span>
+                    <span class="min-w-0">
+                        <span class="block text-[13px] font-medium text-gray-800 truncate">Ocean Blue</span>
+                        <span class="block text-[10px] text-gray-400 tabular-nums">#0EA5E9</span>
+                    </span>
+                </label>
+                                <label class="appearance-option flex items-center gap-3 rounded-lg px-3 py-2.5 cursor-pointer">
+                    <input type="radio" name="theme_color" value="emerald" class="sr-only"
+                        x-model="theme" @change="applyPreview()" >
+                    <span class="flex-shrink-0 w-6 h-6 rounded-full ring-1 ring-black/5"
+                        style="background: linear-gradient(135deg, #10B981, #059669);"></span>
+                    <span class="min-w-0">
+                        <span class="block text-[13px] font-medium text-gray-800 truncate">Emerald Green</span>
+                        <span class="block text-[10px] text-gray-400 tabular-nums">#10B981</span>
+                    </span>
+                </label>
+                                <label class="appearance-option flex items-center gap-3 rounded-lg px-3 py-2.5 cursor-pointer">
+                    <input type="radio" name="theme_color" value="royal" class="sr-only"
+                        x-model="theme" @change="applyPreview()" >
+                    <span class="flex-shrink-0 w-6 h-6 rounded-full ring-1 ring-black/5"
+                        style="background: linear-gradient(135deg, #8B5CF6, #7C3AED);"></span>
+                    <span class="min-w-0">
+                        <span class="block text-[13px] font-medium text-gray-800 truncate">Royal Purple</span>
+                        <span class="block text-[10px] text-gray-400 tabular-nums">#8B5CF6</span>
+                    </span>
+                </label>
+                                <label class="appearance-option flex items-center gap-3 rounded-lg px-3 py-2.5 cursor-pointer">
+                    <input type="radio" name="theme_color" value="graphite" class="sr-only"
+                        x-model="theme" @change="applyPreview()" >
+                    <span class="flex-shrink-0 w-6 h-6 rounded-full ring-1 ring-black/5"
+                        style="background: linear-gradient(135deg, #64748B, #475569);"></span>
+                    <span class="min-w-0">
+                        <span class="block text-[13px] font-medium text-gray-800 truncate">Graphite Silver</span>
+                        <span class="block text-[10px] text-gray-400 tabular-nums">#64748B</span>
+                    </span>
+                </label>
+                                <label class="appearance-option flex items-center gap-3 rounded-lg px-3 py-2.5 cursor-pointer">
+                    <input type="radio" name="theme_color" value="cyan" class="sr-only"
+                        x-model="theme" @change="applyPreview()" >
+                    <span class="flex-shrink-0 w-6 h-6 rounded-full ring-1 ring-black/5"
+                        style="background: linear-gradient(135deg, #06B6D4, #0891B2);"></span>
+                    <span class="min-w-0">
+                        <span class="block text-[13px] font-medium text-gray-800 truncate">Midnight Cyan</span>
+                        <span class="block text-[10px] text-gray-400 tabular-nums">#06B6D4</span>
+                    </span>
+                </label>
+                                <label class="appearance-option flex items-center gap-3 rounded-lg px-3 py-2.5 cursor-pointer">
+                    <input type="radio" name="theme_color" value="rose" class="sr-only"
+                        x-model="theme" @change="applyPreview()" >
+                    <span class="flex-shrink-0 w-6 h-6 rounded-full ring-1 ring-black/5"
+                        style="background: linear-gradient(135deg, #F43F5E, #E11D48);"></span>
+                    <span class="min-w-0">
+                        <span class="block text-[13px] font-medium text-gray-800 truncate">Rose Pink</span>
+                        <span class="block text-[10px] text-gray-400 tabular-nums">#F43F5E</span>
+                    </span>
+                </label>
+                                <label class="appearance-option flex items-center gap-3 rounded-lg px-3 py-2.5 cursor-pointer">
+                    <input type="radio" name="theme_color" value="sunset" class="sr-only"
+                        x-model="theme" @change="applyPreview()" >
+                    <span class="flex-shrink-0 w-6 h-6 rounded-full ring-1 ring-black/5"
+                        style="background: linear-gradient(135deg, #F97316, #EA580C);"></span>
+                    <span class="min-w-0">
+                        <span class="block text-[13px] font-medium text-gray-800 truncate">Sunset Orange</span>
+                        <span class="block text-[10px] text-gray-400 tabular-nums">#F97316</span>
+                    </span>
+                </label>
+                                <label class="appearance-option flex items-center gap-3 rounded-lg px-3 py-2.5 cursor-pointer">
+                    <input type="radio" name="theme_color" value="teal" class="sr-only"
+                        x-model="theme" @change="applyPreview()" >
+                    <span class="flex-shrink-0 w-6 h-6 rounded-full ring-1 ring-black/5"
+                        style="background: linear-gradient(135deg, #14B8A6, #0F766E);"></span>
+                    <span class="min-w-0">
+                        <span class="block text-[13px] font-medium text-gray-800 truncate">Teal Luxury</span>
+                        <span class="block text-[10px] text-gray-400 tabular-nums">#14B8A6</span>
+                    </span>
+                </label>
+                            </div>
+        </fieldset>
+
+        <fieldset>
+            <legend class="text-[13px] font-semibold text-gray-800">Style UI</legend>
+            <p class="text-[11px] text-gray-500 mt-0.5 mb-3">Karakter permukaan, sudut, dan tipografi. Susunan halaman tidak berubah.</p>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                                <label class="appearance-option flex flex-col gap-2 rounded-lg p-2 cursor-pointer">
+                    <input type="radio" name="ui_style" value="default" class="sr-only"
+                        x-model="ui" @change="applyPreview()" checked>
+                    <span class="ui-thumb ui-thumb-default" aria-hidden="true">
+                        <span class="ui-thumb-side"></span>
+                        <span class="ui-thumb-main">
+                            <span class="ui-thumb-bar"></span>
+                            <span class="ui-thumb-row">
+                                <span class="ui-thumb-card"></span>
+                                <span class="ui-thumb-card"></span>
+                            </span>
+                            <span class="ui-thumb-btn"></span>
+                        </span>
+                    </span>
+                    <span class="min-w-0 px-0.5 pb-0.5">
+                        <span class="block text-[12px] font-semibold text-gray-800 leading-tight">Default UI</span>
+                        <span class="block text-[10.5px] text-gray-500 leading-snug mt-0.5">Tampilan asli Juneo Phone</span>
+                    </span>
+                </label>
+                                <label class="appearance-option flex flex-col gap-2 rounded-lg p-2 cursor-pointer">
+                    <input type="radio" name="ui_style" value="minimal" class="sr-only"
+                        x-model="ui" @change="applyPreview()" >
+                    <span class="ui-thumb ui-thumb-minimal" aria-hidden="true">
+                        <span class="ui-thumb-side"></span>
+                        <span class="ui-thumb-main">
+                            <span class="ui-thumb-bar"></span>
+                            <span class="ui-thumb-row">
+                                <span class="ui-thumb-card"></span>
+                                <span class="ui-thumb-card"></span>
+                            </span>
+                            <span class="ui-thumb-btn"></span>
+                        </span>
+                    </span>
+                    <span class="min-w-0 px-0.5 pb-0.5">
+                        <span class="block text-[12px] font-semibold text-gray-800 leading-tight">Modern Minimalist</span>
+                        <span class="block text-[10.5px] text-gray-500 leading-snug mt-0.5">Bersih, datar, tanpa bayangan berat</span>
+                    </span>
+                </label>
+                                <label class="appearance-option flex flex-col gap-2 rounded-lg p-2 cursor-pointer">
+                    <input type="radio" name="ui_style" value="clay" class="sr-only"
+                        x-model="ui" @change="applyPreview()" >
+                    <span class="ui-thumb ui-thumb-clay" aria-hidden="true">
+                        <span class="ui-thumb-side"></span>
+                        <span class="ui-thumb-main">
+                            <span class="ui-thumb-bar"></span>
+                            <span class="ui-thumb-row">
+                                <span class="ui-thumb-card"></span>
+                                <span class="ui-thumb-card"></span>
+                            </span>
+                            <span class="ui-thumb-btn"></span>
+                        </span>
+                    </span>
+                    <span class="min-w-0 px-0.5 pb-0.5">
+                        <span class="block text-[12px] font-semibold text-gray-800 leading-tight">Claymorphism</span>
+                        <span class="block text-[10.5px] text-gray-500 leading-snug mt-0.5">Permukaan lembut dengan bayangan puffy</span>
+                    </span>
+                </label>
+                                <label class="appearance-option flex flex-col gap-2 rounded-lg p-2 cursor-pointer">
+                    <input type="radio" name="ui_style" value="saas" class="sr-only"
+                        x-model="ui" @change="applyPreview()" >
+                    <span class="ui-thumb ui-thumb-saas" aria-hidden="true">
+                        <span class="ui-thumb-side"></span>
+                        <span class="ui-thumb-main">
+                            <span class="ui-thumb-bar"></span>
+                            <span class="ui-thumb-row">
+                                <span class="ui-thumb-card"></span>
+                                <span class="ui-thumb-card"></span>
+                            </span>
+                            <span class="ui-thumb-btn"></span>
+                        </span>
+                    </span>
+                    <span class="min-w-0 px-0.5 pb-0.5">
+                        <span class="block text-[12px] font-semibold text-gray-800 leading-tight">Modern SaaS</span>
+                        <span class="block text-[10.5px] text-gray-500 leading-snug mt-0.5">Kartu tegas, rapi, dan padat data</span>
+                    </span>
+                </label>
+                                <label class="appearance-option flex flex-col gap-2 rounded-lg p-2 cursor-pointer">
+                    <input type="radio" name="ui_style" value="bento" class="sr-only"
+                        x-model="ui" @change="applyPreview()" >
+                    <span class="ui-thumb ui-thumb-bento" aria-hidden="true">
+                        <span class="ui-thumb-side"></span>
+                        <span class="ui-thumb-main">
+                            <span class="ui-thumb-bar"></span>
+                            <span class="ui-thumb-row">
+                                <span class="ui-thumb-card"></span>
+                                <span class="ui-thumb-card"></span>
+                            </span>
+                            <span class="ui-thumb-btn"></span>
+                        </span>
+                    </span>
+                    <span class="min-w-0 px-0.5 pb-0.5">
+                        <span class="block text-[12px] font-semibold text-gray-800 leading-tight">Bento Grid</span>
+                        <span class="block text-[10.5px] text-gray-500 leading-snug mt-0.5">Kotak besar, border jelas, grid terasa</span>
+                    </span>
+                </label>
+                                <label class="appearance-option flex flex-col gap-2 rounded-lg p-2 cursor-pointer">
+                    <input type="radio" name="ui_style" value="glass" class="sr-only"
+                        x-model="ui" @change="applyPreview()" >
+                    <span class="ui-thumb ui-thumb-glass" aria-hidden="true">
+                        <span class="ui-thumb-side"></span>
+                        <span class="ui-thumb-main">
+                            <span class="ui-thumb-bar"></span>
+                            <span class="ui-thumb-row">
+                                <span class="ui-thumb-card"></span>
+                                <span class="ui-thumb-card"></span>
+                            </span>
+                            <span class="ui-thumb-btn"></span>
+                        </span>
+                    </span>
+                    <span class="min-w-0 px-0.5 pb-0.5">
+                        <span class="block text-[12px] font-semibold text-gray-800 leading-tight">Glassmorphism</span>
+                        <span class="block text-[10.5px] text-gray-500 leading-snug mt-0.5">Permukaan kaca transparan dengan blur</span>
+                    </span>
+                </label>
+                                <label class="appearance-option flex flex-col gap-2 rounded-lg p-2 cursor-pointer">
+                    <input type="radio" name="ui_style" value="apple" class="sr-only"
+                        x-model="ui" @change="applyPreview()" >
+                    <span class="ui-thumb ui-thumb-apple" aria-hidden="true">
+                        <span class="ui-thumb-side"></span>
+                        <span class="ui-thumb-main">
+                            <span class="ui-thumb-bar"></span>
+                            <span class="ui-thumb-row">
+                                <span class="ui-thumb-card"></span>
+                                <span class="ui-thumb-card"></span>
+                            </span>
+                            <span class="ui-thumb-btn"></span>
+                        </span>
+                    </span>
+                    <span class="min-w-0 px-0.5 pb-0.5">
+                        <span class="block text-[12px] font-semibold text-gray-800 leading-tight">Apple-Inspired</span>
+                        <span class="block text-[10.5px] text-gray-500 leading-snug mt-0.5">Bersih, tenang, tombol pill, font sistem</span>
+                    </span>
+                </label>
+                                <label class="appearance-option flex flex-col gap-2 rounded-lg p-2 cursor-pointer">
+                    <input type="radio" name="ui_style" value="darkpremium" class="sr-only"
+                        x-model="ui" @change="applyPreview()" >
+                    <span class="ui-thumb ui-thumb-darkpremium" aria-hidden="true">
+                        <span class="ui-thumb-side"></span>
+                        <span class="ui-thumb-main">
+                            <span class="ui-thumb-bar"></span>
+                            <span class="ui-thumb-row">
+                                <span class="ui-thumb-card"></span>
+                                <span class="ui-thumb-card"></span>
+                            </span>
+                            <span class="ui-thumb-btn"></span>
+                        </span>
+                    </span>
+                    <span class="min-w-0 px-0.5 pb-0.5">
+                        <span class="block text-[12px] font-semibold text-gray-800 leading-tight">Dark Premium</span>
+                        <span class="block text-[10.5px] text-gray-500 leading-snug mt-0.5">Selalu gelap dengan aksen hairline</span>
+                    </span>
+                </label>
+                            </div>
+        </fieldset>
+
+        <div class="flex flex-wrap items-center gap-2.5 pt-4 border-t border-gray-100">
+            <button type="submit"
+                class="px-4 py-2 bg-gradient-to-r from-yellow-500 to-amber-500 hover:from-yellow-400 hover:to-amber-400 text-white text-sm font-medium rounded-lg flex items-center gap-2 shadow-sm shadow-yellow-500/25 transition-colors">
+                <i class="fas fa-save text-xs"></i>
+                Simpan Tampilan
+            </button>
+            <button type="button" @click="resetPreview()" :disabled="!dirty"
+                class="px-3 py-2 text-sm font-medium rounded-lg text-gray-600 hover:text-gray-900 hover:bg-gray-100 disabled:opacity-40 disabled:cursor-not-allowed transition-colors">
+                Batalkan Pratinjau
+            </button>
+            <span x-show="dirty" x-cloak class="text-[11px] text-amber-700 ml-auto">Pratinjau belum disimpan</span>
+        </div>
+    </form>
+</div>
+    </div>
+</div>
+                </div>
+            </main>
+
+            
+            <footer class="app-footer flex-shrink-0 border-t border-gray-200 bg-white px-4 py-2.5 lg:px-6">
+                <p class="text-center text-[11px] leading-none tracking-wide text-gray-400 tabular-nums">
+                    &copy; 2026 Juneo Phone. All rights reserved.
+                </p>
+            </footer>
+        </div>
+    </div>
+
+    
+    <div x-show="confirmDelete" x-cloak
+        x-transition:enter="transition-opacity duration-100"
+        x-transition:enter-start="opacity-0"
+        x-transition:enter-end="opacity-100"
+        x-transition:leave="transition-opacity duration-75"
+        x-transition:leave-start="opacity-100"
+        x-transition:leave-end="opacity-0"
+        class="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm">
+        <div @click.stop class="app-modal bg-white rounded-2xl shadow-2xl p-6 w-full max-w-md mx-4 border border-gray-200">
+            <div class="text-center">
+                <div class="flex items-center justify-end mb-2">
+                    <button @click="confirmDelete = null" title="Tutup" class="text-gray-400 hover:text-gray-600 -mr-2"><i class="fas fa-times"></i></button>
+                </div>
+                <div class="mx-auto w-12 h-12 rounded-full flex items-center justify-center mb-4"
+                    :class="confirmDelete?.method === 'DELETE' || !confirmDelete?.method ? 'bg-red-100' : 'bg-blue-100'">
+                    <i class="text-xl"
+                        :class="confirmDelete?.method === 'DELETE' || !confirmDelete?.method ? 'fas fa-trash text-red-500' : (confirmDelete?.icon || 'fas fa-save text-blue-500')"></i>
+                </div>
+                <h3 class="text-lg font-semibold text-gray-900 mb-2" x-text="confirmDelete?.title || 'Konfirmasi Hapus'"></h3>
+                <p class="text-sm text-gray-600 mb-6" x-text="confirmDelete?.message"></p>
+                <div class="flex gap-3 justify-center">
+                    <button @click="confirmDelete = null"
+                        class="px-5 py-2 text-sm font-medium text-gray-700 bg-gray-100 hover:bg-gray-200 rounded-xl">
+                        Batal
+                    </button>
+                    <form :action="confirmDelete?.url" method="POST">
+                        <input type="hidden" name="_token" value="QcGHJCnlFiAsgxt43r8e9jbu6x8B2EgWXzTn2cXW" autocomplete="off">                        <input type="hidden" name="_method" :value="confirmDelete?.method || 'DELETE'">
+                        <button type="submit"
+                            class="px-5 py-2 text-sm font-medium text-white rounded-xl"
+                            :class="confirmDelete?.method === 'DELETE' || !confirmDelete?.method ? 'bg-red-600 hover:bg-red-700' : 'bg-blue-600 hover:bg-blue-700'">
+                            <span x-text="confirmDelete?.confirmText || 'Ya, Hapus'"></span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    
+    <div x-show="confirmLogout" x-cloak
+        x-transition:enter="transition-opacity duration-100"
+        x-transition:enter-start="opacity-0"
+        x-transition:enter-end="opacity-100"
+        x-transition:leave="transition-opacity duration-75"
+        x-transition:leave-start="opacity-100"
+        x-transition:leave-end="opacity-0"
+        class="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm">
+        <div @click.stop class="app-modal bg-white rounded-2xl shadow-2xl p-6 w-full max-w-md mx-4 border border-gray-200">
+            <div class="text-center">
+                <div class="flex items-center justify-end mb-2">
+                    <button @click="confirmLogout = false" title="Tutup" class="text-gray-400 hover:text-gray-600 -mr-2"><i class="fas fa-times"></i></button>
+                </div>
+                <div class="mx-auto w-12 h-12 rounded-full bg-yellow-100 flex items-center justify-center mb-4">
+                    <i class="fas fa-sign-out-alt text-yellow-600 text-xl"></i>
+                </div>
+                <h3 class="text-lg font-semibold text-gray-900 mb-2">Konfirmasi Logout</h3>
+                <p class="text-sm text-gray-600 mb-6">Yakin ingin keluar dari aplikasi?</p>
+                <div class="flex gap-3 justify-center">
+                    <button @click="confirmLogout = false"
+                        class="px-5 py-2 text-sm font-medium text-gray-700 bg-gray-100 hover:bg-gray-200 rounded-xl">
+                        Batal
+                    </button>
+                    <form method="POST" action="http://127.0.0.1:8000/logout">
+                        <input type="hidden" name="_token" value="QcGHJCnlFiAsgxt43r8e9jbu6x8B2EgWXzTn2cXW" autocomplete="off">                        <button type="submit"
+                            class="px-5 py-2 text-sm font-medium text-white bg-gradient-to-r from-yellow-500 to-amber-500 hover:from-yellow-400 hover:to-amber-400 rounded-xl shadow-lg shadow-yellow-500/25">
+                            Ya, Logout
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            var desktop = document.querySelector('.sidebar-desktop');
+            if (!desktop) return;
+
+            var tip = document.createElement('div');
+            tip.className = 'sidebar-tooltip';
+            document.body.appendChild(tip);
+
+            function isCollapsed() {
+                if (getComputedStyle(desktop).display === 'none') return false;
+                return desktop.classList.contains('sidebar-collapsed') || window.innerWidth < 1024;
+            }
+
+            function showTip(link) {
+                if (!isCollapsed()) return;
+                var label = link.getAttribute('data-tooltip');
+                if (!label) return;
+                var rect = link.getBoundingClientRect();
+                tip.textContent = label;
+                tip.style.top = (rect.top + rect.height / 2) + 'px';
+                tip.style.left = (rect.right + 12) + 'px';
+                tip.classList.add('show');
+            }
+
+            function hideTip() {
+                tip.classList.remove('show');
+            }
+
+            desktop.querySelectorAll('nav a').forEach(function (link) {
+                var textSpan = null;
+                link.childNodes.forEach(function (node) {
+                    if (node.nodeType === 1 && node.classList.contains('sidebar-text')) {
+                        textSpan = node;
+                    }
+                });
+                var label = textSpan ? textSpan.textContent.trim() : '';
+                if (!label) return;
+
+                link.setAttribute('data-tooltip', label);
+                link.setAttribute('aria-label', label);
+
+                link.addEventListener('mouseenter', function () { showTip(link); });
+                link.addEventListener('mouseleave', hideTip);
+                link.addEventListener('focus', function () { showTip(link); });
+                link.addEventListener('blur', hideTip);
+                link.addEventListener('click', hideTip);
+            });
+
+            desktop.querySelector('nav').addEventListener('scroll', hideTip);
+        });
+    </script>
+
+    </body>
+</html>

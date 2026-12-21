@@ -17,38 +17,6 @@ use Barryvdh\DomPDF\Facade\Pdf;
 
 class ServiceController extends Controller
 {
-    public function queue()
-    {
-        $services = Service::with(['customer', 'serviceItems'])
-            ->queue()
-            ->paginate(10)
-            ->withQueryString();
-
-        $completedServices = Service::with(['customer', 'serviceItems'])
-            ->where('status', 'selesai')
-            ->orderBy('tanggal_selesai', 'desc')
-            ->orderBy('tanggal', 'desc')
-            ->paginate(10, ['*'], 'completed_page')
-            ->withQueryString();
-
-        $statusCount = Service::select('status', DB::raw('COUNT(*) as total'))
-            ->groupBy('status')
-            ->pluck('total', 'status');
-
-        $urgentCount = Service::whereIn('status', ['menunggu', 'dikerjakan'])
-            ->where('tanggal', '<=', now()->subDays(5))
-            ->count();
-
-        $warningCount = Service::whereIn('status', ['menunggu', 'dikerjakan'])
-            ->where('tanggal', '>', now()->subDays(5))
-            ->where('tanggal', '<=', now()->subDays(3))
-            ->count();
-
-        $helpers = Helper::where('role', 'teknisi')->orderBy('id')->get();
-
-        return view('services.queue', compact('services', 'completedServices', 'statusCount', 'urgentCount', 'warningCount', 'helpers'));
-    }
-
     public function index()
     {
         $services = Service::with(['customer', 'serviceItems'])
@@ -407,7 +375,7 @@ class ServiceController extends Controller
         $service->load('customer', 'serviceItems');
         $pdf = Pdf::loadView('exports.pdf-service', compact('service'));
         $itemCount = $service->serviceItems->count();
-        $height = min(800, 240 + ($itemCount * 20) + 10);
+        $height = min(1100, 250 + ($itemCount * 32) + 10);
         $pdf->setPaper([0, 0, 164.41, $height]);
         $pdf->setOption('isRemoteEnabled', true);
         return $pdf->stream('nota-service-' . $service->service_number . '.pdf');

@@ -10,14 +10,23 @@
         ? asset('logo-display.png') . '?v=' . filemtime($settingsLogoDisplayPath)
         : (!empty($settings['logo']) ? asset('storage/' . $settings['logo']) : null);
 @endphp
-<div class="max-w-2xl mx-auto">
-    <div class="bg-white border border-gray-200 rounded-xl shadow-sm p-6">
+<div class="w-full space-y-6">
+        {{-- Kartu Pengaturan Utama (full width) --}}
+        <div class="w-full bg-white border border-gray-200 rounded-xl shadow-sm p-5 lg:p-6">
         <form method="POST" action="{{ route('settings.update') }}" enctype="multipart/form-data" x-data="{
             loading: false,
             previewLogo: null,
         }" @submit="loading = true">
             @csrf
             @method('PUT')
+
+            <div class="flex items-start gap-3 mb-5">
+                <span class="mt-0.5 w-1 h-5 bg-yellow-500 rounded-full flex-shrink-0"></span>
+                <div>
+                    <h3 class="text-sm font-semibold text-gray-900">Pengaturan Utama</h3>
+                    <p class="text-xs text-gray-500 mt-1">Identitas toko, kebutuhan pribadi, dan data yang tampil di nota.</p>
+                </div>
+            </div>
 
             <div class="space-y-4">
                 <div>
@@ -44,26 +53,30 @@
                         </div>
                     </div>
                 </div>
-                <div>
-                    <label class="block text-sm font-medium text-gray-700 mb-1">Nama</label>
-                    <input type="text" name="nama_toko" value="{{ old('nama_toko', $settings['nama_toko'] ?? 'Juneo Phone') }}"
-                        class="w-full px-4 py-2.5 bg-white border border-gray-200 rounded-lg focus:ring-2 focus:ring-yellow-500/30 focus:border-yellow-500 text-gray-900 outline-none">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Nama</label>
+                        <input type="text" name="nama_toko" value="{{ old('nama_toko', $settings['nama_toko'] ?? 'Juneo Phone') }}"
+                            class="w-full px-4 py-2.5 bg-white border border-gray-200 rounded-lg focus:ring-2 focus:ring-yellow-500/30 focus:border-yellow-500 text-gray-900 outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Subtitle</label>
+                        <input type="text" name="subtitle" value="{{ old('subtitle', $settings['subtitle'] ?? '') }}"
+                            class="w-full px-4 py-2.5 bg-white border border-gray-200 rounded-lg focus:ring-2 focus:ring-yellow-500/30 focus:border-yellow-500 text-gray-900 outline-none"
+                            placeholder="Service Hp Android & iPhone">
+                    </div>
                 </div>
-                <div>
-                    <label class="block text-sm font-medium text-gray-700 mb-1">Subtitle</label>
-                    <input type="text" name="subtitle" value="{{ old('subtitle', $settings['subtitle'] ?? '') }}"
-                        class="w-full px-4 py-2.5 bg-white border border-gray-200 rounded-lg focus:ring-2 focus:ring-yellow-500/30 focus:border-yellow-500 text-gray-900 outline-none"
-                        placeholder="Service Hp Android & iPhone">
-                </div>
-                <div>
-                    <label class="block text-sm font-medium text-gray-700 mb-1">Alamat</label>
-                    <textarea name="alamat" rows="2"
-                        class="w-full px-4 py-2.5 bg-white border border-gray-200 rounded-lg focus:ring-2 focus:ring-yellow-500/30 focus:border-yellow-500 text-gray-900 outline-none">{{ old('alamat', $settings['alamat'] ?? '') }}</textarea>
-                </div>
-                <div>
-                    <label class="block text-sm font-medium text-gray-700 mb-1">Telepon</label>
-                    <input type="text" name="telepon" value="{{ old('telepon', $settings['telepon'] ?? '') }}"
-                        class="w-full px-4 py-2.5 bg-white border border-gray-200 rounded-lg focus:ring-2 focus:ring-yellow-500/30 focus:border-yellow-500 text-gray-900 outline-none">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Alamat</label>
+                        <textarea name="alamat" rows="2"
+                            class="w-full px-4 py-2.5 bg-white border border-gray-200 rounded-lg focus:ring-2 focus:ring-yellow-500/30 focus:border-yellow-500 text-gray-900 outline-none">{{ old('alamat', $settings['alamat'] ?? '') }}</textarea>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Telepon</label>
+                        <input type="text" name="telepon" value="{{ old('telepon', $settings['telepon'] ?? '') }}"
+                            class="w-full px-4 py-2.5 bg-white border border-gray-200 rounded-lg focus:ring-2 focus:ring-yellow-500/30 focus:border-yellow-500 text-gray-900 outline-none">
+                    </div>
                 </div>
             </div>
 
@@ -73,34 +86,40 @@
                     <div class="w-1 h-5 bg-orange-500 rounded-full"></div>
                     <span class="text-xs font-semibold text-gray-500 uppercase tracking-wider">Kebutuhan Pribadi (Default)</span>
                 </div>
-                <p class="text-xs text-gray-500 mb-4">Nominal default Kebutuhan Pribadi. Akan otomatis tercatat setiap hari. Bisa diubah per hari di halaman Kebutuhan Pribadi.</p>
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <p class="text-xs text-gray-500 mb-4">Nominal default Kebutuhan Pribadi yang dipakai di halaman Kebutuhan Pribadi. Bisa diubah per hari di halaman tersebut. Kosongkan kolom bila tidak ada nominal.</p>
+                @php
+                    // Tanpa angka hardcoded: tampilkan persis nilai tersimpan, kosong bila belum diisi.
+                    $biayaField = function (string $key) use ($settings): string {
+                        $raw = $settings[$key] ?? null;
+                        return filled($raw) ? number_format((int) $raw, 0, ',', '.') : '';
+                    };
+                @endphp
+                <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4">
                     <div>
                         <label class="block text-sm font-medium text-gray-700 mb-1">Bank Jago</label>
                         <input type="text" inputmode="numeric" name="biaya_bank_jago"
-                            value="{{ old('biaya_bank_jago', number_format((int)($settings['biaya_bank_jago'] ?? 110000), 0, ',', '.')) }}"
+                            value="{{ old('biaya_bank_jago', $biayaField('biaya_bank_jago')) }}"
                             class="w-full px-4 py-2.5 bg-white border border-gray-200 rounded-lg focus:ring-2 focus:ring-yellow-500/30 focus:border-yellow-500 text-gray-900 outline-none text-right"
                             oninput="this.value = this.value.replace(/\D/g, '').replace(/\B(?=(\d{3})+(?!\d))/g, '.')">
                     </div>
                     <div>
                         <label class="block text-sm font-medium text-gray-700 mb-1">Fee Edi</label>
                         <input type="text" inputmode="numeric" name="biaya_fee_edi"
-                            value="{{ old('biaya_fee_edi', number_format((int)($settings['biaya_fee_edi'] ?? 60000), 0, ',', '.')) }}"
+                            value="{{ old('biaya_fee_edi', $biayaField('biaya_fee_edi')) }}"
                             class="w-full px-4 py-2.5 bg-white border border-gray-200 rounded-lg focus:ring-2 focus:ring-yellow-500/30 focus:border-yellow-500 text-gray-900 outline-none text-right"
                             oninput="this.value = this.value.replace(/\D/g, '').replace(/\B(?=(\d{3})+(?!\d))/g, '.')">
                     </div>
                     <div>
                         <label class="block text-sm font-medium text-gray-700 mb-1">Fee Nur</label>
                         <input type="text" inputmode="numeric" name="biaya_fee_nur"
-                            value="{{ old('biaya_fee_nur', number_format((int)($settings['biaya_fee_nur'] ?? 30000), 0, ',', '.')) }}"
+                            value="{{ old('biaya_fee_nur', $biayaField('biaya_fee_nur')) }}"
                             class="w-full px-4 py-2.5 bg-white border border-gray-200 rounded-lg focus:ring-2 focus:ring-yellow-500/30 focus:border-yellow-500 text-gray-900 outline-none text-right"
                             oninput="this.value = this.value.replace(/\D/g, '').replace(/\B(?=(\d{3})+(?!\d))/g, '.')">
                     </div>
                     <div>
                         <label class="block text-sm font-medium text-gray-700 mb-1">Lainnya</label>
                         <input type="text" inputmode="numeric" name="biaya_lainnya"
-                            value="{{ old('biaya_lainnya', ((int)($settings['biaya_lainnya'] ?? 0) > 0 ? number_format((int)($settings['biaya_lainnya'] ?? 0), 0, ',', '.') : '')) }}"
-                            placeholder="0"
+                            value="{{ old('biaya_lainnya', $biayaField('biaya_lainnya')) }}"
                             class="w-full px-4 py-2.5 bg-white border border-gray-200 rounded-lg focus:ring-2 focus:ring-yellow-500/30 focus:border-yellow-500 text-gray-900 outline-none text-right"
                             oninput="this.value = this.value.replace(/\D/g, '').replace(/\B(?=(\d{3})+(?!\d))/g, '.')">
                     </div>
@@ -135,13 +154,13 @@
                     class="px-4 py-2 bg-gradient-to-r from-yellow-500 to-amber-500 hover:from-yellow-400 hover:to-amber-400 text-white font-medium rounded-lg flex items-center gap-2 shadow-sm shadow-yellow-500/25 disabled:opacity-50 disabled:cursor-not-allowed">
                     <i x-show="!loading" class="fas fa-save"></i>
                     <i x-show="loading" class="fas fa-spinner fa-spin"></i>
-                    <span x-text="loading ? 'Menyimpan...' : 'Simpan'"></span>
+                    <span x-text="loading ? 'Menyimpan' : 'Simpan'"></span>
                 </button>
             </div>
         </form>
 
-        {{-- Kategori Kerusakan --}}
-        <div class="mt-6">
+        {{-- Kategori Kerusakan (disembunyikan agar halaman Pengaturan tidak berantakan) --}}
+        <div class="mt-6 hidden">
             <div class="flex items-center gap-2 mb-3">
                 <div class="w-1 h-5 bg-yellow-500 rounded-full"></div>
                 <span class="text-xs font-semibold text-gray-500 uppercase tracking-wider">Jenis Kerusakan</span>
@@ -167,7 +186,7 @@
 
             <form method="POST" action="{{ route('settings.damage-categories.store') }}" class="flex items-center gap-2">
                 @csrf
-                <input type="text" name="name" placeholder="Nama kerusakan..."
+                <input type="text" name="name" placeholder="Nama kerusakan"
                     class="flex-1 px-3 py-2 text-sm bg-white border border-gray-200 rounded-lg focus:ring-2 focus:ring-yellow-500/30 focus:border-yellow-500 text-gray-900 outline-none"
                     maxlength="255">
                 <button type="submit"
@@ -177,6 +196,9 @@
             </form>
         </div>
 
-    </div>
+        </div>
+
+        {{-- Mode Tampilan (Warna Tema & Style UI), full width --}}
+        @include('settings._appearance')
 </div>
 @endsection

@@ -21,7 +21,7 @@
                     class="px-4 py-2 bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-400 hover:to-blue-500 text-white font-medium rounded-lg text-sm flex items-center gap-2 shadow-sm">
                     <i class="fas fa-edit"></i> Edit
                 </a>
-                <button type="button" onclick="document.getElementById('previewModal').classList.remove('hidden')"
+                <button type="button" onclick="openNotaPreview()"
                     class="px-4 py-2 bg-gradient-to-r from-yellow-500 to-amber-500 hover:from-yellow-400 hover:to-amber-400 text-white font-medium rounded-lg text-sm flex items-center gap-2 shadow-sm">
                     <i class="fas fa-print"></i> Cetak Nota
                 </button>
@@ -272,20 +272,22 @@
 
 {{-- Modal Preview Cetak Nota --}}
 <div id="previewModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm">
-    <div onclick="event.stopPropagation()" class="bg-white rounded-2xl shadow-2xl p-6 w-full max-w-lg mx-4 border border-gray-200 max-h-[90vh] overflow-y-auto">
-        <div class="flex items-center justify-between mb-4">
+    <div onclick="event.stopPropagation()" class="bg-white rounded-2xl shadow-2xl p-4 sm:p-6 w-full max-w-2xl mx-4 border border-gray-200 flex flex-col h-[92vh] max-h-[92vh]">
+        <div class="flex items-center justify-between mb-3 sm:mb-4 flex-shrink-0">
             <h3 class="text-lg font-semibold text-gray-900">Preview Nota</h3>
             <button onclick="document.getElementById('previewModal').classList.add('hidden')" class="text-gray-400 hover:text-gray-600">
                 <i class="fas fa-times"></i>
             </button>
         </div>
-        <div class="bg-gray-100 rounded-lg p-4 flex justify-center" style="overflow-x: auto;">
-            <div id="notaPreview" class="bg-white shadow-sm" style="width: 58mm; transform: scale(1.5); transform-origin: top center;">
-                @include('exports.partials.nota-content')
+        <div class="nota-preview-stage bg-gray-100 rounded-lg p-3 sm:p-5 overflow-auto flex-1 min-h-0">
+            <div class="nota-preview-wrap flex min-h-full">
+                <div id="notaPreview" class="nota-preview bg-white shadow-sm m-auto" style="width: 58mm; zoom: 1;">
+                    @include('exports.partials.nota-content')
+                </div>
             </div>
         </div>
 
-        <div class="flex items-center justify-center gap-3 mt-4 pt-4 border-t border-gray-100">
+        <div class="flex items-center justify-center gap-3 mt-3 sm:mt-4 pt-3 sm:pt-4 border-t border-gray-100 flex-shrink-0 flex-wrap">
             <button onclick="document.getElementById('previewModal').classList.add('hidden')"
                 class="px-5 py-2 text-sm font-medium text-gray-700 bg-gray-100 hover:bg-gray-200 rounded-xl">
                 Tutup
@@ -304,28 +306,76 @@
 
 @push('scripts')
 <script>
+function fitNotaPreview() {
+    var stage = document.querySelector('.nota-preview-stage');
+    var nota = document.getElementById('notaPreview');
+    var modal = document.getElementById('previewModal');
+    if (!stage || !nota || !modal || modal.classList.contains('hidden')) return;
+    nota.style.zoom = '1';
+    var st = getComputedStyle(stage);
+    var availH = stage.clientHeight - parseFloat(st.paddingTop) - parseFloat(st.paddingBottom);
+    var availW = stage.clientWidth - parseFloat(st.paddingLeft) - parseFloat(st.paddingRight);
+    var baseH = nota.offsetHeight;
+    var baseW = nota.offsetWidth;
+    if (!baseH || !baseW) return;
+    // Isi lebar preview semaksimal mungkin (maks 2.4x), jangan lebih lebar dari ruang tersedia.
+    // Jika nota tinggi, kecilkan hanya sampai batas tetap terbaca lalu biarkan bisa di-scroll.
+    var maxZoom = Math.min(availW / baseW, 2.4);
+    var minZoom = Math.min(maxZoom, 1.6);
+    var zoom = Math.min(availH / baseH, maxZoom);
+    zoom = Math.max(zoom, minZoom);
+    nota.style.zoom = zoom.toFixed(3);
+}
+
+function openNotaPreview() {
+    document.getElementById('previewModal').classList.remove('hidden');
+    fitNotaPreview();
+    requestAnimationFrame(fitNotaPreview);
+}
+
+window.addEventListener('resize', fitNotaPreview);
+
 function printPreview() {
-    const printContent = document.getElementById('notaPreview').innerHTML;
-    const originalTitle = document.title;
-    document.title = 'Nota Service - {{ $service->service_number }}';
-    const win = window.open('', '', 'width=340,height=800');
-    win.document.write('\
+    var printContent = document.getElementById('notaPreview').innerHTML;
+    var iframe = document.createElement('iframe');
+    iframe.style.position = 'fixed';
+    iframe.style.right = '0';
+    iframe.style.bottom = '0';
+    iframe.style.width = '0';
+    iframe.style.height = '0';
+    iframe.style.border = '0';
+    iframe.style.visibility = 'hidden';
+    document.body.appendChild(iframe);
+
+    var doc = iframe.contentWindow.document;
+    doc.open();
+    doc.write('\
         <html>\
         <head>\
+            <meta charset="utf-8">\
             <title>Nota Service - {{ $service->service_number }}</title>\
             <style>\
-                @page { margin: 0; }\
-                body { font-family: "Helvetica", "Arial", sans-serif; font-size: 9px; color: #000; margin: 0; padding: 0; width: 58mm; }\
+                @page { size: 58mm auto; margin: 0; }\
+                html, body { background: #fff !important; color: #000 !important; margin: 0; padding: 0; }\
+                body { font-family: "Helvetica", "Arial", sans-serif; font-size: 10px; width: 58mm; -webkit-print-color-adjust: exact; print-color-adjust: exact; }\
                 * { box-sizing: border-box; }\
                 .nota-content h1 { font-family: "Helvetica", "Arial", sans-serif !important; font-weight: 700 !important; color: #000 !important; }\
+                .nota-content table { border: 0 !important; border-radius: 0 !important; background: transparent !important; }\
+                .nota-content table th { border-left: 0 !important; border-right: 0 !important; background: #eee !important; color: #000 !important; }\
+                .nota-content table td { border-left: 0 !important; border-right: 0 !important; color: #000 !important; }\
             </style>\
         </head>\
-        <body onload="window.print();window.close()">' + printContent + '\
+        <body>' + printContent + '\
         </body>\
         </html>\
     ');
-    win.document.close();
-    setTimeout(function() { document.title = originalTitle; }, 100);
+    doc.close();
+
+    setTimeout(function () {
+        iframe.contentWindow.focus();
+        iframe.contentWindow.print();
+        setTimeout(function () { if (iframe.parentNode) iframe.parentNode.removeChild(iframe); }, 1000);
+    }, 250);
 }
 </script>
 @endpush

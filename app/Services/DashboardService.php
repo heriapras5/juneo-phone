@@ -4,6 +4,7 @@ namespace App\Services;
 
 use App\Models\BiayaHarian;
 use App\Models\Service;
+use App\Support\Tanggal;
 use Carbon\Carbon;
 
 class DashboardService
@@ -63,18 +64,21 @@ class DashboardService
                 default => Carbon::parse($label),
             };
             return match ($period) {
-                'daily' => $parsed->format('d M'),
-                'weekly' => $parsed->format('d M') . '-' . $parsed->copy()->endOfWeek()->format('d M'),
-                default => $parsed->format('M Y'),
+                'daily' => Tanggal::format($parsed, 'd M'),
+                'weekly' => Tanggal::format($parsed, 'd M') . '-' . Tanggal::format($parsed->copy()->endOfWeek(), 'd M'),
+                default => Tanggal::format($parsed, 'M Y'),
             };
         });
 
+        // Selalu kirim array berurutan (values) agar JSON berupa array,
+        // bukan object berkunci tanggal — Chart.js butuh array.
         return [
-            'labels' => $labels,
-            'omzet' => $grouped->pluck('omzet')->map(fn($v) => (float) $v),
-            'pengeluaran' => $grouped->pluck('pengeluaran')->map(fn($v) => (float) $v),
-            'profit' => $profit,
-            'counts' => $grouped->pluck('count'),
+            'labels' => $labels->values(),
+            'omzet' => $grouped->pluck('omzet')->map(fn($v) => (float) $v)->values(),
+            'pengeluaran' => $grouped->pluck('pengeluaran')->map(fn($v) => (float) $v)->values(),
+            'kebutuhan_pribadi' => $grouped->pluck('kebutuhan_pribadi')->map(fn($v) => (float) $v)->values(),
+            'profit' => $profit->values(),
+            'counts' => $grouped->pluck('count')->values(),
         ];
     }
 
@@ -262,20 +266,20 @@ class DashboardService
     {
         if ($hasCustomRange) {
             if ($fromDate->isSameDay($toDate)) {
-                return '(' . $fromDate->format('d M Y') . ')';
+                return '(' . Tanggal::format($fromDate, 'd M Y') . ')';
             }
 
-            return '(' . $fromDate->format('d M Y') . ' s.d. ' . $toDate->format('d M Y') . ')';
+            return '(' . Tanggal::format($fromDate, 'd M Y') . ' s.d. ' . Tanggal::format($toDate, 'd M Y') . ')';
         }
 
-        $weeklyStart = $fromDate->format($fromDate->month === $toDate->month ? 'd' : 'd M');
+        $weeklyStart = Tanggal::format($fromDate, $fromDate->month === $toDate->month ? 'd' : 'd M');
 
         return match ($period) {
-            'daily' => 'Harian (' . $fromDate->format('d M Y') . ')',
-            'weekly' => 'Mingguan (' . $weeklyStart . ' s.d. ' . $toDate->format('d M Y') . ')',
-            'monthly' => 'Bulanan (' . $fromDate->format('F Y') . ')',
+            'daily' => 'Harian (' . Tanggal::format($fromDate, 'd M Y') . ')',
+            'weekly' => 'Mingguan (' . $weeklyStart . ' s.d. ' . Tanggal::format($toDate, 'd M Y') . ')',
+            'monthly' => 'Bulanan (' . Tanggal::format($fromDate, 'F Y') . ')',
             'yearly' => 'Tahunan (' . $fromDate->format('Y') . ')',
-            default => '(' . $fromDate->format('d M Y') . ' s.d. ' . $toDate->format('d M Y') . ')',
+            default => '(' . Tanggal::format($fromDate, 'd M Y') . ' s.d. ' . Tanggal::format($toDate, 'd M Y') . ')',
         };
     }
 

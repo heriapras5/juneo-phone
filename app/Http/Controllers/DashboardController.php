@@ -6,6 +6,8 @@ use App\Models\BiayaHarian;
 use App\Models\Customer;
 use App\Models\Service;
 use App\Services\DashboardService;
+use App\Support\Sparkline;
+use App\Support\Tanggal;
 use Illuminate\Http\JsonResponse;
 
 class DashboardController extends Controller
@@ -49,8 +51,22 @@ class DashboardController extends Controller
         $biayaCount = BiayaHarian::whereDate('tanggal', now()->toDateString())->exists();
 
         $isPeriodComplete = $toDate->toDateString() < now()->toDateString();
+        // Rentang selalu berakhir di akhir hari (deriveDateRange memakai endOfDay()).
+        $endTime = '23:59';
+        $timezoneLabel = 'WIB';
+        $serverNow = now()->getTimestampMs();
+        $sparklines = [
+            'pengeluaran' => Sparkline::path($chartData['pengeluaran']->all(), 'pengeluaran'),
+            'omzet' => Sparkline::path($chartData['omzet']->all(), 'omzet'),
+            'kebutuhan' => Sparkline::path($chartData['kebutuhan_pribadi']->all(), 'kebutuhan'),
+            'profit' => Sparkline::path($chartData['profit']->all(), 'profit'),
+        ];
 
         return view('dashboard.index', compact(
+            'endTime',
+            'timezoneLabel',
+            'serverNow',
+            'sparklines',
             'totalCustomers',
             'chartData',
             'period',
@@ -121,6 +137,12 @@ class DashboardController extends Controller
 
         $isComplete   = $toDate->toDateString() < now()->toDateString();
         $biayaCount   = BiayaHarian::whereDate('tanggal', now()->toDateString())->exists();
+        $sparklines = [
+            'pengeluaran' => Sparkline::path($chartData['pengeluaran']->all(), 'pengeluaran'),
+            'omzet' => Sparkline::path($chartData['omzet']->all(), 'omzet'),
+            'kebutuhan' => Sparkline::path($chartData['kebutuhan_pribadi']->all(), 'kebutuhan'),
+            'profit' => Sparkline::path($chartData['profit']->all(), 'profit'),
+        ];
 
         $changeOmzet   = $prevTotals->omzet > 0 ? round((($periodTotals->omzet - $prevTotals->omzet) / $prevTotals->omzet) * 100, 1) : ($periodTotals->omzet > 0 ? null : 0);
         $changePengeluaran = $prevTotals->pengeluaran > 0 ? round((($periodTotals->pengeluaran - $prevTotals->pengeluaran) / $prevTotals->pengeluaran) * 100, 1) : ($periodTotals->pengeluaran > 0 ? null : 0);
@@ -128,16 +150,20 @@ class DashboardController extends Controller
         $changeProfit   = $prevTotals->profit > 0 ? round((($periodTotals->profit - $prevTotals->profit) / $prevTotals->profit) * 100, 1) : ($periodTotals->profit > 0 ? null : 0);
 
         return response()->json([
-            'fromDate'      => $fromDate->format('d M Y'),
-            'toDate'        => $toDate->format('d M Y'),
+            'fromDate'      => Tanggal::format($fromDate, 'd M Y'),
+            'toDate'        => Tanggal::format($toDate, 'd M Y'),
             'fromDateInput' => $fromDate->format('Y-m-d'),
             'toDateInput'   => $toDate->format('Y-m-d'),
             'period'        => $period,
             'hasCustomRange' => $from && $to,
             'isComplete'    => $isComplete,
+            'endTime'       => '23:59',
+            'timezoneLabel' => 'WIB',
+            'serverNow'     => now()->getTimestampMs(),
             'biayaCount'    => $biayaCount,
 
             'chartData'     => $chartData,
+            'sparklines'    => $sparklines,
             'totalCustomers' => Customer::count(),
 
             'omzet'            => $periodTotals->omzet,

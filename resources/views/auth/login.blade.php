@@ -55,6 +55,10 @@
             position: relative;
             z-index: 1;
         }
+        .login-title {
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
         @keyframes loginBorderSpin {
             to { transform: rotate(360deg); }
         }
@@ -98,8 +102,9 @@
                     </div>
 
                     <div class="mb-4 text-center">
-                        <h1 class="text-lg font-bold tracking-tight text-slate-900">{{ $namaToko }}</h1>
-                        <p class="mt-1 text-xs text-slate-600">{{ $subtitle }}</p>
+                        <h1 class="login-title text-xl font-bold leading-tight tracking-tight text-slate-900">{{ $namaToko }}</h1>
+                        <p class="mt-1 text-[13px] font-medium leading-snug tracking-wide text-slate-600">{{ $subtitle }}</p>
+                        <span class="mx-auto mt-2.5 block h-0.5 w-10 rounded-full bg-gradient-to-r from-yellow-400 to-amber-500"></span>
                     </div>
 
                 @if(session('success'))
@@ -182,7 +187,7 @@
                         class="flex h-10 w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-yellow-400 to-amber-500 px-4 text-sm font-bold text-slate-950 shadow-lg shadow-amber-500/20 transition hover:from-yellow-300 hover:to-amber-400 hover:shadow-amber-500/30 focus:outline-none focus:ring-4 focus:ring-amber-500/30 active:translate-y-px disabled:cursor-not-allowed disabled:opacity-60">
                         <i x-show="!loading" class="fas fa-sign-in-alt"></i>
                         <i x-show="loading" class="fas fa-spinner fa-spin"></i>
-                        <span x-text="loading ? 'Memproses...' : 'Masuk'"></span>
+                        <span x-text="loading ? 'Memproses' : 'Login'"></span>
                     </button>
                 </form>
 
@@ -200,11 +205,11 @@
                         <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
                         <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
                     </svg>
-                    <span>Masuk dengan Google</span>
+                    <span>Login dengan Google</span>
                 </a>
 
                 <div class="mt-4 border-t border-slate-200 pt-3 text-center">
-                    <p class="text-xs leading-relaxed text-slate-500">
+                    <p class="text-sm leading-relaxed text-slate-500">
                         &copy; {{ date('Y') }} {{ $namaToko }}
                     </p>
                 </div>

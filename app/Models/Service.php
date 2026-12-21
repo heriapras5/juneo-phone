@@ -49,31 +49,6 @@ class Service extends Model
         ];
     }
 
-    public function scopeQueue($query)
-    {
-        $today = now()->startOfDay()->toDateString();
-        $fiveDaysAgo = now()->subDays(5)->toDateString();
-        $oneDayAhead = now()->addDay()->toDateString();
-        $threeDaysAgo = now()->subDays(3)->toDateString();
-        $threeDaysAhead = now()->addDays(3)->toDateString();
-        $oneDayAgo = now()->subDay()->toDateString();
-
-        return $query->whereIn('status', ['menunggu', 'dikerjakan'])
-            ->orderByRaw("
-                CASE
-                    WHEN estimasi_selesai IS NOT NULL AND estimasi_selesai < ? THEN 1
-                    WHEN tanggal <= ? THEN 2
-                    WHEN estimasi_selesai IS NOT NULL AND estimasi_selesai <= ? THEN 3
-                    WHEN tanggal <= ? THEN 4
-                    WHEN estimasi_selesai IS NOT NULL AND estimasi_selesai <= ? THEN 5
-                    WHEN tanggal <= ? THEN 6
-                    ELSE 7
-                END
-            ", [$today, $fiveDaysAgo, $oneDayAhead, $threeDaysAgo, $threeDaysAhead, $oneDayAgo])
-            ->orderBy('tanggal')
-            ->orderBy('created_at');
-    }
-
     public function customer()
     {
         return $this->belongsTo(Customer::class);

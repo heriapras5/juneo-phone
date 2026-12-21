@@ -16,12 +16,56 @@
 .kpi-value { transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1); }
 .kpi-bounce { transform: scale(1.06); }
 .card-glow { transition: all 0.25s ease-in-out; }
-.card-glow:hover { transform: translateY(-3px); box-shadow: 0 12px 24px -8px rgba(245,158,11,0.15), 0 4px 8px -4px rgba(0,0,0,0.08); }
+.card-glow:hover { transform: translateY(-3px); box-shadow: 0 12px 24px -8px color-mix(in srgb, var(--accent) 15%, transparent), 0 4px 8px -4px rgba(0,0,0,0.08); }
 .card-bar { position: relative; overflow: hidden; }
 .card-bar::after { content: ''; position: absolute; inset: 0; width: 35%; background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.5) 50%, transparent 100%); animation: barShimmer 2.4s ease-in-out infinite; }
 @keyframes barShimmer { 0% { transform: translateX(-100%); } 100% { transform: translateX(350%); } }
-.spark-line { stroke-dasharray: 600; stroke-dashoffset: 600; animation: drawLine 3.5s ease-in-out infinite alternate; }
-@keyframes drawLine { 0% { stroke-dashoffset: 600; } 100% { stroke-dashoffset: 0; } }
+.kpi-spark { overflow: visible; display: block; }
+.kpi-spark .spark-wave { animation: sparkSway 5s ease-in-out 1.5s infinite; transform-origin: 50% 60%; }
+.kpi-spark .spark-line {
+    stroke-dasharray: 100;
+    stroke-dashoffset: 100;
+    animation: sparkDraw 1.15s cubic-bezier(0.25, 0.8, 0.25, 1) 0.1s forwards;
+}
+/* Highlight berjalan: satu dash dengan periode penuh 100 (= pathLength),
+   jadi selalu ada tepat satu kilau yang menyapu seluruh garis tanpa putus.
+   Glow dan inti kilau bergerak bersamaan agar terlihat di terang & gelap. */
+.spark-flow,
+.spark-flow-glow {
+    stroke-dasharray: 16 84;
+    stroke-dashoffset: 16;
+    opacity: 0;
+    animation: sparkFlowIn 0.4s ease-out 1.15s forwards, sparkFlow 2.8s linear 1.15s infinite;
+}
+@keyframes sparkDraw { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
+@keyframes sparkFlowIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes sparkFlow { from { stroke-dashoffset: 16; } to { stroke-dashoffset: -100; } }
+@keyframes sparkGlowIn { from { opacity: 0; } to { opacity: 0.42; } }
+@keyframes sparkFillIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes sparkDotPop { from { opacity: 0; transform: scale(0); } to { opacity: 1; transform: scale(1); } }
+@keyframes sparkPing { 0% { transform: scale(1); opacity: 0.75; } 75%, 100% { transform: scale(3.2); opacity: 0; } }
+@keyframes sparkCometIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes sparkSway { 0%, 100% { transform: translateY(0.7px); } 50% { transform: translateY(-1.1px); } }
+.spark-glow { opacity: 0; animation: sparkGlowIn 1.2s ease-out 0.3s forwards; }
+.spark-fill { opacity: 0; animation: sparkFillIn 0.9s ease-out 0.9s forwards; }
+.spark-dot {
+    opacity: 0; transform-box: fill-box; transform-origin: center;
+    animation: sparkDotPop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) 1.05s forwards;
+}
+.spark-ping {
+    opacity: 0; transform-box: fill-box; transform-origin: center;
+    animation: sparkPing 2.4s ease-out 1.5s infinite;
+}
+.spark-comet { opacity: 0; animation: sparkCometIn 0.35s ease-out 1.2s forwards; }
+@media (prefers-reduced-motion: reduce) {
+    .kpi-spark .spark-wave { animation: none; }
+    .kpi-spark .spark-line { animation: none; stroke-dasharray: none; stroke-dashoffset: 0; }
+    .spark-glow { animation: none; opacity: 0.42; }
+    .spark-fill { animation: none; opacity: 1; }
+    .spark-dot { animation: none; opacity: 1; transform: none; }
+    .spark-flow, .spark-flow-glow { animation: none; opacity: 0; }
+    .spark-ping, .spark-comet { animation: none; opacity: 0; display: none; }
+}
 </style>
 @endpush
 
@@ -36,7 +80,7 @@ $periodIcons = ['daily' => 'fa-calendar-day', 'weekly' => 'fa-calendar-week', 'm
 $hasCustomRange = request()->has('from') && request()->has('to');
 @endphp
 
-<div class="space-y-6" id="dashboard-app">
+<div class="space-y-5" id="dashboard-app">
 
     {{-- ============ Period Filter Bar (AJAX) ============ --}}
     <div x-data="{ df: '{{ $fromDate->format('Y-m-d') }}', dt: '{{ $toDate->format('Y-m-d') }}' }" id="dashFilterBar" class="anm-wrap bg-white border border-gray-200 rounded-xl shadow-sm px-3 sm:px-4 py-3 sm:py-3 flex flex-col gap-3 sm:flex-row sm:items-center sm:flex-nowrap sm:gap-0.5 lg:gap-2 border-l-4 border-yellow-500/30">
@@ -70,29 +114,46 @@ $hasCustomRange = request()->has('from') && request()->has('to');
     </div>
 
     {{-- ============ Period Info Bar ============ --}}
-    <div class="anm-wrap bg-white border border-gray-200 rounded-xl shadow-sm px-3 sm:px-5 py-3 sm:py-4 flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3 border-l-4 border-yellow-500/30">
-        <div class="flex items-center gap-2 sm:gap-3 text-sm text-gray-700">
+    <div class="anm-wrap bg-white border border-gray-200 rounded-xl shadow-sm px-3 sm:px-5 py-2.5 sm:py-3 flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-2 sm:gap-3 border-l-4 border-yellow-500/30">
+        <div class="flex items-center gap-2 sm:gap-3 flex-shrink-0">
             <span class="flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-yellow-50 text-yellow-500 flex-shrink-0">
                 <i class="fas fa-calendar-alt text-sm sm:text-base"></i>
             </span>
-            <div class="leading-tight min-w-0">
-                <span class="text-xs sm:text-sm font-semibold" id="infoFromDate">{{ $fromDate->format('d M Y') }}</span>
-                <span class="text-gray-600 font-semibold mx-1 sm:mx-2">-</span>
-                <span class="text-xs sm:text-sm font-semibold" id="infoToDate">{{ $toDate->format('d M Y') }}</span>
-                <div class="text-[10px] sm:text-[11px] text-gray-400 mt-0.5" id="infoPeriodLabel">{{ $hasCustomRange ? 'Rentang Kustom' : ($periodLabels[$period] ?? 'Rentang Kustom') }}</div>
+            <div class="flex items-center gap-1.5 sm:gap-2 whitespace-nowrap leading-none">
+                <span class="text-xs sm:text-sm font-semibold text-gray-800 tabular-nums whitespace-nowrap leading-none" id="infoFromDate">{{ $fromDate->format('d M Y') }}</span>
+                <span class="text-gray-400 font-semibold {{ $fromDate->isSameDay($toDate) ? 'hidden' : '' }}" id="infoDateSep">-</span>
+                <span class="text-xs sm:text-sm font-semibold text-gray-800 tabular-nums {{ $fromDate->isSameDay($toDate) ? 'hidden' : '' }}" id="infoToDate">{{ $toDate->format('d M Y') }}</span>
+                <span class="inline-block w-1.5 h-1.5 rounded-full bg-gray-500 flex-shrink-0 mx-0.5" aria-hidden="true"></span>
+                <span class="inline-flex items-center px-2 py-1 rounded-md bg-yellow-50 text-yellow-700 text-[10px] sm:text-[11px] font-semibold uppercase tracking-wide" id="infoPeriodLabel">{{ $hasCustomRange ? 'Rentang Kustom' : ($periodLabels[$period] ?? 'Rentang Kustom') }}</span>
             </div>
-            <span class="hidden lg:inline text-[10px] text-gray-400 italic ml-1 max-w-[200px] leading-tight">Gunakan filter di atas untuk mengubah rentang waktu tampilan data</span>
         </div>
-        <div class="flex flex-wrap items-center gap-2">
+        <div class="flex flex-wrap items-center gap-2 flex-shrink-0">
             <span id="infoBadge"
-                class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium {{ $isPeriodComplete ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-amber-50 text-amber-700 border border-amber-200' }}">
+                class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap {{ $isPeriodComplete ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-amber-50 text-amber-700 border border-amber-200' }}">
                 <i class="fas {{ $isPeriodComplete ? 'fa-check-circle' : 'fa-hourglass-half' }}"></i>
                 {{ $isPeriodComplete ? 'Selesai' : 'Belum Selesai' }}
             </span>
         </div>
-        <div id="infoEndDate" class="sm:ml-auto text-xs text-gray-400 flex items-center gap-1.5" @if($isPeriodComplete)style="display:none"@endif>
-            <i class="fas fa-flag-checkered text-gray-300"></i>
-            Berakhir <span id="infoEndDateText">{{ $toDate->format('d M Y') }}</span>
+        <div class="flex flex-wrap items-center gap-x-2 gap-y-1.5 sm:gap-x-3 sm:ml-auto">
+            {{-- Jam berjalan --}}
+            <div class="inline-flex items-center gap-1.5 sm:gap-2 whitespace-nowrap leading-none">
+                <i class="fas fa-clock text-yellow-500 text-[11px] sm:text-xs w-3.5 text-center flex-shrink-0"></i>
+                <time id="liveClock" datetime="{{ now()->toIso8601String() }}" aria-live="off"
+                    class="text-xs sm:text-sm font-semibold text-gray-800 tabular-nums tracking-tight leading-none">{{ now()->format('H:i:s') }}</time>
+                <span class="inline-flex items-center h-[18px] px-1.5 rounded-md bg-emerald-50 border border-emerald-200 text-[10px] font-semibold uppercase tracking-wider text-emerald-700 leading-none" id="liveClockTz">{{ $timezoneLabel }}</span>
+            </div>
+
+            <span class="hidden sm:block h-3.5 w-px bg-gray-200 flex-shrink-0" aria-hidden="true"></span>
+
+            {{-- Batas akhir periode --}}
+            <div id="infoEndDate" class="inline-flex items-center gap-1.5 sm:gap-2 whitespace-nowrap leading-none" @if($isPeriodComplete)style="display:none"@endif>
+                <i class="fas fa-flag-checkered text-gray-400 text-[11px] sm:text-xs w-3.5 text-center flex-shrink-0"></i>
+                <span class="text-[11px] sm:text-xs font-medium text-gray-500 leading-none">Berakhir</span>
+                <span class="text-xs sm:text-sm font-semibold text-gray-800 tabular-nums leading-none" id="infoEndDateText">{{ $toDate->format('d M Y') }}</span>
+                <span class="inline-block w-1.5 h-1.5 rounded-full bg-gray-500 flex-shrink-0 mx-0.5" aria-hidden="true"></span>
+                <span class="text-xs sm:text-sm font-semibold text-gray-800 tabular-nums leading-none" id="infoEndTime">{{ $endTime }}</span>
+                <span class="inline-flex items-center h-[18px] px-1.5 rounded-md bg-amber-50 border border-amber-200 text-[10px] font-semibold uppercase tracking-wider text-amber-700 leading-none" id="infoEndTimezone">{{ $timezoneLabel }}</span>
+            </div>
         </div>
     </div>
 
@@ -158,7 +219,7 @@ $hasCustomRange = request()->has('from') && request()->has('to');
             <h2 class="text-sm font-bold text-gray-800 uppercase tracking-wide">Grafik &amp; Status</h2>
         </div>
         <div class="flex flex-col gap-6 lg:grid lg:grid-cols-3 lg:gap-6">
-            <div class="lg:col-span-2 bg-white border border-gray-200 rounded-xl shadow-sm overflow-hidden flex flex-col">
+            <div class="chart-card lg:col-span-2 bg-white border border-gray-200 rounded-xl shadow-sm overflow-hidden flex flex-col">
                 <div class="p-5 pb-1 flex-1 flex flex-col">
                     <h3 class="text-sm font-semibold text-gray-700 mb-1 flex items-center gap-2">
                         <i class="fas fa-chart-bar text-yellow-500"></i>
@@ -174,9 +235,9 @@ $hasCustomRange = request()->has('from') && request()->has('to');
                         <span class="flex items-center gap-1.5 whitespace-nowrap"><span class="inline-block w-3 h-3 rounded-sm" style="background:rgba(99,102,241,0.6)"></span> Profit</span>
                     </div>
                 </div>
-                <div class="h-1 rounded-b-xl bg-yellow-500"></div>
+                <div class="chart-accent h-1 rounded-b-xl bg-yellow-500"></div>
             </div>
-            <div class="bg-white border border-gray-200 rounded-xl shadow-sm overflow-hidden flex flex-col">
+            <div class="chart-card bg-white border border-gray-200 rounded-xl shadow-sm overflow-hidden flex flex-col">
                 <div class="p-5 flex-1 flex flex-col">
                     <h3 class="text-sm font-semibold text-gray-700 mb-1 flex items-center gap-2">
                         <i class="fas fa-chart-donut text-yellow-500"></i>
@@ -214,7 +275,7 @@ $hasCustomRange = request()->has('from') && request()->has('to');
                         </div>
                     </div>
                 </div>
-                <div class="h-1 rounded-b-xl bg-yellow-500"></div>
+                <div class="chart-accent h-1 rounded-b-xl bg-yellow-500"></div>
             </div>
         </div>
     </section>
@@ -357,6 +418,43 @@ var dateFilterApi = {
         if (el) { try { Alpine.$data(el).df = from; Alpine.$data(el).dt = to; } catch(e) {} }
     }
 };
+
+var serverTimeOffset = {{ $serverNow }} - Date.now();
+var appTimezone = @json(config('app.timezone', 'Asia/Jakarta'));
+var liveClockTimer = null;
+var liveClockFormatter = null;
+try {
+    liveClockFormatter = new Intl.DateTimeFormat('en-GB', {
+        timeZone: appTimezone, hour: '2-digit', minute: '2-digit', second: '2-digit',
+        hour12: false, hourCycle: 'h23'
+    });
+} catch (e) { liveClockFormatter = null; }
+
+function renderLiveClock() {
+    var el = document.getElementById('liveClock');
+    if (!el) return;
+    var now = new Date(Date.now() + serverTimeOffset);
+    var text = liveClockFormatter
+        ? liveClockFormatter.format(now)
+        : String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0') + ':' + String(now.getSeconds()).padStart(2, '0');
+    el.textContent = text;
+    el.setAttribute('datetime', now.toISOString());
+}
+
+function scheduleLiveClock() {
+    renderLiveClock();
+    var delay = 1000 - (Date.now() % 1000) + 15;
+    liveClockTimer = setTimeout(function () {
+        renderLiveClock();
+        scheduleLiveClock();
+    }, delay);
+}
+
+document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'visible') {
+        renderLiveClock();
+    }
+});
 
 function fmtRp(val) {
     return 'Rp ' + Number(val).toLocaleString('id-ID');
@@ -603,6 +701,55 @@ function updateRecentServices(services) {
 {{-- Bangun SATU kartu KPI dengan struktur div seimbang (buka = tutup).
     Inilah kunci fix bug "angka hilang setelah filter tanggal": sebelumnya 4 kartu
     dibangun jadi satu rantai string yang saling bersarang tanpa </div> penutup. --}}
+function sparkSVGMarkup(id, color, spark) {
+    if (!spark || !spark.d) return '';
+    var lineId = 'sparkLine' + id.charAt(0).toUpperCase() + id.slice(1);
+    var fillId = 'sparkFill' + id.charAt(0).toUpperCase() + id.slice(1);
+    var blurId = 'sparkBlur' + id.charAt(0).toUpperCase() + id.slice(1);
+    var endX = (spark.endX === undefined || spark.endX === null) ? 195 : spark.endX;
+    var endY = (spark.endY === undefined || spark.endY === null) ? 5 : spark.endY;
+    // Tint terang dari warna garis untuk kilau berjalan.
+    var flow = (function(hex) {
+        hex = hex.replace('#', '');
+        var t = function(c) { return Math.round(c + (255 - c) * 0.55); };
+        var parts = [0, 2, 4].map(function(i) { return parseInt(hex.substr(i, 2), 16); });
+        return '#' + parts.map(function(c) { return ('0' + t(c).toString(16)).slice(-2); }).join('');
+    })(color);
+
+    var flowPathId = 'sparkPath' + id.charAt(0).toUpperCase() + id.slice(1);
+
+    return '<div class="mt-auto pt-3 hidden sm:block">'
+        + '<svg class="kpi-spark w-full h-10" viewBox="0 0 200 40" preserveAspectRatio="none" aria-hidden="true" focusable="false">'
+        +   '<defs>'
+        +     '<linearGradient id="' + lineId + '" x1="0" y1="0" x2="200" y2="0" gradientUnits="userSpaceOnUse">'
+        +       '<stop offset="0%" stop-color="' + color + '" stop-opacity="0.95"/>'
+        +       '<stop offset="100%" stop-color="' + color + '" stop-opacity="1"/>'
+        +     '</linearGradient>'
+        +     '<linearGradient id="' + fillId + '" x1="0" y1="0" x2="0" y2="1">'
+        +       '<stop offset="0%" stop-color="' + color + '" stop-opacity="0.26"/>'
+        +       '<stop offset="70%" stop-color="' + color + '" stop-opacity="0.06"/>'
+        +       '<stop offset="100%" stop-color="' + color + '" stop-opacity="0"/>'
+        +     '</linearGradient>'
+        +     '<filter id="' + blurId + '" x="-10%" y="-40%" width="120%" height="180%"><feGaussianBlur stdDeviation="2.2"/></filter>'
+        +   '</defs>'
+        +   '<g class="spark-wave">'
+        +     '<path class="spark-fill" d="' + spark.d + ' L200,40 L0,40 Z" fill="url(#' + fillId + ')"/>'
+        +     '<path class="spark-glow" d="' + spark.d + '" fill="none" stroke="' + color + '" stroke-width="5" stroke-opacity="0.34" filter="url(#' + blurId + ')"/>'
+        +     '<path class="spark-line" pathLength="100" d="' + spark.d + '" fill="none" stroke="url(#' + lineId + ')" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>'
+        +     '<path class="spark-flow-glow" pathLength="100" d="' + spark.d + '" fill="none" stroke="' + flow + '" stroke-width="6.5" stroke-opacity="0.7" stroke-linecap="round" filter="url(#' + blurId + ')"/>'
+        +     '<path id="' + flowPathId + '" class="spark-flow" pathLength="100" d="' + spark.d + '" fill="none" stroke="' + flow + '" stroke-width="3.2" stroke-opacity="0.95" stroke-linecap="round"/>'
+        +     '<circle class="spark-dot" cx="' + endX + '" cy="' + endY + '" r="2.8" fill="' + color + '"/>'
+        +     '<circle class="spark-ping" cx="' + endX + '" cy="' + endY + '" r="2.8" fill="none" stroke="' + color + '" stroke-width="1.5"/>'
+        +     '<g class="spark-comet">'
+        +       '<circle r="5" fill="' + flow + '" opacity="0.5" filter="url(#' + blurId + ')"/>'
+        +       '<circle r="2.3" fill="' + flow + '"/>'
+        +       '<animateMotion dur="2.8s" repeatCount="indefinite" begin="1.15s"><mpath href="#' + flowPathId + '"/></animateMotion>'
+        +     '</g>'
+        +   '</g>'
+        + '</svg>'
+        + '</div>';
+}
+
 function kpiCardHTML(cfg) {
     var changeHtml;
     if (cfg.change !== null && cfg.change !== undefined) {
@@ -620,6 +767,7 @@ function kpiCardHTML(cfg) {
 
     var foot  = cfg.foot  ? '<p class="text-xs text-gray-400 mt-3">' + cfg.foot + '</p>' : '';
     var extra = cfg.extra || '';
+    var sparkSvg = sparkSVGMarkup(cfg.sparkId, cfg.sparkStroke, cfg.spark);
 
     return ''
     + '<div class="anm-card card-glow bg-white border border-gray-200 rounded-xl shadow-sm overflow-hidden group flex flex-col h-full transition-all duration-200 ease-in-out hover:-translate-y-1 hover:shadow-lg">'
@@ -632,17 +780,12 @@ function kpiCardHTML(cfg) {
     +         extra
     +         changeHtml
     +       '</div>'
-    +       '<div class="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br ' + cfg.iconBg + ' flex items-center justify-center shadow-md flex-shrink-0">'
+    +       '<div class="kpi-icon w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br ' + cfg.iconBg + ' flex items-center justify-center shadow-md flex-shrink-0">'
     +         '<i class="fas ' + cfg.icon + ' text-' + cfg.iconColor + ' text-sm sm:text-lg"></i>'
     +       '</div>'
     +     '</div>'
     +     foot
-    +     '<div class="mt-auto pt-3 hidden sm:block">'
-    +       '<svg class="w-full h-8" viewBox="0 0 200 30" preserveAspectRatio="none">'
-    +         '<path class="spark-line" d="' + cfg.sparkPath + '" fill="none" stroke="' + cfg.sparkStroke + '" stroke-width="2" stroke-linecap="round"/>'
-    +         '<path d="' + cfg.sparkPath + ' L200,30 L0,30 Z" fill="' + cfg.sparkFill + '" opacity="0.15"/>'
-    +       '</svg>'
-    +     '</div>'
+    +     sparkSvg
     +   '</div>'
     +   '<div class="card-bar h-1.5 rounded-b-xl ' + cfg.barCls + '"></div>'
     + '</div>';
@@ -658,8 +801,9 @@ function buildKpiCardsHTML(d, periodLabel) {
             icon: 'fa-cart-shopping', iconBg: 'from-red-50 to-rose-100', iconColor: 'red-600',
             change: d.changePengeluaran, upIsGood: false,
             foot: d.services + ' service tercatat',
-            sparkPath: 'M0,25 Q20,20 40,22 T80,15 T120,18 T160,8 T200,10',
-            sparkStroke: '#EF4444', sparkFill: 'url(#sparkAmber)',
+            sparkId: 'pengeluaran',
+            spark: (d.sparklines || {}).pengeluaran,
+            sparkStroke: '#EF4444',
             barCls: 'bg-red-500'
         }),
         kpiCardHTML({
@@ -669,8 +813,9 @@ function buildKpiCardsHTML(d, periodLabel) {
             icon: 'fa-money-bill-wave', iconBg: 'from-emerald-50 to-green-100', iconColor: 'emerald-600',
             change: d.changeOmzet, upIsGood: true,
             foot: d.services + ' service tercatat',
-            sparkPath: 'M0,25 Q25,15 45,20 T85,10 T125,14 T165,6 T200,12',
-            sparkStroke: '#10B981', sparkFill: 'url(#sparkEmerald)',
+            sparkId: 'omzet',
+            spark: (d.sparklines || {}).omzet,
+            sparkStroke: '#10B981',
             barCls: 'bg-emerald-500'
         }),
         kpiCardHTML({
@@ -749,8 +894,9 @@ function buildKpiCardsHTML(d, periodLabel) {
                     + emptyNoteDesktop
                     + '</div>';
             })(),
-            sparkPath: 'M0,25 Q20,20 40,22 T80,15 T120,18 T160,8 T200,10',
-            sparkStroke: '#F59E0B', sparkFill: 'url(#sparkAmber)',
+            sparkId: 'kebutuhan',
+            spark: (d.sparklines || {}).kebutuhan,
+            sparkStroke: '#F59E0B',
             barCls: 'bg-orange-500'
         }),
         kpiCardHTML({
@@ -760,9 +906,9 @@ function buildKpiCardsHTML(d, periodLabel) {
             icon: 'fa-coins', iconBg: 'from-emerald-50 to-green-100', iconColor: 'emerald-600',
             change: d.changeProfit, upIsGood: true,
             foot: 'Omzet - Pengeluaran - Kebutuhan Pribadi',
-            sparkPath: 'M0,22 Q30,18 50,20 T100,12 T140,16 T180,5 T200,8',
+            sparkId: 'profit',
+            spark: (d.sparklines || {}).profit,
             sparkStroke: profitPositive ? '#10B981' : '#EF4444',
-            sparkFill: profitPositive ? 'url(#sparkEmerald)' : 'url(#sparkAmber)',
             barCls: profitPositive ? 'bg-emerald-500' : 'bg-red-500'
         })
     ];
@@ -783,8 +929,11 @@ function updateCards(d) {
     var periodLabel = d.hasCustomRange ? 'Rentang Kustom' : (periodLabels[d.period] || '');
 
     // Info bar
+    var sameDay = d.fromDate === d.toDate;
     document.getElementById('infoFromDate').textContent = d.fromDate;
     document.getElementById('infoToDate').textContent = d.toDate;
+    document.getElementById('infoToDate').classList.toggle('hidden', sameDay);
+    document.getElementById('infoDateSep').classList.toggle('hidden', sameDay);
     document.getElementById('chartPeriodLabel').textContent = periodLabel;
     document.getElementById('infoPeriodLabel').textContent = periodLabel;
 
@@ -794,9 +943,19 @@ function updateCards(d) {
     badge.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium ' + (isComp ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-amber-50 text-amber-700 border border-amber-200');
     badge.innerHTML = '<i class="fas ' + (isComp ? 'fa-check-circle' : 'fa-hourglass-half') + '"></i> ' + (isComp ? 'Selesai' : 'Belum Selesai');
 
+    // Sinkronkan jam ke waktu server setiap kali data baru masuk
+    if (d.serverNow) serverTimeOffset = d.serverNow - Date.now();
+    renderLiveClock();
+
     var endDate = document.getElementById('infoEndDate');
     if (isComp) { endDate.style.display = 'none'; }
-    else { endDate.style.display = ''; document.getElementById('infoEndDateText').textContent = d.toDate; }
+    else {
+        endDate.style.display = '';
+        document.getElementById('infoEndDateText').textContent = d.toDate;
+        document.getElementById('infoEndTime').textContent = d.endTime || '23:59';
+        var tzEl = document.getElementById('infoEndTimezone');
+        if (tzEl && d.timezoneLabel) tzEl.textContent = d.timezoneLabel;
+    }
 
     // Input date values — Alpine x-model akan sikronkan ke DOM
     dateFilterApi.set(d.fromDateInput, d.toDateInput);
@@ -891,6 +1050,110 @@ function fetchData(params) {
     return fetch(url).then(function(r) { return r.json(); });
 }
 
+function readChartToken(name, fallback) {
+    try {
+        var value = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+        return value || fallback;
+    } catch (e) {
+        return fallback;
+    }
+}
+
+function readChartNumber(name, fallback) {
+    var n = parseFloat(readChartToken(name, ''));
+    return isFinite(n) ? n : fallback;
+}
+
+/* Warna grafik dikunci: omzet hijau, pengeluaran merah, profit indigo.
+   Style UI hanya mengubah bentuk, bayangan, permukaan, dan tipografi. */
+function chartThemeTokens() {
+    var dark = document.documentElement.classList.contains('dark');
+    return {
+        grid: dark ? 'rgba(255, 255, 255, 0.08)' : 'rgba(15, 23, 42, 0.06)',
+        text: dark ? '#94A3B8' : '#666666',
+        tooltipBg: dark ? 'rgba(15, 23, 42, 0.96)' : 'rgba(0, 0, 0, 0.8)',
+        tooltipText: '#FFFFFF',
+        tooltipBorder: dark ? 'rgba(255, 255, 255, 0.12)' : 'transparent',
+        tooltipBorderWidth: dark ? 1 : 0,
+        tooltipRadius: readChartNumber('--ui-chart-tooltip-radius', 6),
+        barRadius: readChartNumber('--ui-chart-bar-radius', 7),
+        barRatio: readChartNumber('--ui-chart-bar-ratio', 0.7),
+        categoryRatio: readChartNumber('--ui-chart-category-ratio', 0.75),
+        barBorderWidth: readChartNumber('--ui-chart-bar-border-width', 1),
+        cutout: readChartToken('--ui-chart-cutout', '70%'),
+        fontSize: readChartNumber('--ui-chart-font-size', 9),
+        fontFamily: readChartToken('--ui-chart-font-family', "'Instrument Sans', ui-sans-serif, system-ui, sans-serif")
+    };
+}
+
+function applyChartTheme() {
+    var t = chartThemeTokens();
+
+    if (chartInstance) {
+        if (chartInstance.data && chartInstance.data.datasets) {
+            chartInstance.data.datasets.forEach(function(ds) {
+                ds.borderWidth = t.barBorderWidth;
+                ds.borderRadius = t.barRadius;
+                ds.barPercentage = t.barRatio;
+                ds.categoryPercentage = t.categoryRatio;
+            });
+        }
+        try {
+            const cfg = chartInstance.config || {};
+            const o = cfg.options || {};
+            if (o.scales && o.scales.y) {
+                o.scales.y.grid = o.scales.y.grid || {};
+                o.scales.y.grid.color = t.grid;
+                if (o.scales.y.ticks) {
+                    o.scales.y.ticks.color = t.text;
+                    o.scales.y.ticks.font = { family: t.fontFamily, size: t.fontSize };
+                }
+            }
+            if (o.scales && o.scales.x) {
+                o.scales.x.grid = o.scales.x.grid || {};
+                o.scales.x.grid.color = t.grid;
+                if (o.scales.x.ticks) {
+                    o.scales.x.ticks.color = t.text;
+                    o.scales.x.ticks.font = { family: t.fontFamily, size: t.fontSize };
+                }
+            }
+            if (o.plugins && o.plugins.tooltip) {
+                o.plugins.tooltip.backgroundColor = t.tooltipBg;
+                o.plugins.tooltip.titleColor = t.tooltipText;
+                o.plugins.tooltip.bodyColor = t.tooltipText;
+                o.plugins.tooltip.borderColor = t.tooltipBorder;
+                o.plugins.tooltip.borderWidth = t.tooltipBorderWidth;
+                o.plugins.tooltip.cornerRadius = t.tooltipRadius;
+                o.plugins.tooltip.titleFont = { family: t.fontFamily, size: Math.max(10, t.fontSize + 1) };
+                o.plugins.tooltip.bodyFont = { family: t.fontFamily, size: Math.max(9, t.fontSize) };
+            }
+            chartInstance.update('none');
+        } catch (e) {
+            console.warn('[dashboard] chart theme update gagal', e);
+        }
+    }
+
+    if (statusChartInstance) {
+        var sopt = statusChartInstance.config ? statusChartInstance.config.options : {};
+        try {
+            sopt.cutout = t.cutout;
+            if (sopt.plugins && sopt.plugins.tooltip) {
+                sopt.plugins.tooltip.backgroundColor = t.tooltipBg;
+                sopt.plugins.tooltip.titleColor = t.tooltipText;
+                sopt.plugins.tooltip.bodyColor = t.tooltipText;
+                sopt.plugins.tooltip.borderColor = t.tooltipBorder;
+                sopt.plugins.tooltip.borderWidth = t.tooltipBorderWidth;
+                sopt.plugins.tooltip.cornerRadius = t.tooltipRadius;
+                sopt.plugins.tooltip.titleFont = { family: t.fontFamily, size: Math.max(10, t.fontSize + 1) };
+                sopt.plugins.tooltip.bodyFont = { family: t.fontFamily, size: Math.max(9, t.fontSize) };
+            }
+            statusChartInstance.update('none');
+        } catch (e) {
+            console.warn('[dashboard] status chart theme update gagal', e);
+        }
+    }
+}
+
 document.addEventListener('DOMContentLoaded', function() {
     // Init charts
     var chartData = @json($chartData);
@@ -901,9 +1164,9 @@ document.addEventListener('DOMContentLoaded', function() {
             data: {
                 labels: chartData.labels,
                 datasets: [
-                    { label: 'Omzet', data: chartData.omzet, backgroundColor: 'rgba(16,185,129,0.7)', borderColor: '#10B981', borderWidth: 1, borderRadius: 4, barPercentage: 0.7, categoryPercentage: 0.75, hoverBackgroundColor: 'rgba(16,185,129,0.95)', hoverBorderColor: '#059669', hoverBorderWidth: 2 },
-                    { label: 'Pengeluaran', data: chartData.pengeluaran, backgroundColor: 'rgba(239,68,68,0.5)', borderColor: '#EF4444', borderWidth: 1, borderRadius: 4, barPercentage: 0.7, categoryPercentage: 0.75, hoverBackgroundColor: 'rgba(239,68,68,0.8)', hoverBorderColor: '#DC2626', hoverBorderWidth: 2 },
-                    { label: 'Profit', data: chartData.profit, backgroundColor: 'rgba(99,102,241,0.6)', borderColor: '#6366F1', borderWidth: 1, borderRadius: 4, barPercentage: 0.7, categoryPercentage: 0.75, hoverBackgroundColor: 'rgba(99,102,241,0.85)', hoverBorderColor: '#4F46E5', hoverBorderWidth: 2 },
+                    { label: 'Omzet', data: chartData.omzet, backgroundColor: 'rgba(16,185,129,0.7)', borderColor: '#10B981', borderWidth: 1, borderRadius: 7, barPercentage: 0.7, categoryPercentage: 0.75, hoverBackgroundColor: 'rgba(16,185,129,0.95)', hoverBorderColor: '#059669', hoverBorderWidth: 2 },
+                    { label: 'Pengeluaran', data: chartData.pengeluaran, backgroundColor: 'rgba(239,68,68,0.5)', borderColor: '#EF4444', borderWidth: 1, borderRadius: 7, barPercentage: 0.7, categoryPercentage: 0.75, hoverBackgroundColor: 'rgba(239,68,68,0.8)', hoverBorderColor: '#DC2626', hoverBorderWidth: 2 },
+                    { label: 'Profit', data: chartData.profit, backgroundColor: 'rgba(99,102,241,0.6)', borderColor: '#6366F1', borderWidth: 1, borderRadius: 7, barPercentage: 0.7, categoryPercentage: 0.75, hoverBackgroundColor: 'rgba(99,102,241,0.85)', hoverBorderColor: '#4F46E5', hoverBorderWidth: 2 },
                 ]
             },
             options: {
@@ -913,11 +1176,11 @@ document.addEventListener('DOMContentLoaded', function() {
                 onHover: function(e) { e.native.target.style.cursor = e.chart.getElementsAtEventForMode(e, 'index', { intersect: false }).length ? 'pointer' : 'default'; },
                 plugins: {
                     legend: { display: false },
-                    tooltip: { mode: 'index', intersect: false, backgroundColor: 'rgba(0,0,0,0.8)', titleFont: { size: 11 }, bodyFont: { size: 10 }, padding: 8, cornerRadius: 6 }
+                    tooltip: { mode: 'index', intersect: false, backgroundColor: 'rgba(0,0,0,0.8)', titleFont: { size: 11 }, bodyFont: { size: 10 }, padding: 8, cornerRadius: 6, titleColor: '#fff', bodyColor: '#fff' },
                 },
                 scales: {
-                    y: { beginAtZero: true, min: 0, ticks: { callback: function(v) { return 'Rp ' + v.toLocaleString('id-ID'); }, font: { size: 9 } }, grid: { color: 'rgba(0,0,0,0.06)' } },
-                    x: { grid: { display: false }, ticks: { maxRotation: 0, font: { size: 9 }, autoSkip: true, maxTicksLimit: 8 } }
+                    y: { beginAtZero: true, min: 0, ticks: { callback: function(v) { return 'Rp ' + v.toLocaleString('id-ID'); }, font: { size: 9 } }, grid: { color: 'rgba(15,23,42,0.06)', drawTicks: false }, border: { display: false } },
+                    x: { grid: { display: false }, border: { display: false }, ticks: { maxRotation: 0, font: { size: 9 }, autoSkip: true, maxTicksLimit: 8 } }
                 }
             }
         });
@@ -942,6 +1205,9 @@ document.addEventListener('DOMContentLoaded', function() {
                 plugins: {
                     legend: { display: false },
                     tooltip: {
+                        backgroundColor: 'rgba(0,0,0,0.8)',
+                        titleColor: '#FFFFFF',
+                        bodyColor: '#FFFFFF',
                         callbacks: {
                             title: function(items) {
                                 var key = chartStatusKeys[items[0].dataIndex];
@@ -958,6 +1224,15 @@ document.addEventListener('DOMContentLoaded', function() {
             }
         });
         renderStatusLegend(statusInfo.labels, statusInfo.data, statusInfo.colors, statusInfo.keys);
+    }
+
+    // Chrome grafik (grid, teks, tooltip, radius, cutout) mengikuti token tema/style
+    applyChartTheme();
+    if (window.MutationObserver) {
+        var appearanceObserver = new MutationObserver(function() {
+            window.requestAnimationFrame(applyChartTheme);
+        });
+        appearanceObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['class', 'data-theme', 'data-ui'] });
     }
 
     // Rincian status
@@ -1041,6 +1316,10 @@ document.addEventListener('DOMContentLoaded', function() {
 
     var badge = document.getElementById('infoBadge');
     if (badge && badge.textContent.includes('Belum')) badge.classList.add('anm-pulse');
+
+    // Jam berjalan real-time (detik, menit, jam) — sinkron ke waktu server
+    if (liveClockTimer) clearTimeout(liveClockTimer);
+    scheduleLiveClock();
 });
 </script>
 @endpush
