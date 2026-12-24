@@ -16,10 +16,6 @@ Alpine.data('servicePage', () => ({
     editingId: null,
     loading: false,
     helpers: [],
-    addTeknisiIndex: null,
-    addTeknisiKerusakanIndex: null,
-    newTeknisiNama: '',
-    newTeknisiWarna: 'bg-gray-100 text-gray-600 border-gray-200',
     kerusakanOptions: [],
     typeHpOptions: [],
     statusUpdating: null,
@@ -229,10 +225,10 @@ Alpine.data('servicePage', () => ({
             return (typeof x === 'object' ? x.nama : x) === option;
         });
         if (!exists) {
-            var fallbackTeknisi = this.formData.teknisi || '';
+            var fallbackTeknisi = this.normalizeTeknisi(this.formData.teknisi || '');
             if (!fallbackTeknisi && item.kerusakanList.length > 0) {
                 var first = item.kerusakanList[0];
-                fallbackTeknisi = (typeof first === 'object' && first !== null) ? (first.teknisi || '') : '';
+                fallbackTeknisi = (typeof first === 'object' && first !== null) ? this.normalizeTeknisi(first.teknisi || '') : '';
             }
             item.kerusakanList.push({ nama: option, teknisi: fallbackTeknisi, pengeluaran: '', jasa: '' });
         }
@@ -445,69 +441,6 @@ Alpine.data('servicePage', () => ({
         if (this.formData.items.length <= 1) return;
         this.formData.items.splice(index, 1);
         this.recalculateTotals();
-    },
-    openAddTeknisi(index, kerusakanIndex) {
-        this.addTeknisiIndex = index;
-        this.addTeknisiKerusakanIndex = kerusakanIndex != null ? kerusakanIndex : null;
-        this.newTeknisiNama = '';
-        var palette = [
-            'bg-gray-100 text-gray-600 border-gray-200',
-            'bg-blue-100 text-blue-700 border-blue-200',
-            'bg-purple-100 text-purple-700 border-purple-200',
-            'bg-emerald-100 text-emerald-700 border-emerald-200',
-            'bg-red-100 text-red-700 border-red-200',
-            'bg-amber-100 text-amber-700 border-amber-200',
-            'bg-rose-100 text-rose-700 border-rose-200',
-            'bg-cyan-100 text-cyan-700 border-cyan-200',
-            'bg-indigo-100 text-indigo-700 border-indigo-200',
-        ];
-        this.newTeknisiWarna = palette[(this.helpers ? this.helpers.length : 0) % palette.length];
-        var self = this;
-        this.$nextTick(function() {
-            var input = self.$refs.newTeknisiInput;
-            if (Array.isArray(input)) input = input[0];
-            if (input) input.focus();
-        });
-    },
-    cancelAddTeknisi() {
-        this.addTeknisiIndex = null;
-        this.addTeknisiKerusakanIndex = null;
-        this.newTeknisiNama = '';
-    },
-    saveNewTeknisi() {
-        var name = this.newTeknisiNama.trim();
-        if (!name) { alert('Nama teknisi harus diisi.'); return; }
-        var self = this;
-        var csrf = document.querySelector('meta[name="csrf-token"]');
-        var idx = this.addTeknisiIndex;
-        var ki = this.addTeknisiKerusakanIndex;
-        fetch('/helpers/quick', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json', 'X-CSRF-TOKEN': csrf ? csrf.content : '' },
-            body: JSON.stringify({ nama: name, warna: this.newTeknisiWarna })
-        })
-        .then(function(r) {
-            if (!r.ok) { return r.json().then(function(e) { throw new Error(e.message || 'Gagal simpan'); }); }
-            return r.json();
-        })
-        .then(function(data) {
-            if (data.success) {
-                self.helpers.push(data.helper);
-                var helperValue = self.normalizeTeknisi(data.helper && data.helper.nama ? data.helper.nama : name);
-                if (idx != null && self.formData.items[idx]) {
-                    var list = self.formData.items[idx].kerusakanList || [];
-                    var target = ki != null && list[ki] ? list[ki] : null;
-                    if (!target) {
-                        target = list.find(function(k) { return !k.teknisi; }) || null;
-                    }
-                    if (target) target.teknisi = helperValue;
-                }
-                self.newTeknisiNama = '';
-                self.addTeknisiIndex = null;
-                self.addTeknisiKerusakanIndex = null;
-            }
-        })
-        .catch(function(e) { console.error(e); alert('Gagal menyimpan teknisi. Silakan coba lagi.'); });
     },
     quickUpdateStatus(serviceId, newStatus) {
         if (this.statusUpdating) return;

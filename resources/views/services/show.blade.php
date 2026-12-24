@@ -6,9 +6,9 @@
 @section('content')
 <div class="max-w-4xl mx-auto space-y-4 sm:space-y-6">
     <div class="bg-white border border-gray-200 rounded-xl shadow-sm p-4 sm:p-6">
-        <div class="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between mb-5 sm:mb-6">
+        <div class="flex flex-wrap items-start justify-between gap-3 mb-4 sm:mb-6">
             <div class="min-w-0">
-                <h3 class="text-lg sm:text-xl font-semibold text-gray-900">Detail Service</h3>
+                <h3 class="text-xl font-semibold text-gray-900">Detail Service</h3>
                 <div class="flex flex-wrap items-center gap-2 mt-1">
                     <p class="text-sm font-mono text-yellow-600 break-all">{{ $service->service_number }}</p>
                     <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium {{ $service->getStatusClass() }}">
@@ -16,72 +16,74 @@
                     </span>
                 </div>
             </div>
-            <div class="grid grid-cols-2 gap-2 w-full sm:flex sm:flex-wrap sm:justify-end sm:w-auto">
+            <div class="flex flex-wrap gap-2 w-full sm:w-auto">
                 <a href="{{ route('services.index', ['edit' => $service->id]) }}"
-                    class="min-h-[42px] px-3 sm:px-4 py-2 bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-400 hover:to-blue-500 text-white font-medium rounded-lg text-sm flex items-center justify-center gap-2 shadow-sm whitespace-nowrap">
+                    class="px-4 py-2 bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-400 hover:to-blue-500 text-white font-medium rounded-lg text-sm flex items-center justify-center gap-2 shadow-sm whitespace-nowrap">
                     <i class="fas fa-edit"></i> Edit
                 </a>
                 <button type="button" onclick="openNotaPreview()"
-                    class="min-h-[42px] px-3 sm:px-4 py-2 bg-gradient-to-r from-yellow-500 to-amber-500 hover:from-yellow-400 hover:to-amber-400 text-white font-medium rounded-lg text-sm flex items-center justify-center gap-2 shadow-sm whitespace-nowrap">
+                    class="px-4 py-2 bg-gradient-to-r from-yellow-500 to-amber-500 hover:from-yellow-400 hover:to-amber-400 text-white font-medium rounded-lg text-sm flex items-center justify-center gap-2 shadow-sm whitespace-nowrap">
                     <i class="fas fa-print"></i> Cetak Nota
                 </button>
                 <a href="{{ route('services.index') }}"
-                    class="col-span-2 sm:col-span-1 min-h-[42px] px-4 py-2 bg-gray-100 text-gray-700 rounded-lg text-sm hover:bg-gray-200 flex items-center justify-center text-center">
+                    class="px-4 py-2 bg-gray-100 text-gray-700 rounded-lg text-sm hover:bg-gray-200 text-center">
                     Kembali
                 </a>
             </div>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
-            <div class="rounded-lg bg-gray-50 divide-y divide-gray-100 px-3 sm:bg-transparent sm:divide-y-0 sm:space-y-4 sm:px-0">
-                <div class="py-2.5 sm:py-0 flex items-start justify-between gap-4 sm:block">
-                    <p class="text-xs text-gray-500 uppercase tracking-wider shrink-0 sm:mb-1">Tanggal</p>
-                    <p class="text-sm font-medium text-gray-900 text-right sm:text-left">{{ $service->tanggal->format('d F Y') }}</p>
-                </div>
-                <div class="py-2.5 sm:py-0 flex items-start justify-between gap-4 sm:block">
-                    <p class="text-xs text-gray-500 uppercase tracking-wider shrink-0 sm:mb-1">Pelanggan</p>
-                    <div class="text-right sm:text-left min-w-0">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div>
+                <div class="space-y-4">
+                    <div>
+                        <p class="text-xs text-gray-500 uppercase tracking-wider">Tanggal</p>
+                        <p class="text-sm font-medium text-gray-900">{{ $service->tanggal->format('d F Y') }}</p>
+                    </div>
+                    <div class="min-w-0">
+                        <p class="text-xs text-gray-500 uppercase tracking-wider">Pelanggan</p>
                         <p class="text-sm font-medium text-gray-900 break-words">{{ $service->customer?->nama ?? '' }}</p>
                         @if($service->customer?->no_hp)
-                            <p class="text-xs text-gray-500 mt-0.5">{{ $service->customer->no_hp }}</p>
+                            <p class="text-xs text-gray-500">{{ $service->customer->no_hp }}</p>
                         @endif
                     </div>
-                </div>
 
-                @if($service->estimasi_selesai)
-                <div class="py-2.5 sm:py-0 flex items-start justify-between gap-4 sm:block">
-                    <p class="text-xs text-gray-500 uppercase tracking-wider shrink-0 sm:mb-1">Estimasi Selesai</p>
-                    <p class="text-sm font-medium text-gray-900 text-right sm:text-left">{{ \Carbon\Carbon::parse($service->estimasi_selesai)->format('d F Y') }}</p>
+                    @if($service->estimasi_selesai)
+                    <div>
+                        <p class="text-xs text-gray-500 uppercase tracking-wider">Estimasi Selesai</p>
+                        <p class="text-sm font-medium text-gray-900">{{ \Carbon\Carbon::parse($service->estimasi_selesai)->format('d F Y') }}</p>
+                    </div>
+                    @endif
+                    @if($service->tanggal_selesai)
+                    <div>
+                        <p class="text-xs text-gray-500 uppercase tracking-wider">Tanggal Selesai</p>
+                        <p class="text-sm font-medium text-gray-900">{{ $service->tanggal_selesai->format('d F Y') }}</p>
+                    </div>
+                    @endif
                 </div>
-                @endif
-                @if($service->tanggal_selesai)
-                <div class="py-2.5 sm:py-0 flex items-start justify-between gap-4 sm:block">
-                    <p class="text-xs text-gray-500 uppercase tracking-wider shrink-0 sm:mb-1">Tanggal Selesai</p>
-                    <p class="text-sm font-medium text-gray-900 text-right sm:text-left">{{ $service->tanggal_selesai->format('d F Y') }}</p>
-                </div>
-                @endif
             </div>
 
-            <div class="rounded-lg bg-gray-50 divide-y divide-gray-100 px-3 sm:bg-transparent sm:divide-y-0 sm:space-y-4 sm:px-0">
-                <div class="py-2.5 sm:py-0 flex items-center justify-between gap-4 sm:block">
-                    <p class="text-xs text-gray-500 uppercase tracking-wider sm:mb-1">Pengeluaran</p>
-                    <p class="text-sm font-medium text-gray-900 tabular-nums whitespace-nowrap">Rp {{ number_format($service->pengeluaran, 0, ',', '.') }}</p>
-                </div>
-                <div class="py-2.5 sm:py-0 flex items-center justify-between gap-4 sm:block">
-                    <p class="text-xs text-gray-500 uppercase tracking-wider sm:mb-1">Jasa</p>
-                    <p class="text-base sm:text-lg font-bold text-yellow-600 tabular-nums whitespace-nowrap">Rp {{ number_format($service->jasa, 0, ',', '.') }}</p>
-                </div>
-                <div class="py-2.5 sm:py-0 flex items-center justify-between gap-4 sm:block">
-                    <p class="text-xs text-gray-500 uppercase tracking-wider sm:mb-1">Keuntungan</p>
-                    <p class="text-base sm:text-lg font-bold {{ $service->keuntungan >= 0 ? 'text-emerald-600' : 'text-red-600' }} tabular-nums whitespace-nowrap">
-                        Rp {{ number_format($service->keuntungan, 0, ',', '.') }}
-                    </p>
+            <div>
+                <div class="space-y-4">
+                    <div>
+                        <p class="text-xs text-gray-500 uppercase tracking-wider">Pengeluaran</p>
+                        <p class="text-sm font-medium text-gray-900">Rp {{ number_format($service->pengeluaran, 0, ',', '.') }}</p>
+                    </div>
+                    <div>
+                        <p class="text-xs text-gray-500 uppercase tracking-wider">Jasa</p>
+                        <p class="text-lg font-bold text-yellow-600">Rp {{ number_format($service->jasa, 0, ',', '.') }}</p>
+                    </div>
+                    <div>
+                        <p class="text-xs text-gray-500 uppercase tracking-wider">Keuntungan</p>
+                        <p class="text-lg font-bold {{ $service->keuntungan >= 0 ? 'text-emerald-600' : 'text-red-600' }}">
+                            Rp {{ number_format($service->keuntungan, 0, ',', '.') }}
+                        </p>
+                    </div>
                 </div>
             </div>
         </div>
 
         @if($service->keterangan)
-        <div class="mt-4 sm:mt-6 pt-4 border-t border-gray-100">
+        <div class="mt-6 pt-4 border-t border-gray-100">
             <p class="text-xs text-gray-500 uppercase tracking-wider mb-1">Keterangan</p>
             <p class="text-sm text-gray-600 break-words whitespace-pre-line">{{ $service->keterangan }}</p>
         </div>
@@ -89,7 +91,7 @@
     </div>
 
     <div class="bg-white border border-gray-200 rounded-xl shadow-sm p-4 sm:p-6">
-        <h3 class="text-base sm:text-lg font-semibold text-gray-900 mb-4 flex items-center gap-2">
+        <h3 class="text-lg font-semibold text-gray-900 mb-4 flex items-center gap-2">
             <i class="fas fa-mobile-alt text-yellow-500"></i>
             Item Service &amp; Biaya
         </h3>
@@ -147,58 +149,9 @@
             }
         @endphp
         @if($detailMerger->isNotEmpty())
-        {{-- Tampilan mobile: kartu per item --}}
-        <div class="md:hidden space-y-3">
-            @foreach($detailMerger as $d)
-                @php
-                    $dh = $d['teknisi']
-                        ? $helpers->first(fn($h) => strtolower($h->nama) === strtolower($d['teknisi']))
-                        : null;
-                @endphp
-                <div class="border border-gray-200 rounded-lg p-3">
-                    <div class="flex items-start justify-between gap-2">
-                        <div class="min-w-0">
-                            <p class="text-[11px] text-gray-400 uppercase tracking-wider">Type HP</p>
-                            <p class="text-sm font-semibold text-gray-900 break-words">{{ $d['type_hp'] ?: '-' }}</p>
-                        </div>
-                        @if($d['teknisi'])
-                            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs font-medium border {{ $dh?->warna ?? 'bg-gray-100 text-gray-600 border-gray-200' }} flex-shrink-0">{{ $dh?->nama ?? ucfirst($d['teknisi']) }}</span>
-                        @else
-                            <span class="text-xs text-gray-400 flex-shrink-0">Tanpa teknisi</span>
-                        @endif
-                    </div>
-                    <div class="mt-2 pt-2 border-t border-gray-100">
-                        <p class="text-[11px] text-gray-400 uppercase tracking-wider">Kerusakan</p>
-                        <p class="text-sm text-gray-700 break-words"><span class="text-gray-400 mr-1">-</span>{{ $d['nama'] }}</p>
-                    </div>
-                    <div class="grid grid-cols-2 gap-3 mt-3 pt-3 border-t border-gray-100">
-                        <div>
-                            <p class="text-[11px] text-gray-400 uppercase tracking-wider">Pengeluaran</p>
-                            <p class="text-sm font-medium text-gray-700 tabular-nums break-words">Rp {{ number_format($d['pengeluaran'], 0, ',', '.') }}</p>
-                        </div>
-                        <div class="text-right">
-                            <p class="text-[11px] text-gray-400 uppercase tracking-wider">Jasa</p>
-                            <p class="text-sm font-semibold text-yellow-600 tabular-nums break-words">Rp {{ number_format($d['jasa'], 0, ',', '.') }}</p>
-                        </div>
-                    </div>
-                </div>
-            @endforeach
-            <div class="rounded-lg bg-gray-50 border border-gray-200 p-3 space-y-1.5">
-                <div class="flex items-center justify-between gap-3">
-                    <span class="text-sm font-semibold text-gray-900">Total Pengeluaran</span>
-                    <span class="text-sm font-semibold text-gray-900 tabular-nums whitespace-nowrap">Rp {{ number_format($detailTotalPengeluaran, 0, ',', '.') }}</span>
-                </div>
-                <div class="flex items-center justify-between gap-3">
-                    <span class="text-sm font-semibold text-gray-900">Total Jasa</span>
-                    <span class="text-sm font-semibold text-yellow-600 tabular-nums whitespace-nowrap">Rp {{ number_format($detailTotalJasa, 0, ',', '.') }}</span>
-                </div>
-            </div>
-        </div>
-
-        {{-- Tampilan desktop: tabel --}}
-        <div class="hidden md:block" x-data="scrollSync">
+        <div x-data="scrollSync">
             <div class="overflow-x-auto" x-ref="table" @scroll="syncFromTable">
-            <table class="w-full text-sm">
+            <table class="w-full min-w-[560px] text-sm">
                 <thead>
                     <tr class="border-b border-gray-100">
                         <th class="text-left py-2 px-2 text-xs text-gray-500 uppercase tracking-wider">Type HP</th>
@@ -217,7 +170,7 @@
                                 {{ $d['type_hp'] }}
                             @endif
                         </td>
-                        <td class="py-2 px-2 text-gray-600">
+                        <td class="py-2 px-2 text-gray-600 break-words">
                             <span class="text-gray-400">-</span>
                             <span>{{ $d['nama'] }}</span>
                         </td>
@@ -258,7 +211,7 @@
 
     {{-- Timeline Riwayat Status --}}
     <div class="bg-white border border-gray-200 rounded-xl shadow-sm p-4 sm:p-6">
-        <h3 class="text-base sm:text-lg font-semibold text-gray-900 mb-4 flex items-center gap-2">
+        <h3 class="text-lg font-semibold text-gray-900 mb-4 flex items-center gap-2">
             <i class="fas fa-clock-rotate-left text-yellow-500"></i>
             Riwayat Status
         </h3>
@@ -276,14 +229,14 @@
 
         @if($service->histories->isNotEmpty())
             <div class="relative">
-                <div class="absolute left-3 sm:left-4 top-2 bottom-2 w-0.5 bg-gray-200"></div>
-                <div class="space-y-3 sm:space-y-4">
+                <div class="absolute left-4 top-2 bottom-2 w-0.5 bg-gray-200"></div>
+                <div class="space-y-4">
                     @foreach($service->histories as $history)
                         @php $cls = $statusTimelineClasses[$history->status_to] ?? ['dot' => 'border-gray-500', 'badge' => 'bg-gray-100 text-gray-700']; @endphp
-                        <div class="relative pl-8 sm:pl-10">
-                            <div class="absolute left-1.5 sm:left-2.5 top-1.5 w-3 h-3 rounded-full border-2 bg-white {{ $cls['dot'] }}"></div>
-                            <div class="bg-gray-50 rounded-lg p-3 min-w-0">
-                                <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+                        <div class="relative pl-10">
+                            <div class="absolute left-2.5 top-1.5 w-3 h-3 rounded-full border-2 bg-white {{ $cls['dot'] }}"></div>
+                            <div class="bg-gray-50 rounded-lg p-3">
+                                <div class="flex flex-wrap items-center gap-2">
                                     <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium {{ $cls['badge'] }}">
                                         {{ $statusLabels[$history->status_to] ?? $history->status_to }}
                                     </span>
@@ -308,7 +261,7 @@
                 </div>
             </div>
         @else
-            <div class="text-center py-6 sm:py-8 px-2 text-gray-400">
+            <div class="text-center py-8 text-gray-400">
                 <i class="fas fa-clock-rotate-left text-3xl mb-2 block"></i>
                 <p class="text-sm">Belum ada riwayat perubahan status.</p>
                 <p class="text-xs mt-1">Riwayat akan tercatat otomatis saat status service diubah.</p>
@@ -318,17 +271,17 @@
 </div>
 
 {{-- Modal Preview Cetak Nota --}}
-<div id="previewModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-3 sm:p-4">
-    <div onclick="event.stopPropagation()" class="bg-white rounded-2xl shadow-2xl p-4 pb-[calc(1rem+env(safe-area-inset-bottom))] sm:p-6 w-full max-w-2xl border border-gray-200 flex flex-col h-[92dvh] max-h-[92dvh]">
+<div id="previewModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm">
+    <div onclick="event.stopPropagation()" class="bg-white rounded-2xl shadow-2xl p-4 pb-[calc(1rem+env(safe-area-inset-bottom))] sm:p-6 w-full max-w-2xl mx-3 sm:mx-4 border border-gray-200 flex flex-col h-[92dvh] max-h-[92dvh]">
         <div class="flex items-center justify-between gap-2 mb-3 sm:mb-4 flex-shrink-0">
-            <h3 class="text-base sm:text-lg font-semibold text-gray-900">Preview Nota</h3>
+            <h3 class="text-lg font-semibold text-gray-900">Preview Nota</h3>
             <button onclick="document.getElementById('previewModal').classList.add('hidden')"
                 class="w-10 h-10 -mr-1 sm:-mr-2 flex items-center justify-center text-gray-400 hover:text-gray-600 hover:bg-gray-100 rounded-lg flex-shrink-0"
                 aria-label="Tutup preview" title="Tutup">
                 <i class="fas fa-times"></i>
             </button>
         </div>
-        <div class="nota-preview-stage bg-gray-100 rounded-lg p-2 sm:p-5 overflow-auto flex-1 min-h-0">
+        <div class="nota-preview-stage bg-gray-100 rounded-lg p-3 sm:p-5 overflow-auto flex-1 min-h-0">
             <div class="nota-preview-wrap flex min-h-full">
                 <div id="notaPreview" class="nota-preview bg-white shadow-sm m-auto" style="width: 58mm; zoom: 1;">
                     @include('exports.partials.nota-content')
@@ -336,17 +289,17 @@
             </div>
         </div>
 
-        <div class="grid grid-cols-2 gap-2 sm:flex sm:items-center sm:justify-center sm:gap-3 mt-3 sm:mt-4 pt-3 sm:pt-4 border-t border-gray-100 flex-shrink-0">
+        <div class="flex items-center justify-center gap-3 mt-3 sm:mt-4 pt-3 sm:pt-4 border-t border-gray-100 flex-shrink-0 flex-wrap">
             <button onclick="document.getElementById('previewModal').classList.add('hidden')"
-                class="min-h-[44px] px-4 sm:px-5 py-2 text-sm font-medium text-gray-700 bg-gray-100 hover:bg-gray-200 rounded-xl">
+                class="px-5 py-2 text-sm font-medium text-gray-700 bg-gray-100 hover:bg-gray-200 rounded-xl">
                 Tutup
             </button>
             <button onclick="printPreview()"
-                class="min-h-[44px] px-4 sm:px-5 py-2 text-sm font-medium text-white bg-gradient-to-r from-yellow-500 to-amber-500 hover:from-yellow-400 hover:to-amber-400 rounded-xl shadow-lg shadow-yellow-500/25 flex items-center justify-center gap-2">
+                class="px-5 py-2 text-sm font-medium text-white bg-gradient-to-r from-yellow-500 to-amber-500 hover:from-yellow-400 hover:to-amber-400 rounded-xl shadow-lg shadow-yellow-500/25 flex items-center gap-2">
                 <i class="fas fa-print"></i> Print
             </button>
             <a href="{{ route('services.print-pdf', $service) }}" target="_blank"
-                class="col-span-2 sm:col-span-1 min-h-[44px] px-4 sm:px-5 py-2 text-sm font-medium text-white bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-400 hover:to-blue-500 rounded-xl shadow-lg shadow-blue-500/25 flex items-center justify-center gap-2">
+                class="px-5 py-2 text-sm font-medium text-white bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-400 hover:to-blue-500 rounded-xl shadow-lg shadow-blue-500/25 flex items-center gap-2">
                 <i class="fas fa-file-pdf"></i> Download PDF
             </a>
         </div>

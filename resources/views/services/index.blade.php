@@ -488,12 +488,8 @@ window._pageData = {
                                                         </template>
                                                     </select>
                                                     <div class="flex items-center gap-2 shrink-0 md:ml-0 ml-auto">
-                                                        <button type="button" @click="openAddTeknisi(index, ki)"
-                                                            class="text-indigo-300 hover:text-indigo-600 p-1" title="Tambah teknisi">
-                                                            <i class="fas fa-plus text-[10px]"></i>
-                                                        </button>
                                                         <button type="button" @click="removeKerusakan(index, ki)"
-                                                            class="text-indigo-300 hover:text-red-500 p-1">
+                                                            class="text-indigo-300 hover:text-red-500 p-1" title="Hapus kerusakan">
                                                             <i class="fas fa-times text-[10px]"></i>
                                                         </button>
                                                     </div>
@@ -532,20 +528,6 @@ window._pageData = {
                                                         <span>Tambah: "</span><span x-text="item.kerusakanSearch"></span><span>"</span>
                                                     </button>
                                                 </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div x-show="addTeknisiIndex === index" x-cloak class="mt-2 p-3 bg-gray-50 rounded-lg border border-gray-200">
-                                        <div class="flex flex-col sm:flex-row sm:items-center gap-2">
-                                            <input type="text" x-ref="newTeknisiInput" x-model="newTeknisiNama" placeholder="Nama teknisi..."
-                                                @keydown.enter.prevent="saveNewTeknisi()"
-                                                @keydown.escape="cancelAddTeknisi()"
-                                                class="w-full sm:flex-1 min-w-0 px-3 py-2 text-sm border border-gray-200 rounded-lg bg-white outline-none focus:ring-2 focus:ring-yellow-500/30 focus:border-yellow-500">
-                                            <div class="flex items-center justify-end gap-2 w-full sm:w-auto sm:flex-shrink-0">
-                                                <button type="button" @click="cancelAddTeknisi()"
-                                                    class="flex-1 sm:flex-none px-3 py-2 text-sm text-gray-600 hover:text-gray-800 bg-white border border-gray-200 rounded-lg hover:bg-gray-100">Batal</button>
-                                                <button type="button" @click="saveNewTeknisi()"
-                                                    class="flex-1 sm:flex-none px-3 py-2 text-sm bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 shadow-sm">Simpan</button>
                                             </div>
                                         </div>
                                     </div>
