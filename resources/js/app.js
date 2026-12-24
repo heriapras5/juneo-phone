@@ -363,7 +363,6 @@ Alpine.data('servicePage', () => ({
         };
         this.recalculateTotals();
         this.showModal = true;
-        this.$nextTick(() => { if (this.$refs.firstField) this.$refs.firstField.focus(); });
     },
     openEditModal(data) {
         this.editingId = data.id;
@@ -431,7 +430,6 @@ Alpine.data('servicePage', () => ({
         });
         this.recalculateTotals();
         this.showModal = true;
-        this.$nextTick(() => { if (this.$refs.firstField) this.$refs.firstField.focus(); });
     },
     addItem() {
         this.formData.items.push({ id: '', type_hp: '', kerusakanList: [], keterangan: '', kerusakanSearch: '', kerusakanDropdownOpen: false, typeHpSearch: '', typeHpDropdownOpen: false });
