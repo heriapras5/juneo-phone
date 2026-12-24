@@ -311,9 +311,18 @@ Alpine.data('servicePage', () => ({
         }
         this.recalculateTotals();
     },
+    closeOtherRowDropdowns(id) {
+        var self = this;
+        Object.keys(this.rowState).forEach(function(otherId) {
+            if (String(otherId) !== String(id)) {
+                self.closeRowDropdowns(otherId);
+            }
+        });
+    },
     toggleStatus(id, event) {
         if (!this.rowState[id]) this.rowState[id] = { openStatus: false, openAction: false };
         if (!this.rowState[id].openStatus) {
+            this.closeOtherRowDropdowns(id);
             this.rowState[id].openStatus = true;
             this.rowState[id].openAction = false;
             this.$nextTick(() => { this.positionDropdown(id, 'status', event.target); });
@@ -324,6 +333,7 @@ Alpine.data('servicePage', () => ({
     toggleAction(id, event) {
         if (!this.rowState[id]) this.rowState[id] = { openStatus: false, openAction: false };
         if (!this.rowState[id].openAction) {
+            this.closeOtherRowDropdowns(id);
             this.rowState[id].openAction = true;
             this.rowState[id].openStatus = false;
             this.$nextTick(() => { this.positionDropdown(id, 'action', event.target); });
@@ -335,11 +345,19 @@ Alpine.data('servicePage', () => ({
         var rect = btn.getBoundingClientRect();
         var key = type + 'Style';
         if (!this.rowState[id]) this.rowState[id] = {};
-        if (type === 'action') {
-            this.rowState[id][key] = 'position:fixed;right:' + (window.innerWidth - rect.right + 8) + 'px;top:' + (rect.bottom + 4) + 'px;';
-        } else {
-            this.rowState[id][key] = 'position:fixed;left:' + (rect.left - 40) + 'px;top:' + (rect.bottom + 4) + 'px;';
-        }
+        var margin = 8;
+        var gap = 4;
+        var row = document.querySelector('[data-row="' + id + '"]');
+        var dropdown = row ? row.querySelector(type === 'action' ? '[data-action-dropdown]' : '[data-status-dropdown]') : null;
+        var height = dropdown && dropdown.offsetHeight ? dropdown.offsetHeight : (type === 'action' ? 88 : 140);
+        var width = dropdown && dropdown.offsetWidth ? dropdown.offsetWidth : (type === 'action' ? 120 : 140);
+        var spaceBelow = window.innerHeight - rect.bottom;
+        var openUp = spaceBelow < height + gap + margin && rect.top > spaceBelow;
+        var top = openUp ? Math.max(margin, rect.top - height - gap) : Math.min(rect.bottom + gap, window.innerHeight - height - margin);
+        top = Math.max(margin, top);
+        var desiredLeft = type === 'action' ? rect.right - width : rect.left - 40;
+        var left = Math.min(Math.max(desiredLeft, margin), Math.max(margin, window.innerWidth - width - margin));
+        this.rowState[id][key] = 'position:fixed;left:' + left + 'px;top:' + top + 'px;';
     },
     closeRowDropdowns(id) {
         if (this.rowState[id]) {

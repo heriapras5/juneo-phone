@@ -137,9 +137,9 @@ window._pageData = {
                         </td>
                         <td class="px-5 py-3 text-sm text-gray-700 whitespace-nowrap">
                             <a href="{{ route('services.show', $service) }}" class="text-gray-700 hover:text-yellow-600 hover:underline">{{ $service->customer?->nama ?? '' }}</a>
-                        <td class="px-5 py-3 text-center whitespace-nowrap">
+                        <td class="px-5 py-3 text-center whitespace-nowrap" :class="rowState[{{ $service->id }}]?.openStatus ? 'relative z-30' : ''">
                             <div class="inline-flex flex-col items-center">
-                                <button data-status-badge @click="toggleStatus({{ $service->id }}, $event)"
+                                <button data-status-badge @click.stop="toggleStatus({{ $service->id }}, $event)"
                                     class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-medium border {{ $statusClasses[$service->status] ?? 'bg-gray-100 text-gray-600' }} cursor-pointer hover:opacity-80">
                                     {{ $statusLabels[$service->status] ?? $service->status }}
                                     <i class="fas fa-chevron-down text-[10px]"></i>
@@ -253,9 +253,9 @@ window._pageData = {
                             @endif
                         </td>
                         <td class="px-5 py-3 text-sm text-gray-600 whitespace-nowrap text-center">{{ $service->tanggal_selesai?->format('d/m/Y') ?? '' }}</td>
-                        <td class="px-5 py-3 text-center whitespace-nowrap sticky right-0 bg-white z-10">
+                        <td class="px-5 py-3 text-center whitespace-nowrap sticky right-0 bg-white" :class="rowState[{{ $service->id }}]?.openAction ? 'z-40' : 'z-10'">
                             <div class="inline-flex flex-col items-center">
-                                <button @click="toggleAction({{ $service->id }}, $event)"
+                                <button @click.stop="toggleAction({{ $service->id }}, $event)"
                                     class="text-gray-400 hover:text-gray-600 p-1">
                                     <i class="fas fa-ellipsis-v"></i>
                                 </button>
