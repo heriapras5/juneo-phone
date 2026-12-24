@@ -79,6 +79,7 @@ Route::middleware(['auth'])->group(function () {
         Route::resource('phone-trades', PhoneTradeController::class)->except(['create', 'edit']);
 
         Route::get('/reports', [ReportController::class, 'index'])->name('reports.index');
+        Route::get('/reports/customers', [ReportController::class, 'searchCustomers'])->name('reports.customers');
         Route::get('/reports/export-excel', [ReportController::class, 'exportExcel'])->name('reports.export-excel');
         Route::get('/reports/export-csv', [ReportController::class, 'exportCsv'])->name('reports.export-csv');
         Route::get('/reports/export-pdf', [ReportController::class, 'exportPdf'])->name('reports.export-pdf');

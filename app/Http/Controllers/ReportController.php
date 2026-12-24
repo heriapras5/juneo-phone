@@ -60,7 +60,9 @@ class ReportController extends Controller
             })
             ->sum('jumlah');
 
-        $customers = Customer::orderBy('nama')->limit(200)->get(['id', 'nama', 'no_hp']);
+        $selectedCustomer = $customerId
+            ? Customer::find($customerId, ['id', 'nama', 'no_hp'])
+            : null;
         $helpers = Helper::where('role', 'teknisi')->orderBy('id')->get();
 
         $tahunTersedia = Service::where('status', '!=', 'batal')
@@ -74,9 +76,27 @@ class ReportController extends Controller
             ->toArray();
 
         return view('reports.index', compact(
-            'services', 'customers', 'helpers', 'tahun', 'tahunTersedia', 'from', 'to',
+            'services', 'selectedCustomer', 'helpers', 'tahun', 'tahunTersedia', 'from', 'to',
             'totalPengeluaran', 'totalOmzet', 'kebutuhanPribadi'
         ));
+    }
+
+    public function searchCustomers(Request $request)
+    {
+        $q = trim((string) $request->query('q', ''));
+
+        $customers = Customer::query()
+            ->when($q !== '', function ($query) use ($q) {
+                $query->where(function ($sub) use ($q) {
+                    $sub->where('nama', 'like', "%{$q}%")
+                        ->orWhere('no_hp', 'like', "%{$q}%");
+                });
+            })
+            ->orderBy('nama')
+            ->limit(20)
+            ->get(['id', 'nama', 'no_hp']);
+
+        return response()->json($customers);
     }
 
     public function exportExcel()

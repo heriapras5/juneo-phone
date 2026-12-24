@@ -982,6 +982,67 @@ Alpine.data('phoneTradePage', () => ({
     },
 }));
 
+Alpine.data('customerSearch', (initialId, initialLabel, endpoint) => ({
+    selectedId: initialId ? String(initialId) : '',
+    query: initialLabel || '',
+    results: [],
+    open: false,
+    loading: false,
+    timer: null,
+    controller: null,
+    get selectedLabel() {
+        return initialLabel || '';
+    },
+    label(customer) {
+        var phone = customer.no_hp ? String(customer.no_hp).trim() : '';
+        return customer.nama + (phone ? ' (' + phone + ')' : '');
+    },
+    search(qOverride) {
+        var q = qOverride !== undefined ? String(qOverride).trim() : this.query.trim();
+        this.open = true;
+        this.loading = true;
+        if (this.controller) this.controller.abort();
+        this.controller = new AbortController();
+        fetch(endpoint + '?q=' + encodeURIComponent(q), {
+            headers: { 'Accept': 'application/json' },
+            signal: this.controller.signal,
+        })
+            .then((res) => res.ok ? res.json() : [])
+            .then((data) => {
+                this.results = Array.isArray(data) ? data : [];
+                this.loading = false;
+            })
+            .catch((err) => {
+                if (err && err.name === 'AbortError') return;
+                this.results = [];
+                this.loading = false;
+            });
+    },
+    onInput() {
+        this.selectedId = '';
+        clearTimeout(this.timer);
+        this.timer = setTimeout(() => this.search(), 250);
+    },
+    onFocus() {
+        clearTimeout(this.timer);
+        this.open = true;
+        this.timer = setTimeout(() => this.search(''), 120);
+    },
+    choose(customer) {
+        this.selectedId = String(customer.id);
+        this.query = this.label(customer);
+        this.open = false;
+        this.results = [];
+    },
+    clear() {
+        clearTimeout(this.timer);
+        this.selectedId = '';
+        this.query = '';
+        this.results = [];
+        this.open = false;
+    },
+}));
+
 Alpine.data('dateField', (initial) => ({
     value: initial ? String(initial).slice(0, 10) : '',
     focused: false,

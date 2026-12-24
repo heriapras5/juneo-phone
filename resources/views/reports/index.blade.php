@@ -12,8 +12,48 @@
 @section('content')
 <div class="space-y-4" x-data="{ loading: false }">
     <div class="bg-white border border-gray-200 rounded-xl p-5 shadow-sm">
+        @php
+            $selectedCustomerLabel = '';
+            if ($selectedCustomer) {
+                $selectedPhone = trim((string) $selectedCustomer->no_hp);
+                $selectedCustomerLabel = $selectedCustomer->nama . ($selectedPhone !== '' ? ' (' . $selectedPhone . ')' : '');
+            }
+        @endphp
         <form method="GET">
             <div class="flex flex-wrap items-end gap-3">
+                <div class="w-full sm:w-64">
+                    <label class="block text-xs font-medium text-gray-500 mb-1">Pelanggan</label>
+                    <div class="relative" x-data="customerSearch(
+                        {{ \Illuminate\Support\Js::from($selectedCustomer?->id ?? '') }},
+                        {{ \Illuminate\Support\Js::from($selectedCustomerLabel) }},
+                        {{ \Illuminate\Support\Js::from(route('reports.customers')) }}
+                    )" @click.outside="open = false">
+                        <input type="hidden" name="customer_id" :value="selectedId">
+                        <input type="text" x-ref="input" x-model="query"
+                            @input="onInput()" @focus="onFocus()"
+                            @keydown.escape="open = false"
+                            placeholder="Cari nama / no. HP pelanggan..."
+                            autocomplete="off"
+                            class="w-full pl-3 pr-8 py-2 bg-white border border-gray-200 rounded-lg text-sm focus:ring-2 focus:ring-yellow-500/30 focus:border-yellow-500 text-gray-900 placeholder-gray-400 outline-none">
+                        <button type="button" x-show="selectedId || query" x-cloak @click="clear()"
+                            class="absolute right-2 top-1/2 -translate-y-1/2 w-5 h-5 flex items-center justify-center rounded-full text-gray-400 hover:text-gray-600 hover:bg-gray-100"
+                            aria-label="Hapus pilihan pelanggan">
+                            <i class="fas fa-times text-[10px]"></i>
+                        </button>
+                        <div x-show="open" x-cloak
+                            class="absolute z-30 mt-1 w-full bg-white border border-gray-200 rounded-lg shadow-lg max-h-60 overflow-y-auto">
+                            <div x-show="loading" class="px-3 py-2 text-xs text-gray-400">Mencari...</div>
+                            <template x-if="!loading && results.length === 0">
+                                <div class="px-3 py-2 text-xs text-gray-400">Pelanggan tidak ditemukan</div>
+                            </template>
+                            <template x-for="customer in results" :key="customer.id">
+                                <button type="button" @click="choose(customer)"
+                                    class="w-full text-left px-3 py-2 text-sm text-gray-700 hover:bg-yellow-50 transition-colors"
+                                    x-text="label(customer)"></button>
+                            </template>
+                        </div>
+                    </div>
+                </div>
                 <div>
                     <label class="block text-xs font-medium text-gray-500 mb-1">Tahun</label>
                     <select name="tahun"
@@ -25,25 +65,33 @@
                         @endforelse
                     </select>
                 </div>
-                <div>
+                <div class="w-[calc(50%-0.5rem)] sm:w-auto">
                     <label class="block text-xs font-medium text-gray-500 mb-1">Dari</label>
-                    <input type="date" name="from" value="{{ $from ?? '' }}"
-                        class="px-3 py-2 bg-white border border-gray-200 rounded-lg text-sm focus:ring-2 focus:ring-yellow-500/30 text-gray-900 outline-none">
+                    <div class="relative w-full sm:w-40" x-data="dateField({{ \Illuminate\Support\Js::from($from ?? '') }})">
+                        <input type="date" name="from" x-ref="input" x-model="value"
+                            @focus="focused = true" @blur="focused = false" @click="openPicker()"
+                            class="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
+                            aria-label="Dari Tanggal" title="Dari Tanggal" autocomplete="off">
+                        <div class="w-full px-3 py-2 bg-white border border-gray-200 rounded-lg text-sm text-left pointer-events-none"
+                            :class="[value ? 'text-gray-900' : 'text-gray-400', focused ? 'border-yellow-500 ring-2 ring-yellow-500/30' : '']">
+                            <span x-text="display">dd/mm/yyyy</span>
+                        </div>
+                        <i class="fas fa-calendar pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-xs text-gray-400"></i>
+                    </div>
                 </div>
-                <div>
+                <div class="w-[calc(50%-0.5rem)] sm:w-auto">
                     <label class="block text-xs font-medium text-gray-500 mb-1">Sampai</label>
-                    <input type="date" name="to" value="{{ $to ?? '' }}"
-                        class="px-3 py-2 bg-white border border-gray-200 rounded-lg text-sm focus:ring-2 focus:ring-yellow-500/30 text-gray-900 outline-none">
-                </div>
-                <div>
-                    <label class="block text-xs font-medium text-gray-500 mb-1">Pelanggan</label>
-                    <select name="customer_id"
-                        class="px-3 py-2 bg-white border border-gray-200 rounded-lg text-sm focus:ring-2 focus:ring-yellow-500/30 text-gray-900 outline-none min-w-[180px]">
-                        <option value="">Semua Pelanggan</option>
-                        @foreach($customers as $c)
-                        <option value="{{ $c->id }}" {{ request('customer_id') == $c->id ? 'selected' : '' }}>{{ $c->nama }} ({{ $c->no_hp }})</option>
-                        @endforeach
-                    </select>
+                    <div class="relative w-full sm:w-40" x-data="dateField({{ \Illuminate\Support\Js::from($to ?? '') }})">
+                        <input type="date" name="to" x-ref="input" x-model="value"
+                            @focus="focused = true" @blur="focused = false" @click="openPicker()"
+                            class="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
+                            aria-label="Sampai Tanggal" title="Sampai Tanggal" autocomplete="off">
+                        <div class="w-full px-3 py-2 bg-white border border-gray-200 rounded-lg text-sm text-left pointer-events-none"
+                            :class="[value ? 'text-gray-900' : 'text-gray-400', focused ? 'border-yellow-500 ring-2 ring-yellow-500/30' : '']">
+                            <span x-text="display">dd/mm/yyyy</span>
+                        </div>
+                        <i class="fas fa-calendar pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-xs text-gray-400"></i>
+                    </div>
                 </div>
                 <button type="submit" class="px-4 py-2 bg-gradient-to-r from-yellow-500 to-amber-500 text-white rounded-lg text-sm font-medium hover:from-yellow-400 hover:to-amber-400 shadow-sm">
                     <i class="fas fa-search"></i> Filter
