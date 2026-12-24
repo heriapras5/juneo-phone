@@ -99,7 +99,7 @@ window._pageData = {
     </div>
 </div>
 
-<div x-data="servicePage" x-init="if (window._pageData?.editService) { $nextTick(() => openEditModal(window._pageData.editService)); }">
+<div x-data="servicePage" x-init="if (window._pageData?.editService) { $nextTick(() => setTimeout(() => openEditModal(window._pageData.editService), 0)); }">
     <div class="space-y-4">
 
         <div class="bg-white border border-gray-200 rounded-xl shadow-sm">
@@ -484,11 +484,11 @@ window._pageData = {
                                                         class="w-full md:w-32 shrink-0 px-2 py-1.5 bg-white border border-indigo-200 rounded text-sm outline-none focus:ring-2 focus:ring-yellow-500/30 focus:border-yellow-500 text-gray-700">
                                                         <option value="">Teknisi</option>
                                                         <template x-for="h in helpers" :key="h.id">
-                                                            <option :value="h.nama.toLowerCase()" x-text="h.nama"></option>
+                                                            <option :value="h.nama.toLowerCase()" :selected="k.teknisi === h.nama.toLowerCase()" x-text="h.nama"></option>
                                                         </template>
                                                     </select>
                                                     <div class="flex items-center gap-2 shrink-0 md:ml-0 ml-auto">
-                                                        <button type="button" @click="openAddTeknisi(index)"
+                                                        <button type="button" @click="openAddTeknisi(index, ki)"
                                                             class="text-indigo-300 hover:text-indigo-600 p-1" title="Tambah teknisi">
                                                             <i class="fas fa-plus text-[10px]"></i>
                                                         </button>
@@ -535,30 +535,18 @@ window._pageData = {
                                             </div>
                                         </div>
                                     </div>
-                                    <div x-show="addTeknisiIndex === index" x-cloak class="mt-2 p-2 bg-gray-50 rounded-lg border border-gray-200">
-                                        <div class="flex items-center gap-2">
-                                            <input type="text" x-model="newTeknisiNama" placeholder="Nama teknisi..."
-                                                class="flex-1 px-2 py-1.5 text-xs border border-gray-200 rounded outline-none focus:ring-1 focus:ring-yellow-500/30 focus:border-yellow-500">
-                                            <select x-model="newTeknisiWarna"
-                                                class="flex-shrink-0 px-2 py-1.5 text-xs border border-gray-200 rounded outline-none focus:ring-1 focus:ring-yellow-500/30">
-                                                @foreach([
-                                                    'bg-gray-100 text-gray-600 border-gray-200',
-                                                    'bg-blue-100 text-blue-700 border-blue-200',
-                                                    'bg-purple-100 text-purple-700 border-purple-200',
-                                                    'bg-emerald-100 text-emerald-700 border-emerald-200',
-                                                    'bg-red-100 text-red-700 border-red-200',
-                                                    'bg-amber-100 text-amber-700 border-amber-200',
-                                                    'bg-rose-100 text-rose-700 border-rose-200',
-                                                    'bg-cyan-100 text-cyan-700 border-cyan-200',
-                                                    'bg-indigo-100 text-indigo-700 border-indigo-200',
-                                                ] as $c)
-                                                <option value="{{ $c }}">{{ $c }}</option>
-                                                @endforeach
-                                            </select>
-                                            <button type="button" @click="saveNewTeknisi()"
-                                                class="px-3 py-1.5 text-xs bg-indigo-600 text-white rounded hover:bg-indigo-700 flex-shrink-0">Simpan</button>
-                                            <button type="button" @click="addTeknisiIndex = null"
-                                                class="px-3 py-1.5 text-xs text-gray-600 hover:text-gray-800 flex-shrink-0">Batal</button>
+                                    <div x-show="addTeknisiIndex === index" x-cloak class="mt-2 p-3 bg-gray-50 rounded-lg border border-gray-200">
+                                        <div class="flex flex-col sm:flex-row sm:items-center gap-2">
+                                            <input type="text" x-ref="newTeknisiInput" x-model="newTeknisiNama" placeholder="Nama teknisi..."
+                                                @keydown.enter.prevent="saveNewTeknisi()"
+                                                @keydown.escape="cancelAddTeknisi()"
+                                                class="w-full sm:flex-1 min-w-0 px-3 py-2 text-sm border border-gray-200 rounded-lg bg-white outline-none focus:ring-2 focus:ring-yellow-500/30 focus:border-yellow-500">
+                                            <div class="flex items-center justify-end gap-2 w-full sm:w-auto sm:flex-shrink-0">
+                                                <button type="button" @click="cancelAddTeknisi()"
+                                                    class="flex-1 sm:flex-none px-3 py-2 text-sm text-gray-600 hover:text-gray-800 bg-white border border-gray-200 rounded-lg hover:bg-gray-100">Batal</button>
+                                                <button type="button" @click="saveNewTeknisi()"
+                                                    class="flex-1 sm:flex-none px-3 py-2 text-sm bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 shadow-sm">Simpan</button>
+                                            </div>
                                         </div>
                                     </div>
                                 </div>

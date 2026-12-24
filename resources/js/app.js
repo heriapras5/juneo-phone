@@ -17,6 +17,7 @@ Alpine.data('servicePage', () => ({
     loading: false,
     helpers: [],
     addTeknisiIndex: null,
+    addTeknisiKerusakanIndex: null,
     newTeknisiNama: '',
     newTeknisiWarna: 'bg-gray-100 text-gray-600 border-gray-200',
     kerusakanOptions: [],
@@ -66,20 +67,22 @@ Alpine.data('servicePage', () => ({
             this.formData.allowedStatuses = [this.formData.status].concat(errTransitions);
             this.formData.tanggal_selesai = pd.old_tanggal_selesai || '';
             this.formData.estimasi_selesai = pd.old_estimasi_selesai || '';
-            this.formData.teknisi = pd.old_teknisi || '';
+            this.formData.teknisi = this.normalizeTeknisi(pd.old_teknisi || '');
             if (pd.old_items && pd.old_items.length > 0) {
-                var oldTeknisi = pd.old_teknisi || '';
+                var selfErr = this;
+                var oldTeknisi = this.formData.teknisi;
                 this.formData.items = pd.old_items.map(function(item) {
                     var k = item.kerusakan;
                     var raw = Array.isArray(k) ? k.slice() : (k ? [k] : []);
+                    var itemTeknisi = selfErr.normalizeTeknisi(item.teknisi || oldTeknisi);
                     var kerusakanList = raw.map(function(x, xi) {
                         if (typeof x === 'object' && x !== null) {
                             if (x.pengeluaran != null) x.pengeluaran = String(Math.round(parseFloat(x.pengeluaran)));
                             if (x.jasa != null) x.jasa = String(Math.round(parseFloat(x.jasa)));
-                            if (!x.teknisi) x.teknisi = item.teknisi || oldTeknisi;
+                            x.teknisi = selfErr.normalizeTeknisi(x.teknisi || itemTeknisi);
                             return x;
                         }
-                        return { nama: x, teknisi: item.teknisi || oldTeknisi, pengeluaran: xi === 0 && item.pengeluaran ? String(Math.round(parseFloat(item.pengeluaran))) : '', jasa: xi === 0 && item.jasa ? String(Math.round(parseFloat(item.jasa))) : '' };
+                        return { nama: x, teknisi: itemTeknisi, pengeluaran: xi === 0 && item.pengeluaran ? String(Math.round(parseFloat(item.pengeluaran))) : '', jasa: xi === 0 && item.jasa ? String(Math.round(parseFloat(item.jasa))) : '' };
                     });
                     return {
                         id: item.id || '',
@@ -118,6 +121,15 @@ Alpine.data('servicePage', () => ({
     get selectedCustomer() {
         var id = this.formData.customer_id;
         return id ? this.customers.find(function(c) { return c.id == id; }) || null : null;
+    },
+    normalizeTeknisi(value) {
+        var raw = String(value || '').trim();
+        if (!raw) return '';
+        var lower = raw.toLowerCase();
+        var found = (this.helpers || []).find(function(h) {
+            return String(h.nama || '').toLowerCase() === lower;
+        });
+        return found ? String(found.nama).toLowerCase() : lower;
     },
     recalculateTotals() {
         var totalJ = 0, totalP = 0;
@@ -365,14 +377,14 @@ Alpine.data('servicePage', () => ({
         this.formData.status = data.status || 'menunggu';
         this.formData.tanggal_selesai = String(data.tanggal_selesai || '').slice(0, 10);
         this.formData.estimasi_selesai = String(data.estimasi_selesai || '').slice(0, 10);
-        this.formData.teknisi = data.teknisi || '';
+        this.formData.teknisi = this.normalizeTeknisi(data.teknisi || '');
         if (!this.formData.teknisi && data.service_items) {
             for (var si = 0; si < data.service_items.length; si++) {
                 var sk = data.service_items[si].kerusakan;
                 if (Array.isArray(sk)) {
                     for (var skIdx = 0; skIdx < sk.length; skIdx++) {
                         if (sk[skIdx] && sk[skIdx].teknisi) {
-                            this.formData.teknisi = sk[skIdx].teknisi;
+                            this.formData.teknisi = this.normalizeTeknisi(sk[skIdx].teknisi);
                             break;
                         }
                     }
@@ -395,18 +407,20 @@ Alpine.data('servicePage', () => ({
                 pengeluaran: data.pengeluaran,
             }];
         }
-        var dataTeknisi = data.teknisi || '';
+        var self = this;
+        var dataTeknisi = this.formData.teknisi || this.normalizeTeknisi(data.teknisi || '');
         this.formData.items = srcItems.map(function(item) {
             var k = item.kerusakan;
             var raw = Array.isArray(k) ? k.slice() : (k ? [k] : []);
+            var itemTeknisi = self.normalizeTeknisi(item.teknisi || dataTeknisi);
             var kerusakanList = raw.map(function(x, xi) {
                 if (typeof x === 'object' && x !== null) {
                     if (x.pengeluaran != null) x.pengeluaran = String(Math.round(parseFloat(x.pengeluaran)));
                     if (x.jasa != null) x.jasa = String(Math.round(parseFloat(x.jasa)));
-                    if (!x.teknisi) x.teknisi = item.teknisi || dataTeknisi;
+                    x.teknisi = self.normalizeTeknisi(x.teknisi || itemTeknisi);
                     return x;
                 }
-                return { nama: x, teknisi: item.teknisi || dataTeknisi, pengeluaran: xi === 0 && item.pengeluaran ? String(Math.round(parseFloat(item.pengeluaran))) : '', jasa: xi === 0 && item.jasa ? String(Math.round(parseFloat(item.jasa))) : '' };
+                return { nama: x, teknisi: itemTeknisi, pengeluaran: xi === 0 && item.pengeluaran ? String(Math.round(parseFloat(item.pengeluaran))) : '', jasa: xi === 0 && item.jasa ? String(Math.round(parseFloat(item.jasa))) : '' };
             });
             return {
                 id: item.id || '',
@@ -432,10 +446,33 @@ Alpine.data('servicePage', () => ({
         this.formData.items.splice(index, 1);
         this.recalculateTotals();
     },
-    openAddTeknisi(index) {
+    openAddTeknisi(index, kerusakanIndex) {
         this.addTeknisiIndex = index;
+        this.addTeknisiKerusakanIndex = kerusakanIndex != null ? kerusakanIndex : null;
         this.newTeknisiNama = '';
-        this.newTeknisiWarna = 'bg-gray-100 text-gray-600 border-gray-200';
+        var palette = [
+            'bg-gray-100 text-gray-600 border-gray-200',
+            'bg-blue-100 text-blue-700 border-blue-200',
+            'bg-purple-100 text-purple-700 border-purple-200',
+            'bg-emerald-100 text-emerald-700 border-emerald-200',
+            'bg-red-100 text-red-700 border-red-200',
+            'bg-amber-100 text-amber-700 border-amber-200',
+            'bg-rose-100 text-rose-700 border-rose-200',
+            'bg-cyan-100 text-cyan-700 border-cyan-200',
+            'bg-indigo-100 text-indigo-700 border-indigo-200',
+        ];
+        this.newTeknisiWarna = palette[(this.helpers ? this.helpers.length : 0) % palette.length];
+        var self = this;
+        this.$nextTick(function() {
+            var input = self.$refs.newTeknisiInput;
+            if (Array.isArray(input)) input = input[0];
+            if (input) input.focus();
+        });
+    },
+    cancelAddTeknisi() {
+        this.addTeknisiIndex = null;
+        this.addTeknisiKerusakanIndex = null;
+        this.newTeknisiNama = '';
     },
     saveNewTeknisi() {
         var name = this.newTeknisiNama.trim();
@@ -443,6 +480,7 @@ Alpine.data('servicePage', () => ({
         var self = this;
         var csrf = document.querySelector('meta[name="csrf-token"]');
         var idx = this.addTeknisiIndex;
+        var ki = this.addTeknisiKerusakanIndex;
         fetch('/helpers/quick', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json', 'X-CSRF-TOKEN': csrf ? csrf.content : '' },
@@ -455,8 +493,18 @@ Alpine.data('servicePage', () => ({
         .then(function(data) {
             if (data.success) {
                 self.helpers.push(data.helper);
+                var helperValue = self.normalizeTeknisi(data.helper && data.helper.nama ? data.helper.nama : name);
+                if (idx != null && self.formData.items[idx]) {
+                    var list = self.formData.items[idx].kerusakanList || [];
+                    var target = ki != null && list[ki] ? list[ki] : null;
+                    if (!target) {
+                        target = list.find(function(k) { return !k.teknisi; }) || null;
+                    }
+                    if (target) target.teknisi = helperValue;
+                }
                 self.newTeknisiNama = '';
                 self.addTeknisiIndex = null;
+                self.addTeknisiKerusakanIndex = null;
             }
         })
         .catch(function(e) { console.error(e); alert('Gagal menyimpan teknisi. Silakan coba lagi.'); });
