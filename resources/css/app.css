@@ -87,6 +87,73 @@
     padding-left: 0;
     padding-right: 0;
 }
+.sidebar-footer {
+    border-color: rgba(255, 255, 255, 0.1);
+    color: rgba(255, 255, 255, 0.5);
+}
+.sidebar-footer-compact { display: none; }
+.sidebar-collapsed .sidebar-footer-full { display: none; }
+.sidebar-collapsed .sidebar-footer-compact { display: block; }
+.sidebar-collapsed .sidebar-footer {
+    padding-left: 0.5rem;
+    padding-right: 0.5rem;
+}
+
+/* ── Upload dropzone & backup stats ── */
+.upload-dropzone {
+    --dropzone-bg: var(--ui-surface-2, var(--theme-surface-2, #F8FAFC));
+    --dropzone-border: var(--ui-border-strong, var(--theme-border-strong, #CBD5E1));
+    --dropzone-text: var(--ui-text-secondary, #475569);
+    --dropzone-muted: var(--ui-text-subtle, #64748B);
+    --dropzone-accent: var(--accent);
+    --dropzone-accent-text: var(--ui-accent-text, var(--accent-text, #B45309));
+    background-color: var(--dropzone-bg);
+    border-color: var(--dropzone-border);
+    color: var(--dropzone-text);
+    transition: background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+.upload-dropzone:hover,
+.upload-dropzone.is-dragging {
+    border-color: color-mix(in srgb, var(--dropzone-accent) 55%, var(--dropzone-border));
+    background-color: color-mix(in srgb, var(--dropzone-accent) 6%, var(--dropzone-bg));
+}
+.upload-dropzone.is-active {
+    border-color: color-mix(in srgb, var(--dropzone-accent) 65%, var(--dropzone-border));
+    background-color: color-mix(in srgb, var(--dropzone-accent) 10%, var(--dropzone-bg));
+}
+.upload-dropzone--restore {
+    --dropzone-accent: #10B981;
+    --dropzone-accent-text: #047857;
+}
+.upload-dropzone-icon {
+    color: color-mix(in srgb, var(--dropzone-accent) 78%, transparent);
+}
+.upload-dropzone-title { color: var(--dropzone-text); }
+.upload-dropzone-hint,
+.upload-dropzone-meta { color: var(--dropzone-muted); }
+.upload-dropzone-accent,
+.upload-dropzone-file { color: var(--dropzone-accent-text); }
+
+.backup-stat {
+    --stat-accent: #3B82F6;
+    background-color: color-mix(in srgb, var(--stat-accent) 10%, var(--ui-surface-2, var(--theme-surface-2, #F8FAFC)));
+}
+.backup-stat--blue { --stat-accent: #3B82F6; }
+.backup-stat--green { --stat-accent: #22C55E; }
+.backup-stat--purple { --stat-accent: #A855F7; }
+
+html.dark .upload-dropzone {
+    --dropzone-text: var(--ui-text-secondary, #CBD5E1);
+    --dropzone-muted: var(--ui-text-subtle, #94A3B8);
+    --dropzone-accent-text: var(--ui-accent-text, var(--accent-light, #FCD34D));
+}
+html.dark .upload-dropzone--restore {
+    --dropzone-accent: #34D399;
+    --dropzone-accent-text: #6EE7B7;
+}
+html.dark .backup-stat {
+    background-color: color-mix(in srgb, var(--stat-accent) 16%, var(--ui-surface-2, var(--theme-surface-2, #0F172A)));
+}
 
 /* ── Modern table borders ── */
 main table {
@@ -115,8 +182,39 @@ main table tbody tr:last-child td:last-child { border-bottom-right-radius: 0.875
 ::-webkit-scrollbar-thumb { background: color-mix(in srgb, var(--accent) 70%, transparent); border-radius: 4px; }
 ::-webkit-scrollbar-thumb:hover { background: color-mix(in srgb, var(--accent) 85%, transparent); }
 
-/* Sidebar — lebih tipis */
-nav::-webkit-scrollbar { width: 6px; height: 6px; }
+/* Sidebar — lebih jelas dan nyaman digulir */
+.sidebar-desktop nav,
+.sidebar-mobile nav {
+    --sidebar-scrollbar-track: color-mix(in srgb, var(--ui-sidebar-text, #CBD5E1) 10%, transparent);
+    --sidebar-scrollbar-thumb: color-mix(in srgb, var(--accent) 62%, var(--ui-sidebar-text, #CBD5E1));
+    --sidebar-scrollbar-thumb-hover: color-mix(in srgb, var(--accent) 82%, #FFFFFF);
+    scrollbar-width: thin;
+    scrollbar-color: var(--sidebar-scrollbar-thumb) var(--sidebar-scrollbar-track);
+}
+html .sidebar-desktop nav::-webkit-scrollbar,
+html .sidebar-mobile nav::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+html .sidebar-desktop nav::-webkit-scrollbar-track,
+html .sidebar-mobile nav::-webkit-scrollbar-track {
+    background: var(--sidebar-scrollbar-track);
+    border-radius: 999px;
+    margin: 4px 0;
+}
+html .sidebar-desktop nav::-webkit-scrollbar-thumb,
+html .sidebar-mobile nav::-webkit-scrollbar-thumb {
+    background: var(--sidebar-scrollbar-thumb);
+    border-radius: 999px;
+}
+html .sidebar-desktop nav::-webkit-scrollbar-thumb:hover,
+html .sidebar-mobile nav::-webkit-scrollbar-thumb:hover {
+    background: var(--sidebar-scrollbar-thumb-hover);
+}
+html .sidebar-desktop nav::-webkit-scrollbar-thumb:active,
+html .sidebar-mobile nav::-webkit-scrollbar-thumb:active {
+    background: var(--accent-strong);
+}
 
 /* ── Sidebar width & content margin — CSS murni agar tidak ada pergerakan saat mount ── */
 .sidebar-desktop {
@@ -255,6 +353,12 @@ main table thead th {
         padding-right: 0;
         padding-top: 1rem;
         padding-bottom: 1rem;
+    }
+    .sidebar-desktop .sidebar-footer-full { display: none; }
+    .sidebar-desktop .sidebar-footer-compact { display: block; }
+    .sidebar-desktop .sidebar-footer {
+        padding-left: 0.5rem;
+        padding-right: 0.5rem;
     }
     .sidebar-desktop > a > div:first-child {
         width: 2.5rem;

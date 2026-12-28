@@ -149,8 +149,8 @@
             }
         @endphp
         @if($detailMerger->isNotEmpty())
-        <div x-data="scrollSync">
-            <div class="overflow-x-auto" x-ref="table" @scroll="syncFromTable">
+        <div>
+            <div class="overflow-x-auto">
             <table class="w-full min-w-[560px] text-sm">
                 <thead>
                     <tr class="border-b border-gray-100">
@@ -198,9 +198,6 @@
                     </tr>
                 </tfoot>
             </table>
-            </div>
-            <div class="sticky bottom-0 z-20 overflow-x-auto h-4 bg-white border-t border-gray-200" x-ref="mirror" @scroll="syncFromMirror">
-                <div :style="{ width: ($refs.table?.scrollWidth||0)+'px', height:'1px' }"></div>
             </div>
         </div>
         @else

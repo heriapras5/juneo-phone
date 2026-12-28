@@ -35,8 +35,8 @@
         <div class="px-5 py-4 border-b border-gray-100">
             <h3 class="font-semibold text-gray-900">Riwayat Service</h3>
         </div>
-        <div x-data="scrollSync">
-            <div class="overflow-x-auto" x-ref="table" @scroll="syncFromTable">
+        <div>
+            <div class="overflow-x-auto">
             <table class="w-full">
 @php
 $statusClasses = \App\Models\Service::statusClasses();
@@ -126,9 +126,6 @@ $statusLabels = \App\Models\Service::statusLabels();
                     @endforelse
                 </tbody>
             </table>
-            </div>
-            <div class="sticky bottom-0 z-20 overflow-x-auto h-4 bg-white border-t border-gray-200" x-ref="mirror" @scroll="syncFromMirror">
-                <div :style="{ width: ($refs.table?.scrollWidth||0)+'px', height:'1px' }"></div>
             </div>
         </div>
     </div>

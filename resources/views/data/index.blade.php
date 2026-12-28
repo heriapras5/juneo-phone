@@ -15,17 +15,17 @@
         <p class="text-xs text-gray-500 mb-4">Download seluruh data transaksional (Service, Pelanggan, Kebutuhan Pribadi) dalam format Excel (.xlsx).</p>
 
         <div class="grid grid-cols-3 gap-3 mb-4">
-            <div class="bg-blue-50/50 rounded-lg p-3 text-center">
+            <div class="backup-stat backup-stat--blue rounded-lg p-3 text-center">
                 <i class="fas fa-wrench text-blue-400 text-lg mb-1"></i>
                 <p class="text-lg font-bold text-gray-800">{{ number_format($serviceCount, 0, ',', '.') }}</p>
                 <p class="text-[10px] text-gray-500">Service</p>
             </div>
-            <div class="bg-green-50/50 rounded-lg p-3 text-center">
+            <div class="backup-stat backup-stat--green rounded-lg p-3 text-center">
                 <i class="fas fa-users text-green-400 text-lg mb-1"></i>
                 <p class="text-lg font-bold text-gray-800">{{ number_format($customerCount, 0, ',', '.') }}</p>
                 <p class="text-[10px] text-gray-500">Pelanggan</p>
             </div>
-            <div class="bg-purple-50/50 rounded-lg p-3 text-center">
+            <div class="backup-stat backup-stat--purple rounded-lg p-3 text-center">
                 <i class="fas fa-shopping-bag text-purple-400 text-lg mb-1"></i>
                 <p class="text-lg font-bold text-gray-800">{{ number_format($biayaCount, 0, ',', '.') }}</p>
                 <p class="text-[10px] text-gray-500">Kebutuhan Pribadi</p>
@@ -55,18 +55,18 @@
               x-data="{ loading: false, fileName: '' }" @submit="loading = true">
             @csrf
 
-            <div class="border-2 border-dashed border-gray-200 rounded-xl p-6 text-center hover:border-emerald-400/50 cursor-pointer bg-gray-50/50"
-                :class="{ 'border-emerald-400/50 bg-emerald-50/50': fileName }"
+            <div class="upload-dropzone upload-dropzone--restore border-2 border-dashed rounded-xl p-6 text-center cursor-pointer"
+                :class="{ 'is-active': fileName }"
                 @click="$refs.fileInput.click()">
                 <div class="flex flex-col items-center gap-2">
-                    <i class="fas fa-cloud-upload-alt text-3xl text-emerald-500/50"></i>
-                    <p class="text-sm text-gray-500">Klik untuk pilih file backup</p>
-                    <p class="text-xs text-gray-400">Format: .xlsx (maks 5MB)</p>
+                    <i class="fas fa-cloud-upload-alt upload-dropzone-icon text-3xl"></i>
+                    <p class="upload-dropzone-title text-sm">Klik untuk pilih file backup</p>
+                    <p class="upload-dropzone-hint text-xs">Format: .xlsx (maks 5MB)</p>
                 </div>
                 <input type="file" name="file" x-ref="fileInput" accept=".xlsx"
                     class="hidden" @change="fileName = $event.target.files[0]?.name || ''">
                 <template x-if="fileName">
-                    <div class="mt-3 flex items-center justify-center gap-2 text-sm text-emerald-700">
+                    <div class="upload-dropzone-file mt-3 flex items-center justify-center gap-2 text-sm">
                         <i class="fas fa-file-excel"></i>
                         <span x-text="fileName"></span>
                     </div>

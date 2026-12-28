@@ -15,6 +15,7 @@
         $faviconIcoPath = public_path('favicon.ico');
         $faviconIcoUrl = asset('favicon.ico') . '?v=' . (file_exists($faviconIcoPath) ? filemtime($faviconIcoPath) : time());
         $brandLogoSetting = \App\Models\Setting::getValue('logo');
+        $sidebarStoreName = \App\Models\Setting::getValue('nama_toko', 'Juneo Phone');
         $brandDisplayPath = public_path('logo-display.png');
         $brandLogoDisplayUrl = file_exists($brandDisplayPath)
             ? asset('logo-display.png') . '?v=' . filemtime($brandDisplayPath)
@@ -234,6 +235,15 @@ x-init="
                 @endif
             </nav>
 
+            <footer class="sidebar-footer flex-shrink-0 border-t px-4 py-3 text-center">
+                <p class="sidebar-footer-full text-sm leading-relaxed">
+                    &copy; {{ now()->year }} {{ $sidebarStoreName }}
+                </p>
+                <p class="sidebar-footer-compact text-sm leading-relaxed">
+                    &copy; {{ now()->year }}
+                </p>
+            </footer>
+
         </aside>
 
         {{-- SIDEBAR MOBILE --}}
@@ -330,6 +340,12 @@ x-init="
                 </a>
                 @endif
             </nav>
+
+            <footer class="sidebar-footer flex-shrink-0 border-t px-4 py-3 text-center">
+                <p class="text-sm leading-relaxed">
+                    &copy; {{ now()->year }} {{ $sidebarStoreName }}
+                </p>
+            </footer>
 
         </aside>
 
@@ -464,13 +480,6 @@ x-init="
                     @yield('content')
                 </div>
             </main>
-
-            {{-- Footer --}}
-            <footer class="app-footer flex-shrink-0 border-t border-gray-200 bg-white px-4 pt-2.5 pb-[calc(0.625rem+env(safe-area-inset-bottom))] lg:px-6">
-                <p class="text-center text-[11px] leading-none tracking-wide text-gray-400 tabular-nums">
-                    &copy; {{ now()->year }} {{ \App\Models\Setting::getValue('nama_toko', 'Juneo Phone') }}. All rights reserved.
-                </p>
-            </footer>
         </div>
     </div>
 

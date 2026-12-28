@@ -156,6 +156,10 @@ html[data-ui]:not([data-ui="default"]) .app-footer {
     backdrop-filter: var(--ui-footer-blur);
 }
 html[data-ui]:not([data-ui="default"]) .app-footer p { color: var(--ui-footer-text); }
+html[data-ui]:not([data-ui="default"]) .sidebar-footer {
+    border-top-color: var(--ui-sidebar-border);
+    color: color-mix(in srgb, var(--ui-sidebar-label) 72%, transparent);
+}
 
 /* Toggle tema */
 html[data-ui]:not([data-ui="default"]) .theme-toggle {

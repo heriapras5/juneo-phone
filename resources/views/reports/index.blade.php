@@ -118,8 +118,8 @@
     </div>
 
     <div class="bg-white border border-gray-200 rounded-xl shadow-sm">
-        <div class="rounded-xl" x-data="scrollSync">
-            <div class="overflow-x-auto" x-ref="table" @scroll="syncFromTable">
+        <div class="rounded-xl">
+            <div class="overflow-x-auto">
             <table class="w-full">
                 <thead>
                     <tr class="bg-gray-50">
@@ -132,8 +132,8 @@
                         <th class="px-4 py-3 text-xs font-semibold text-gray-600 uppercase tracking-wider text-center min-w-[60px]">Teknisi</th>
                         <th class="px-4 py-3 text-xs font-semibold text-gray-600 uppercase tracking-wider text-right whitespace-nowrap">Pengeluaran</th>
                         <th class="px-4 py-3 text-xs font-semibold text-gray-600 uppercase tracking-wider text-right whitespace-nowrap">Jasa</th>
-                        <th class="px-4 py-3 text-xs font-semibold text-gray-600 uppercase tracking-wider text-left max-w-[160px]">Keterangan</th>
                         <th class="px-4 py-3 text-xs font-semibold text-gray-600 uppercase tracking-wider text-right whitespace-nowrap">Keuntungan</th>
+                        <th class="px-4 py-3 text-xs font-semibold text-gray-600 uppercase tracking-wider text-left max-w-[160px]">Keterangan</th>
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-gray-100">
@@ -215,10 +215,10 @@
                         </td>
                         <td class="px-4 py-3 text-sm text-gray-900 whitespace-nowrap tabular-nums text-right">Rp {{ number_format($service->pengeluaran, 0, ',', '.') }}</td>
                         <td class="px-4 py-3 text-sm text-gray-900 whitespace-nowrap tabular-nums text-right">Rp {{ number_format($service->jasa, 0, ',', '.') }}</td>
-                        <td class="px-4 py-3 text-sm text-gray-600 max-w-[160px] overflow-hidden text-ellipsis whitespace-nowrap" title="{{ $service->keterangan ?? '' }}">{{ $service->keterangan ?? '' }}</td>
                         <td class="px-4 py-3 text-sm whitespace-nowrap tabular-nums text-right {{ $service->keuntungan >= 0 ? 'text-emerald-600' : 'text-red-600' }}">
                             Rp {{ number_format($service->keuntungan, 0, ',', '.') }}
                         </td>
+                        <td class="px-4 py-3 text-sm text-gray-600 max-w-[160px] overflow-hidden text-ellipsis whitespace-nowrap" title="{{ $service->keterangan ?? '' }}">{{ $service->keterangan ?? '' }}</td>
                     </tr>
                     @empty
                     <tr>
@@ -235,9 +235,6 @@
                     @endforelse
                 </tbody>
             </table>
-            </div>
-            <div class="sticky bottom-0 z-20 overflow-x-auto h-4 bg-white border-t border-gray-200" x-ref="mirror" @scroll="syncFromMirror">
-                <div :style="{ width: ($refs.table?.scrollWidth||0)+'px', height:'1px' }"></div>
             </div>
         </div>
         <div class="p-5 border-t border-gray-100">

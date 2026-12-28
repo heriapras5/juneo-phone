@@ -1064,16 +1064,5 @@ Alpine.data('dateField', (initial) => ({
     },
 }));
 
-Alpine.data('scrollSync', () => ({
-    syncFromTable(el) {
-        const mirror = this.$refs.mirror;
-        if (mirror) mirror.scrollLeft = el.scrollLeft;
-    },
-    syncFromMirror(el) {
-        const table = this.$refs.table;
-        if (table) table.scrollLeft = el.scrollLeft;
-    },
-}));
-
 window.Alpine = Alpine;
 Alpine.start();

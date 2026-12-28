@@ -186,8 +186,8 @@
                     class="px-3 py-1.5 bg-white border border-gray-200 rounded-lg text-sm focus:ring-2 focus:ring-yellow-500/30 focus:border-yellow-500 text-gray-900 outline-none">
             </div>
         </div>
-        <div x-data="scrollSync">
-            <div class="overflow-x-auto" x-ref="table" @scroll="syncFromTable">
+        <div>
+            <div class="overflow-x-auto">
             <table class="w-full">
                 <thead>
                     <tr class="bg-gray-50">
@@ -217,9 +217,6 @@
                     @endforelse
                 </tbody>
             </table>
-            </div>
-            <div class="sticky bottom-0 z-20 overflow-x-auto h-4 bg-white border-t border-gray-200" x-ref="mirror" @scroll="syncFromMirror">
-                <div :style="{ width: ($refs.table?.scrollWidth||0)+'px', height:'1px' }"></div>
             </div>
         </div>
     </div>
