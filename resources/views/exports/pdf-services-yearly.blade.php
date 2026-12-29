@@ -57,8 +57,8 @@
                     <th style="width:4%; text-align:center;">Teknisi</th>
                     <th style="width:10%; text-align:right;">Pengeluaran</th>
                     <th style="width:10%; text-align:right;">Jasa</th>
-                    <th style="width:11%;">Keterangan</th>
                     <th style="width:10%; text-align:right;">Keuntungan</th>
+                    <th style="width:11%;">Keterangan</th>
                 </tr>
             </thead>
             <tbody>
@@ -87,8 +87,8 @@
                     </td>
                     <td class="text-right">Rp {{ number_format($service->pengeluaran, 0, ',', '.') }}</td>
                     <td class="text-right">Rp {{ number_format($service->jasa, 0, ',', '.') }}</td>
-                    <td style="font-size:6px; word-break:break-word;">{{ $service->keterangan ?? '' }}</td>
                     <td class="text-right text-bold">Rp {{ number_format($service->keuntungan, 0, ',', '.') }}</td>
+                    <td style="font-size:6px; word-break:break-word;">{{ $service->keterangan ?? '' }}</td>
                 </tr>
                 @endforeach
                 @php $subProfit = $rekap['totalJasa'] - $rekap['totalPengeluaran'] - $rekap['biayaHarian']; @endphp

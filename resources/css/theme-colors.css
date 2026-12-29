@@ -293,6 +293,12 @@ html[data-ui="default"][data-theme]:not([data-theme="default"]) main select opti
     --ui-chart-tooltip-border: transparent;
     --ui-chart-tooltip-border-width: 0;
     --ui-chart-tooltip-radius: 6;
+    --ui-chart-tooltip-title-size: 13;
+    --ui-chart-tooltip-body-size: 12;
+    --ui-chart-tooltip-padding: 12;
+    --ui-chart-tooltip-title-margin: 6;
+    --ui-chart-tooltip-body-spacing: 4;
+    --ui-chart-tooltip-box-padding: 4;
     --ui-chart-bar-radius: 7;
     --ui-chart-cutout: 70%;
     --ui-chart-font-size: 9;

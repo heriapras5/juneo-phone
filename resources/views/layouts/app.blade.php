@@ -106,7 +106,7 @@ x-init="
             {{-- Logo Area --}}
             <a href="{{ route('dashboard') }}"
                 class="flex-shrink-0 flex justify-center flex-row items-center gap-3 px-3 pt-5 pb-5">
-                <div :class="{ 'w-16 h-16': sidebarOpen, 'w-10 h-10': !sidebarOpen }" class="brand-logo-wrap relative flex-shrink-0 rounded-full w-16 h-16 transition-all duration-150 ease-in-out">
+                <div class="brand-logo-wrap relative flex-shrink-0 rounded-full w-16 h-16">
                     <div class="brand-logo-scene relative h-full w-full">
                         <div class="pointer-events-none absolute -bottom-2 left-1/2 z-0 h-2 w-3/4 -translate-x-1/2 rounded-full bg-black/50 blur-md"></div>
                         @if($brandLogoDisplayUrl)

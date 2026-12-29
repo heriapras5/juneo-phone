@@ -87,8 +87,8 @@ class LaporanBulananSheet implements FromCollection, WithHeadings, WithMapping, 
             'Teknisi',
             'Pengeluaran',
             'Jasa',
-            'Keterangan',
             'Keuntungan',
+            'Keterangan',
         ];
     }
 
@@ -112,8 +112,8 @@ class LaporanBulananSheet implements FromCollection, WithHeadings, WithMapping, 
             $teknisiText,
             $row->pengeluaran,
             $row->jasa,
-            $row->keterangan ?? '',
             $row->keuntungan,
+            $row->keterangan ?? '',
         ];
     }
 
@@ -167,7 +167,7 @@ class LaporanBulananSheet implements FromCollection, WithHeadings, WithMapping, 
                 $sheet->getStyle('A' . $headerRow . ':' . $colCount . $headerRow)
                     ->getBorders()->getAllBorders()->setBorderStyle(Border::BORDER_THIN);
 
-                foreach (['H', 'I', 'K'] as $c) {
+                foreach (['H', 'I', 'J'] as $c) {
                     $sheet->getStyle($c . $headerRow)->getAlignment()->setHorizontal(Alignment::HORIZONTAL_RIGHT);
                 }
                 $sheet->getStyle('G' . $headerRow)->getAlignment()->setHorizontal(Alignment::HORIZONTAL_CENTER);
@@ -186,11 +186,11 @@ class LaporanBulananSheet implements FromCollection, WithHeadings, WithMapping, 
 
                     $sheet->getStyle('H' . $dataStartRow . ':I' . $lastDataRow)
                         ->getNumberFormat()->setFormatCode('"Rp"#,##0');
-                    $sheet->getStyle('K' . $dataStartRow . ':K' . $lastDataRow)
+                    $sheet->getStyle('J' . $dataStartRow . ':J' . $lastDataRow)
                         ->getNumberFormat()->setFormatCode('"Rp"#,##0');
 
                     $sheet->getStyle('H' . $dataStartRow . ':I' . $lastDataRow)->getAlignment()->setHorizontal(Alignment::HORIZONTAL_RIGHT);
-                    $sheet->getStyle('K' . $dataStartRow . ':K' . $lastDataRow)->getAlignment()->setHorizontal(Alignment::HORIZONTAL_RIGHT);
+                    $sheet->getStyle('J' . $dataStartRow . ':J' . $lastDataRow)->getAlignment()->setHorizontal(Alignment::HORIZONTAL_RIGHT);
                     $sheet->getStyle('G' . $dataStartRow . ':G' . $lastDataRow)->getAlignment()->setHorizontal(Alignment::HORIZONTAL_CENTER);
                 }
 
@@ -248,8 +248,8 @@ class LaporanBulananSheet implements FromCollection, WithHeadings, WithMapping, 
                 $sheet->getColumnDimension('G')->setWidth(10);
                 $sheet->getColumnDimension('H')->setWidth(15);
                 $sheet->getColumnDimension('I')->setWidth(15);
-                $sheet->getColumnDimension('J')->setWidth(22);
-                $sheet->getColumnDimension('K')->setWidth(15);
+                $sheet->getColumnDimension('J')->setWidth(15);
+                $sheet->getColumnDimension('K')->setWidth(22);
             },
         ];
     }

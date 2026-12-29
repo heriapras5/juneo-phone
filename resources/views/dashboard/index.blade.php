@@ -1083,6 +1083,12 @@ function chartThemeTokens() {
         tooltipBorder: dark ? 'rgba(255, 255, 255, 0.12)' : 'transparent',
         tooltipBorderWidth: dark ? 1 : 0,
         tooltipRadius: readChartNumber('--ui-chart-tooltip-radius', 6),
+        tooltipTitleSize: readChartNumber('--ui-chart-tooltip-title-size', 13),
+        tooltipBodySize: readChartNumber('--ui-chart-tooltip-body-size', 12),
+        tooltipPadding: readChartNumber('--ui-chart-tooltip-padding', 12),
+        tooltipTitleMargin: readChartNumber('--ui-chart-tooltip-title-margin', 6),
+        tooltipBodySpacing: readChartNumber('--ui-chart-tooltip-body-spacing', 4),
+        tooltipBoxPadding: readChartNumber('--ui-chart-tooltip-box-padding', 4),
         barRadius: readChartNumber('--ui-chart-bar-radius', 7),
         barRatio: readChartNumber('--ui-chart-bar-ratio', 0.7),
         categoryRatio: readChartNumber('--ui-chart-category-ratio', 0.75),
@@ -1091,6 +1097,22 @@ function chartThemeTokens() {
         fontSize: readChartNumber('--ui-chart-font-size', 9),
         fontFamily: readChartToken('--ui-chart-font-family', "'Instrument Sans', ui-sans-serif, system-ui, sans-serif")
     };
+}
+
+function applyTooltipStyle(tooltip, t) {
+    if (!tooltip) return;
+    tooltip.backgroundColor = t.tooltipBg;
+    tooltip.titleColor = t.tooltipText;
+    tooltip.bodyColor = t.tooltipText;
+    tooltip.borderColor = t.tooltipBorder;
+    tooltip.borderWidth = t.tooltipBorderWidth;
+    tooltip.cornerRadius = t.tooltipRadius;
+    tooltip.padding = t.tooltipPadding;
+    tooltip.titleMarginBottom = t.tooltipTitleMargin;
+    tooltip.bodySpacing = t.tooltipBodySpacing;
+    tooltip.boxPadding = t.tooltipBoxPadding;
+    tooltip.titleFont = { family: t.fontFamily, size: t.tooltipTitleSize, weight: 700 };
+    tooltip.bodyFont = { family: t.fontFamily, size: t.tooltipBodySize, weight: 500 };
 }
 
 function formatRupiahCompact(v) {
@@ -1154,14 +1176,7 @@ function applyChartTheme() {
                 }
             }
             if (o.plugins && o.plugins.tooltip) {
-                o.plugins.tooltip.backgroundColor = t.tooltipBg;
-                o.plugins.tooltip.titleColor = t.tooltipText;
-                o.plugins.tooltip.bodyColor = t.tooltipText;
-                o.plugins.tooltip.borderColor = t.tooltipBorder;
-                o.plugins.tooltip.borderWidth = t.tooltipBorderWidth;
-                o.plugins.tooltip.cornerRadius = t.tooltipRadius;
-                o.plugins.tooltip.titleFont = { family: t.fontFamily, size: Math.max(10, t.fontSize + 1) };
-                o.plugins.tooltip.bodyFont = { family: t.fontFamily, size: Math.max(9, t.fontSize) };
+                applyTooltipStyle(o.plugins.tooltip, t);
             }
             chartInstance.update('none');
         } catch (e) {
@@ -1174,14 +1189,7 @@ function applyChartTheme() {
         try {
             sopt.cutout = t.cutout;
             if (sopt.plugins && sopt.plugins.tooltip) {
-                sopt.plugins.tooltip.backgroundColor = t.tooltipBg;
-                sopt.plugins.tooltip.titleColor = t.tooltipText;
-                sopt.plugins.tooltip.bodyColor = t.tooltipText;
-                sopt.plugins.tooltip.borderColor = t.tooltipBorder;
-                sopt.plugins.tooltip.borderWidth = t.tooltipBorderWidth;
-                sopt.plugins.tooltip.cornerRadius = t.tooltipRadius;
-                sopt.plugins.tooltip.titleFont = { family: t.fontFamily, size: Math.max(10, t.fontSize + 1) };
-                sopt.plugins.tooltip.bodyFont = { family: t.fontFamily, size: Math.max(9, t.fontSize) };
+                applyTooltipStyle(sopt.plugins.tooltip, t);
             }
             statusChartInstance.update('none');
         } catch (e) {
@@ -1212,7 +1220,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 onHover: function(e) { e.native.target.style.cursor = e.chart.getElementsAtEventForMode(e, 'index', { intersect: false }).length ? 'pointer' : 'default'; },
                 plugins: {
                     legend: { display: false },
-                    tooltip: { mode: 'index', intersect: false, backgroundColor: 'rgba(0,0,0,0.8)', titleFont: { size: 11 }, bodyFont: { size: 10 }, padding: 8, cornerRadius: 6, titleColor: '#fff', bodyColor: '#fff' },
+                    tooltip: { mode: 'index', intersect: false, backgroundColor: 'rgba(0,0,0,0.8)', titleFont: { size: 13, weight: 700 }, bodyFont: { size: 12, weight: 500 }, padding: 12, cornerRadius: 6, titleMarginBottom: 6, bodySpacing: 4, boxPadding: 4, titleColor: '#fff', bodyColor: '#fff' },
                 },
                 scales: {
                     y: { beginAtZero: true, min: 0, ticks: { callback: function(v) { return 'Rp ' + Number(v).toLocaleString('id-ID'); }, font: { size: 9 } }, grid: { color: 'rgba(15,23,42,0.06)', drawTicks: false }, border: { display: false } },
@@ -1257,6 +1265,13 @@ document.addEventListener('DOMContentLoaded', function() {
                         backgroundColor: 'rgba(0,0,0,0.8)',
                         titleColor: '#FFFFFF',
                         bodyColor: '#FFFFFF',
+                        titleFont: { size: 13, weight: 700 },
+                        bodyFont: { size: 12, weight: 500 },
+                        padding: 12,
+                        cornerRadius: 6,
+                        titleMarginBottom: 6,
+                        bodySpacing: 4,
+                        boxPadding: 4,
                         callbacks: {
                             title: function(items) {
                                 var key = chartStatusKeys[items[0].dataIndex];
