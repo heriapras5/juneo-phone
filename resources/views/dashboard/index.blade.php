@@ -127,9 +127,9 @@ $hasCustomRange = request()->has('from') && request()->has('to');
                     <i class="fas fa-calendar-alt text-base"></i>
                 </span>
                 <div class="flex items-center gap-1.5 sm:gap-2 whitespace-nowrap leading-none min-w-0">
-                    <span class="text-[11px] sm:text-sm font-semibold text-gray-800 tabular-nums whitespace-nowrap leading-none" id="infoFromDate">{{ $fromDate->format('d M Y') }}</span>
+                    <span class="text-[11px] sm:text-sm font-semibold text-gray-800 tabular-nums whitespace-nowrap leading-none" id="infoFromDate">{{ \App\Support\Tanggal::format($fromDate, 'd M Y') }}</span>
                     <span class="text-gray-400 font-semibold {{ $fromDate->isSameDay($toDate) ? 'hidden' : '' }}" id="infoDateSep">-</span>
-                    <span class="text-[11px] sm:text-sm font-semibold text-gray-800 tabular-nums {{ $fromDate->isSameDay($toDate) ? 'hidden' : '' }}" id="infoToDate">{{ $toDate->format('d M Y') }}</span>
+                    <span class="text-[11px] sm:text-sm font-semibold text-gray-800 tabular-nums {{ $fromDate->isSameDay($toDate) ? 'hidden' : '' }}" id="infoToDate">{{ \App\Support\Tanggal::format($toDate, 'd M Y') }}</span>
                     <span class="hidden sm:inline-block w-1.5 h-1.5 rounded-full bg-gray-500 flex-shrink-0 mx-0.5" aria-hidden="true"></span>
                     <span class="inline-flex items-center px-1.5 sm:px-2 py-1 rounded-md bg-yellow-50 text-yellow-700 text-[10px] sm:text-[11px] font-semibold uppercase tracking-wide" id="infoPeriodLabel">{{ $hasCustomRange ? 'Rentang Kustom' : ($periodLabels[$period] ?? 'Rentang Kustom') }}</span>
                 </div>
@@ -156,7 +156,7 @@ $hasCustomRange = request()->has('from') && request()->has('to');
             <div id="infoEndDate" class="inline-flex items-center gap-1 sm:gap-2 whitespace-nowrap leading-none min-w-0" @if($isPeriodComplete)style="display:none"@endif>
                 <i class="fas fa-flag-checkered text-gray-400 text-[10px] sm:text-xs w-3 sm:w-3.5 text-center flex-shrink-0 hidden sm:inline-block"></i>
                 <span class="text-[10px] sm:text-xs font-medium text-gray-500 leading-none flex-shrink-0">Berakhir</span>
-                <span class="text-[11px] sm:text-sm font-semibold text-gray-800 tabular-nums leading-none" id="infoEndDateText">{{ $toDate->format('d M Y') }}</span>
+                <span class="text-[11px] sm:text-sm font-semibold text-gray-800 tabular-nums leading-none" id="infoEndDateText">{{ \App\Support\Tanggal::format($toDate, 'd M Y') }}</span>
                 <span class="hidden sm:inline-block w-1.5 h-1.5 rounded-full bg-gray-500 flex-shrink-0 mx-0.5" aria-hidden="true"></span>
                 <span class="text-[11px] sm:text-sm font-semibold text-gray-800 tabular-nums leading-none" id="infoEndTime">{{ $endTime }}</span>
                 <span class="inline-flex items-center h-[16px] sm:h-[18px] px-1 sm:px-1.5 rounded-md bg-amber-50 border border-amber-200 text-[9px] sm:text-[10px] font-semibold uppercase tracking-wide sm:tracking-wider text-amber-700 leading-none" id="infoEndTimezone">{{ $timezoneLabel }}</span>
@@ -314,17 +314,17 @@ $hasCustomRange = request()->has('from') && request()->has('to');
                             <p class="text-xs text-gray-500 truncate">{{ $service->type_hp }} - {{ is_array($kr) ? implode(', ', array_filter($krNames)) : $service->kerusakan }}</p>
                         </div>
                     </div>
-                    <div class="flex items-center gap-2 flex-shrink-0 ml-2">
+                    <div class="flex flex-col items-end gap-1.5 flex-shrink-0 ml-2">
                         @php
                         $cls = match($service->status) { 'menunggu' => 'bg-yellow-100 text-yellow-700', 'dikerjakan' => 'bg-blue-100 text-blue-700', 'selesai' => 'bg-emerald-100 text-emerald-700', 'diambil' => 'bg-gray-100 text-gray-600', 'batal' => 'bg-red-100 text-red-700', default => 'bg-gray-100 text-gray-600' };
                         $label = match($service->status) { 'menunggu' => 'Menunggu', 'dikerjakan' => 'Dikerjakan', 'selesai' => 'Selesai', 'diambil' => 'Diambil', 'batal' => 'Batal', default => $service->status };
                         @endphp
-                        <span class="inline-flex items-center gap-1.5 text-xs tabular-nums whitespace-nowrap">
-                            <span class="font-medium text-gray-600">{{ $service->getTanggalDicatatLabel() }}</span>
-                            <span class="text-gray-400" aria-hidden="true">-</span>
-                            <span class="font-semibold text-gray-700">{{ $service->getJamDicatatLabel() }}</span>
-                        </span>
                         <span class="inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-1 rounded-full text-xs font-medium leading-none {{ $cls }}"><span class="w-1.5 h-1.5 rounded-full inline-block flex-shrink-0 opacity-75" style="background:currentColor"></span>{{ $label }}</span>
+                        <span class="inline-flex items-center gap-1 text-xs text-gray-600 tabular-nums whitespace-nowrap">
+                            <span class="font-medium">{{ $service->getTanggalDicatatLabel() }}</span>
+                            <span class="text-gray-400" aria-hidden="true">&middot;</span>
+                            <span class="font-medium">{{ $service->getJamDicatatLabel() }}</span>
+                        </span>
                     </div>
                 </div>
                 @empty
@@ -696,13 +696,13 @@ function updateRecentServices(services) {
             +     '<p class="text-xs text-gray-500 truncate">' + s.type_hp + ' - ' + kerusakan + '</p>'
             +   '</div>'
             + '</div>'
-            + '<div class="flex items-center gap-2 flex-shrink-0 ml-2">'
-            +   '<span class="inline-flex items-center gap-1.5 text-xs tabular-nums whitespace-nowrap">'
-            +     '<span class="font-medium text-gray-600">' + s.tanggal + '</span>'
-            +     '<span class="text-gray-400" aria-hidden="true">-</span>'
-            +     '<span class="font-semibold text-gray-700">' + s.jam + '</span>'
-            +   '</span>'
+            + '<div class="flex flex-col items-end gap-1.5 flex-shrink-0 ml-2">'
             +   '<span class="inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-1 rounded-full text-xs font-medium leading-none ' + st.cls + '"><span class="w-1.5 h-1.5 rounded-full inline-block flex-shrink-0 opacity-75" style="background:currentColor"></span>' + st.label + '</span>'
+            +   '<span class="inline-flex items-center gap-1 text-xs text-gray-600 tabular-nums whitespace-nowrap">'
+            +     '<span class="font-medium">' + s.tanggal + '</span>'
+            +     '<span class="text-gray-400" aria-hidden="true">&middot;</span>'
+            +     '<span class="font-medium">' + s.jam + '</span>'
+            +   '</span>'
             + '</div></div>';
     });
     wrap.innerHTML = html;

@@ -37,7 +37,7 @@
                 <div class="space-y-4">
                     <div>
                         <p class="text-xs text-gray-500 uppercase tracking-wider">Tanggal</p>
-                        <p class="text-sm font-medium text-gray-900">{{ $service->tanggal->format('d F Y') }}</p>
+                        <p class="text-sm font-medium text-gray-900">{{ \App\Support\Tanggal::format($service->tanggal, 'd F Y') }}</p>
                     </div>
                     <div class="min-w-0">
                         <p class="text-xs text-gray-500 uppercase tracking-wider">Pelanggan</p>
@@ -50,13 +50,13 @@
                     @if($service->estimasi_selesai)
                     <div>
                         <p class="text-xs text-gray-500 uppercase tracking-wider">Estimasi Selesai</p>
-                        <p class="text-sm font-medium text-gray-900">{{ \Carbon\Carbon::parse($service->estimasi_selesai)->format('d F Y') }}</p>
+                        <p class="text-sm font-medium text-gray-900">{{ \App\Support\Tanggal::format($service->estimasi_selesai, 'd F Y') }}</p>
                     </div>
                     @endif
                     @if($service->tanggal_selesai)
                     <div>
                         <p class="text-xs text-gray-500 uppercase tracking-wider">Tanggal Selesai</p>
-                        <p class="text-sm font-medium text-gray-900">{{ $service->tanggal_selesai->format('d F Y') }}</p>
+                        <p class="text-sm font-medium text-gray-900">{{ \App\Support\Tanggal::format($service->tanggal_selesai, 'd F Y') }}</p>
                     </div>
                     @endif
                 </div>
@@ -243,8 +243,8 @@
                                         </span>
                                     @endif
                                 </div>
-                                <p class="text-xs text-gray-500 mt-1 break-words">
-                                    {{ $history->created_at->format('d M Y H:i') }}
+                                <p class="text-xs text-gray-500 mt-1 break-words tabular-nums">
+                                    {{ \App\Support\Tanggal::format($history->created_at, 'd M Y') }} &middot; {{ $history->created_at->format('H:i') }}
                                     @if($history->user)
                                         - oleh {{ $history->user->name }}
                                     @endif

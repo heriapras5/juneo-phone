@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Support\Tanggal;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\DB;
 
@@ -218,7 +219,7 @@ class Service extends Model
 
     public function getTanggalDicatatLabel(): string
     {
-        return $this->created_at ? $this->created_at->format('d M Y') : '-';
+        return $this->created_at ? Tanggal::format($this->created_at, 'd M Y') : '-';
     }
 
     public function getJamDicatatLabel(): string
