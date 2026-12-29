@@ -218,7 +218,7 @@ class Service extends Model
 
     public function getTanggalDicatatLabel(): string
     {
-        return $this->created_at ? $this->created_at->format('d/m/Y') : '-';
+        return $this->created_at ? $this->created_at->format('d M Y') : '-';
     }
 
     public function getJamDicatatLabel(): string
