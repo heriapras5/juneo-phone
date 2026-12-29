@@ -223,7 +223,7 @@ class Service extends Model
 
     public function getJamDicatatLabel(): string
     {
-        return $this->created_at ? $this->created_at->format('H:i') . ' WIB' : '';
+        return $this->created_at ? $this->created_at->format('H:i') : '';
     }
 
     protected static function booted()

@@ -319,11 +319,8 @@ $hasCustomRange = request()->has('from') && request()->has('to');
                         $cls = match($service->status) { 'menunggu' => 'bg-yellow-100 text-yellow-700', 'dikerjakan' => 'bg-blue-100 text-blue-700', 'selesai' => 'bg-emerald-100 text-emerald-700', 'diambil' => 'bg-gray-100 text-gray-600', 'batal' => 'bg-red-100 text-red-700', default => 'bg-gray-100 text-gray-600' };
                         $label = match($service->status) { 'menunggu' => 'Menunggu', 'dikerjakan' => 'Dikerjakan', 'selesai' => 'Selesai', 'diambil' => 'Diambil', 'batal' => 'Batal', default => $service->status };
                         @endphp
+                        <span class="text-xs font-medium text-gray-600 tabular-nums whitespace-nowrap">{{ $service->getTanggalDicatatLabel() }} <span class="font-semibold text-gray-700">{{ $service->getJamDicatatLabel() }}</span></span>
                         <span class="inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-1 rounded-full text-xs font-medium leading-none {{ $cls }}"><span class="w-1.5 h-1.5 rounded-full inline-block flex-shrink-0 opacity-75" style="background:currentColor"></span>{{ $label }}</span>
-                        <div class="flex flex-col items-end gap-1 text-right leading-none tabular-nums whitespace-nowrap">
-                            <span class="text-[11px] font-medium text-gray-500">{{ $service->getTanggalDicatatLabel() }}</span>
-                            <span class="text-[10px] text-gray-400">{{ $service->getJamDicatatLabel() }}</span>
-                        </div>
                     </div>
                 </div>
                 @empty
@@ -696,11 +693,8 @@ function updateRecentServices(services) {
             +   '</div>'
             + '</div>'
             + '<div class="flex items-center gap-2 flex-shrink-0 ml-2">'
+            +   '<span class="text-xs font-medium text-gray-600 tabular-nums whitespace-nowrap">' + s.tanggal + ' <span class="font-semibold text-gray-700">' + s.jam + '</span></span>'
             +   '<span class="inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-1 rounded-full text-xs font-medium leading-none ' + st.cls + '"><span class="w-1.5 h-1.5 rounded-full inline-block flex-shrink-0 opacity-75" style="background:currentColor"></span>' + st.label + '</span>'
-            +   '<div class="flex flex-col items-end gap-1 text-right leading-none tabular-nums whitespace-nowrap">'
-            +     '<span class="text-[11px] font-medium text-gray-500">' + s.tanggal + '</span>'
-            +     '<span class="text-[10px] text-gray-400">' + s.jam + '</span>'
-            +   '</div>'
             + '</div></div>';
     });
     wrap.innerHTML = html;
