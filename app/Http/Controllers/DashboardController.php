@@ -32,7 +32,8 @@ class DashboardController extends Controller
 
         $recentServices = Service::with('customer')
             ->where('status', '!=', 'batal')
-            ->orderBy('tanggal', 'desc')
+            ->orderByDesc('created_at')
+            ->orderByDesc('id')
             ->limit(10)
             ->get();
 
@@ -92,7 +93,8 @@ class DashboardController extends Controller
     {
         $services = Service::with('customer')
             ->where('status', '!=', 'batal')
-            ->orderBy('tanggal', 'desc')
+            ->orderByDesc('created_at')
+            ->orderByDesc('id')
             ->limit(10)
             ->get()
             ->map(fn($s) => [
@@ -101,7 +103,8 @@ class DashboardController extends Controller
                 'type_hp' => $s->type_hp,
                 'kerusakan' => is_string($s->kerusakan) ? json_decode($s->kerusakan, true) : $s->kerusakan,
                 'status' => $s->status,
-                'tanggal' => $s->tanggal->format('d/m'),
+                'tanggal' => $s->getTanggalDicatatLabel(),
+                'jam' => $s->getJamDicatatLabel(),
             ]);
 
         return response()->json([

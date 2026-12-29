@@ -216,6 +216,16 @@ class Service extends Model
         return static::deadlineClasses()[$this->getDeadlineStatus()] ?? 'bg-gray-100 text-gray-400';
     }
 
+    public function getTanggalDicatatLabel(): string
+    {
+        return $this->created_at ? $this->created_at->format('d/m/Y') : '-';
+    }
+
+    public function getJamDicatatLabel(): string
+    {
+        return $this->created_at ? $this->created_at->format('H:i') . ' WIB' : '';
+    }
+
     protected static function booted()
     {
         static::creating(function ($service) {

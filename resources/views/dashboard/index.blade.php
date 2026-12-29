@@ -320,7 +320,10 @@ $hasCustomRange = request()->has('from') && request()->has('to');
                         $label = match($service->status) { 'menunggu' => 'Menunggu', 'dikerjakan' => 'Dikerjakan', 'selesai' => 'Selesai', 'diambil' => 'Diambil', 'batal' => 'Batal', default => $service->status };
                         @endphp
                         <span class="inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-1 rounded-full text-xs font-medium leading-none {{ $cls }}"><span class="w-1.5 h-1.5 rounded-full inline-block flex-shrink-0 opacity-75" style="background:currentColor"></span>{{ $label }}</span>
-                        <span class="text-xs text-gray-400 w-10 sm:w-12 text-right tabular-nums">{{ $service->tanggal->format('d/m') }}</span>
+                        <div class="flex flex-col items-end gap-1 text-right leading-none tabular-nums whitespace-nowrap">
+                            <span class="text-[11px] font-medium text-gray-500">{{ $service->getTanggalDicatatLabel() }}</span>
+                            <span class="text-[10px] text-gray-400">{{ $service->getJamDicatatLabel() }}</span>
+                        </div>
                     </div>
                 </div>
                 @empty
@@ -694,7 +697,10 @@ function updateRecentServices(services) {
             + '</div>'
             + '<div class="flex items-center gap-2 flex-shrink-0 ml-2">'
             +   '<span class="inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-1 rounded-full text-xs font-medium leading-none ' + st.cls + '"><span class="w-1.5 h-1.5 rounded-full inline-block flex-shrink-0 opacity-75" style="background:currentColor"></span>' + st.label + '</span>'
-            +   '<span class="text-xs text-gray-400 w-10 sm:w-12 text-right tabular-nums">' + s.tanggal + '</span>'
+            +   '<div class="flex flex-col items-end gap-1 text-right leading-none tabular-nums whitespace-nowrap">'
+            +     '<span class="text-[11px] font-medium text-gray-500">' + s.tanggal + '</span>'
+            +     '<span class="text-[10px] text-gray-400">' + s.jam + '</span>'
+            +   '</div>'
             + '</div></div>';
     });
     wrap.innerHTML = html;
